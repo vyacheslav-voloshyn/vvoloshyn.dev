@@ -58,7 +58,7 @@ export const beFitPrg: Sheet = {
     cs: [
       'Rezervace ve dvou krocích: nejdřív den, kde jsou dny s volným časem označené, pak hodina. Stačí jméno a e-mail.',
       'Klientská zóna s nejbližší lekcí, zůstatkem lekcí a tím, na jak dlouho vystačí.',
-      'Klientka si lekci sama přesune nebo zruší, a to jen na skutečně volný čas a do lhůty, kterou nastaví trenérka.',
+      'Klientka si lekci sama přesune na skutečně volný čas nebo ji zruší, obojí do lhůty, kterou nastaví trenérka.',
       'Připomínka den předem v Telegramu, a pokud bota nepřipojila, e-mailem. Potvrzení každé rezervace obsahuje odkaz na soubor do kalendáře nebo ho má v příloze.',
       'Část pro trenérku: pracovní doba, volné dny a dovolená, žádosti o balíčky lekcí, platby a záznam každé lekce s cviky, sériemi a váhami.',
     ],

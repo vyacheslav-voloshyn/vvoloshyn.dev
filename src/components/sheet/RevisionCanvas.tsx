@@ -15,8 +15,9 @@ import { UI } from '@/content/ui';
 import type { Sheet } from '@/content/types';
 import type { Locale } from '@/i18n/locales';
 
-import { sketchSegments, wireBoxes } from './drawing';
+import { sketchSegments } from './drawing';
 import styles from './RevisionCanvas.module.css';
+import { WireBoxes } from './WireBoxes';
 
 type Rev = 'a' | 'b' | 'c';
 const REVS = ['a', 'b', 'c'] as const;
@@ -188,23 +189,8 @@ export function RevisionLayers({ tpl }: { tpl: Sheet['tpl'] }) {
           ))}
         </g>
       </svg>
-      <svg
-        data-layer="wire"
-        className={styles.wire}
-        viewBox="0 0 160 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        {wireBoxes(tpl).map((b) => (
-          <g key={`${b.x}-${b.y}`}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} />
-            {b.h > 5 ? (
-              <text x={b.x + 1.6} y={b.y + 3.4}>
-                {b.label}
-              </text>
-            ) : null}
-          </g>
-        ))}
+      <svg data-layer="wire" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
+        <WireBoxes tpl={tpl} />
       </svg>
     </>
   );

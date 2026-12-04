@@ -71,16 +71,6 @@
   width: 100%;
   height: 100%;
 }
-.iface rect {
-  fill: var(--wf);
-  stroke: var(--ink);
-  stroke-width: 0.2;
-}
-.iface text {
-  font: 400 2.1px var(--font-mono);
-  fill: var(--ink-2);
-  letter-spacing: 0.05px;
-}
 .prod {
   border-color: var(--pencil);
   border-width: 2px;
@@ -243,14 +233,17 @@
   top: var(--hdr);
   overflow: hidden;
 }
-@media (min-width: 761px) {
+/* Short wide screens (a phone on its side) keep the resting diagram: the labels need about 500 px. */
+@media (min-width: 761px) and (min-height: 600px) {
   .xv[data-scroll] .in {
     height: calc(100vh - var(--hdr));
   }
 }
+/* The inner can be taller than the screen on a phone; the section grows with it so the sticky range stays inside. */
 @media (max-width: 760px) {
   .xv[data-scroll] {
-    height: 200vh;
+    height: auto;
+    min-height: 200vh;
   }
   .xv[data-scroll] .in {
     min-height: calc(100vh - var(--hdr));

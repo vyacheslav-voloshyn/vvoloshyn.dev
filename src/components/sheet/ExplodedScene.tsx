@@ -1,6 +1,6 @@
 'use client';
 
-import { useMotionValueEvent, useScroll } from 'motion/react';
+import { frame, useMotionValueEvent, useScroll } from 'motion/react';
 import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 
 import { useStill } from '@/components/shell/MotionProvider';
@@ -17,6 +17,15 @@ const LABEL_GAP = 12;
 /** Clear space kept between the last label and the bottom of the scene, in px. */
 const EDGE = 8;
 const NARROW = 760;
+
+/** The scroll scene needs room for the label column: phones always, wide screens when tall enough. Keep in step with Exploded.module.css. */
+const SCENE_QUERY = '(max-width: 760px), (min-height: 600px)';
+
+function subscribeScene(onChange: () => void): () => void {
+  const media = matchMedia(SCENE_QUERY);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+}
 
 const noSubscription = () => () => {};
 /** False in the server HTML and while hydrating, true after. */
@@ -39,9 +48,14 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 export function ExplodedScene({ gapLabel, children }: { gapLabel: string; children: ReactNode }) {
   const still = useStill();
   const hydrated = useHydrated();
-  const scrolling = hydrated && !still;
+  const roomy = useSyncExternalStore(
+    subscribeScene,
+    () => matchMedia(SCENE_QUERY).matches,
+    () => false
+  );
+  const scrolling = hydrated && !still && roomy;
   const root = useRef<HTMLElement>(null);
-  const frame = useRef(0);
+  const pending = useRef(0);
   const { scrollY } = useScroll();
 
   const layout = useCallback(() => {
@@ -116,14 +130,14 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
   }, [scrolling, gapLabel]);
 
   const queue = useCallback(() => {
-    if (frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
+    if (pending.current) return;
+    pending.current = requestAnimationFrame(() => {
+      pending.current = 0;
       layout();
     });
   }, [layout]);
 
-  useMotionValueEvent(scrollY, 'change', queue);
+  useMotionValueEvent(scrollY, 'change', () => frame.render(layout));
 
   useEffect(() => {
     const inner = root.current?.querySelector(`.${styles.in}`);
@@ -133,8 +147,8 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
     observer.observe(inner);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame.current);
-      frame.current = 0;
+      cancelAnimationFrame(pending.current);
+      pending.current = 0;
     };
   }, [queue]);
 

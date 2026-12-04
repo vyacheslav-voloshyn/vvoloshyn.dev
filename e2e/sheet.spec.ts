@@ -227,6 +227,31 @@ test.describe('exploded view', () => {
     await expect(section(page).locator('[data-xv="readout"]')).toHaveText(/LAYER GAP \d+\.\d MM/);
   });
 
+  test('a phone keeps the sticky inner inside the section and the layers open', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'sets its own viewport');
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(path(EXPLODED.slug));
+    await expect(section(page)).toHaveAttribute('data-scroll', '');
+    await scrollSection(page, 'end');
+    await expect.poll(() => readK(page)).toBeGreaterThan(0.95);
+    const { inner, box } = await section(page).evaluate((el) => ({
+      inner: el.firstElementChild!.getBoundingClientRect().bottom,
+      box: el.getBoundingClientRect().bottom,
+    }));
+    expect(inner).toBeLessThanOrEqual(box + 1);
+  });
+
+  test('a short wide screen keeps the resting diagram', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'sets its own viewport');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto(path(EXPLODED.slug));
+    await expect(section(page)).toHaveAttribute('data-diagram', '');
+    await expect(section(page)).not.toHaveAttribute('data-scroll', '');
+    expect(await readK(page)).toBe(1);
+  });
+
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 

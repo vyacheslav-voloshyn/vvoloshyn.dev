@@ -5,9 +5,10 @@ import { LAYER_KEYS, type Layer, type Sheet } from '@/content/types';
 import { UI } from '@/content/ui';
 import type { Locale } from '@/i18n/locales';
 
-import { wireBoxes } from './drawing';
 import styles from './Exploded.module.css';
 import { ExplodedScene } from './ExplodedScene';
+import { Notes } from './Notes';
+import { WireBoxes } from './WireBoxes';
 
 type ExplodedLayout = Extract<Sheet['layout'], { kind: 'exploded' }>;
 
@@ -36,7 +37,6 @@ export function ExplodedView({
     '{title}',
     sheet.title[locale]
   );
-  const wire = wireBoxes(sheet.tpl);
   return (
     <ExplodedScene gapLabel={UI.gap[locale]}>
       <div className={styles.head}>
@@ -45,6 +45,7 @@ export function ExplodedView({
         </h2>
         <p>{description}</p>
         <span className={styles.gap} data-xv="readout" />
+        <Notes sheet={sheet} locale={locale} nested />
       </div>
       <div className={styles.scene} data-xv="scene">
         <div className={styles.iso}>
@@ -57,16 +58,7 @@ export function ExplodedView({
             >
               {i === 2 ? (
                 <svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
-                  {wire.map((b) => (
-                    <g key={`${b.x}-${b.y}`}>
-                      <rect x={b.x} y={b.y} width={b.w} height={b.h} />
-                      {b.h > 5 ? (
-                        <text x={b.x + 1.6} y={b.y + 3.4}>
-                          {b.label}
-                        </text>
-                      ) : null}
-                    </g>
-                  ))}
+                  <WireBoxes tpl={sheet.tpl} />
                 </svg>
               ) : null}
               {i === 3 ? (
@@ -91,11 +83,15 @@ export function ExplodedView({
         {[...LAYER_KEYS].reverse().map((key) => {
           const layer: Layer = layout.layers[key];
           const parts = typeof layer.parts === 'string' ? layer.parts : layer.parts[locale];
+          const name = UI.layers[key][locale];
           const i = LAYER_KEYS.indexOf(key);
           return (
             <li key={key} data-l={i} data-p={key === 'production' ? '' : undefined}>
-              <b>{UI.layers[key][locale]}</b>
-              <span className={styles.part}>{parts}</span>
+              <b>{name}</b>
+              {/* Function words can repeat the layer name; then the line adds nothing. */}
+              {parts.toLowerCase() === name.toLowerCase() ? null : (
+                <span className={styles.part}>{parts}</span>
+              )}
               <span className={styles.does}>{layer.does[locale]}</span>
             </li>
           );

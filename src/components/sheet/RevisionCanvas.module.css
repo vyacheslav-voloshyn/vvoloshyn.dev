@@ -47,14 +47,3 @@
   stroke: var(--ink-2);
   stroke-width: 0.18;
 }
-
-.wire rect {
-  fill: var(--wf);
-  stroke: var(--ink);
-  stroke-width: 0.2;
-}
-.wire text {
-  font: 400 2.1px var(--font-mono);
-  fill: var(--ink-2);
-  letter-spacing: 0.05px;
-}

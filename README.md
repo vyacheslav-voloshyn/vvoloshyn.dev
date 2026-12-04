@@ -28,6 +28,12 @@ pnpm check:private  # privacy check before a push
 
 `pnpm test:e2e` needs a production build and a Chromium install (`pnpm exec playwright install chromium`).
 
+## Routing
+
+English is served at the root, Czech and Russian under `/cs` and `/ru`. The routing rules (rewrites and redirects) are in `src/i18n/routing.ts`, loaded by `next.config.ts`. Any URL outside the route set answers 404 with the page in `src/app/global-not-found.tsx`.
+
+`node scripts/smoke.mjs <baseUrl> [--vercel] [--production]` checks status codes, redirects and 404 bodies against a running site.
+
 ## Content
 
 All copy and project data live in `src/content`.

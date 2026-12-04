@@ -37,20 +37,25 @@ export const SELF_OFFER = [
 /**
  * Extra words for page-scope strings (HOME, CONTACT, UI, SITE and their metadata).
  * Sheet strings are exempt: one sheet's kind is "Services". The Czech and Russian entries
- * are whole stems: in cs and ru strings an inflection suffix may follow, so a bare "цен"
- * would also match "центр".
+ * are whole inflected forms, not stems, so "služba", "služební" and "центр" pass.
  */
 export const PAGE_SCOPE_WORDS = [
   'services',
   'pricing',
-  'služb',
+  'služby',
   'služeb',
+  'službami',
   'ceník',
+  'ceníku',
+  'ceníky',
+  'ceníků',
+  'услуги',
   'услуг',
+  'услугами',
   'цены',
   'ценам',
   'ценах',
-  'ценами',
+  'прайс',
   'Remote, Worldwide',
   'project in mind',
 ] as const;
@@ -157,39 +162,38 @@ function phrase(
   );
 }
 
-/** Up to three letters of Czech or Russian inflection after a term ("v Pythonu", "услуг"). */
-const INFLECTION: Partial<Record<Locale, string>> = {
-  cs: '[a-záčďéěíňóřšťúůýž]{0,3}',
+/** Endings a technology name takes in cs ("v Reactu", "s Reactem") and ru (up to three letters). */
+const INFLECTION = {
+  cs: '(?:u|a|y|em|ovi|e|ech|ů|ům|ou|i)?',
   ru: '[а-яё]{0,3}',
 };
 
-/** Matchers for strings without a locale and for en, and the inflected set for cs and ru. */
-function matchersBy(make: (suffix: string) => RegExp[]): (locale?: Locale) => RegExp[] {
-  const plain = make('');
-  const inflected = { cs: make(INFLECTION.cs!), ru: make(INFLECTION.ru!) };
-  return (locale) => (locale === 'cs' || locale === 'ru' ? inflected[locale] : plain);
-}
+/** "Go" takes no ending: Czech writes "v Go", and "Golang" covers "v Golangu". */
+const NO_INFLECTION = new Set(['Go']);
 
-const techMatchers = matchersBy((suffix) =>
-  GENERIC_TECH_TERMS.map((term) =>
-    AMBIGUOUS_TERMS.has(term)
-      ? phrase(term, 'u', { suffix })
-      : phrase(term, 'iu', { plural: PLURAL_TERMS.has(term), suffix })
-  )
-);
+const techMatchersFor = (suffix?: string) =>
+  GENERIC_TECH_TERMS.map((term) => {
+    const ending = NO_INFLECTION.has(term) ? '' : suffix;
+    return AMBIGUOUS_TERMS.has(term)
+      ? phrase(term, 'u', { suffix: ending })
+      : phrase(term, 'iu', { plural: PLURAL_TERMS.has(term), suffix: ending });
+  });
+const TECH_MATCHERS = {
+  plain: techMatchersFor(),
+  cs: techMatchersFor(INFLECTION.cs),
+  ru: techMatchersFor(INFLECTION.ru),
+};
 /** SELF_OFFER entries that match as word-start prefixes. */
 const SELF_OFFER_STEMS = new Set(['freelanc', 'фриланс']);
 const SELF_OFFER_MATCHERS = SELF_OFFER.map((p) =>
   phrase(p, 'iu', { prefix: SELF_OFFER_STEMS.has(p) })
 );
-const pageScopeMatchers = matchersBy((suffix) =>
-  PAGE_SCOPE_WORDS.map((p) => phrase(p, 'iu', { suffix }))
-);
+const PAGE_SCOPE_MATCHERS = PAGE_SCOPE_WORDS.map((p) => phrase(p, 'iu'));
 
 export const containsSelfOffer = (text: string): boolean =>
   SELF_OFFER_MATCHERS.some((re) => re.test(text));
 export const containsTechTerm = (text: string, locale?: Locale): boolean =>
-  techMatchers(locale).some((re) => re.test(text));
+  TECH_MATCHERS[locale === 'cs' || locale === 'ru' ? locale : 'plain'].some((re) => re.test(text));
 
 type Text = { where: string; locale?: Locale; text: string };
 
@@ -228,14 +232,14 @@ function collectTexts(value: unknown, where: string, locale?: Locale, out: Text[
   return out;
 }
 
-function textIssues(texts: Text[], extraWords?: (locale?: Locale) => RegExp[]): Issue[] {
+function textIssues(texts: Text[], extraWords: RegExp[] = []): Issue[] {
   const issues: Issue[] = [];
   for (const { where, locale, text } of texts) {
     const at = locale ? { where, locale } : { where };
     if (locale !== 'ru' && text.includes(EM_DASH)) {
       issues.push({ ...at, rule: 'dash' });
     }
-    if (containsSelfOffer(text) || extraWords?.(locale).some((re) => re.test(text))) {
+    if (containsSelfOffer(text) || extraWords.some((re) => re.test(text))) {
       issues.push({ ...at, rule: 'self-offer' });
     }
   }
@@ -244,7 +248,7 @@ function textIssues(texts: Text[], extraWords?: (locale?: Locale) => RegExp[]): 
 
 /** Dash and self-offer rules plus the page-scope word list, for the strings of a non-sheet module. */
 export function validatePageStrings(where: string, value: unknown): Issue[] {
-  return textIssues(collectTexts(value, where), pageScopeMatchers);
+  return textIssues(collectTexts(value, where), PAGE_SCOPE_MATCHERS);
 }
 
 function imagesOf(sheet: Sheet): { where: string; img: Img }[] {

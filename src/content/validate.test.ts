@@ -229,6 +229,8 @@ describe('tech term matching', () => {
     expect(containsTechTerm('React', 'en')).toBe(true);
     expect(containsTechTerm('the page reacts', 'en')).toBe(false);
     expect(containsTechTerm('v reactu', 'cs')).toBe(false);
+    expect(containsTechTerm('Karel Gott a golf', 'cs')).toBe(false);
+    expect(containsTechTerm('v Go', 'cs')).toBe(true);
   });
 
   it('holds at least 40 generic terms', () => {
@@ -282,6 +284,7 @@ describe('inflected page-scope words', () => {
   it('keeps unrelated words that share letters with a stem', () => {
     expect(flaggedRu('Центр города')).toBe(false);
     expect(flagged('Cena za tisk')).toBe(false);
+    expect(flagged('Služba a služební cesta')).toBe(false);
   });
 });
 
@@ -308,8 +311,11 @@ describe('validateContent', () => {
       const [first, second, ...rest] = actual.SHEETS;
       return { ...actual, SHEETS: [second, first, ...rest] };
     });
-    const { validateContent: validateSwapped } = await import('./validate');
-    expect(validateSwapped().map((i) => i.rule)).toContain('number');
-    vi.doUnmock('./sheets');
+    try {
+      const { validateContent: validateSwapped } = await import('./validate');
+      expect(validateSwapped().map((i) => i.rule)).toContain('number');
+    } finally {
+      vi.doUnmock('./sheets');
+    }
   });
 });

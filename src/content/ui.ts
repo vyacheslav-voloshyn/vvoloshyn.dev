@@ -26,7 +26,7 @@ export const SHELL = {
   nav: { en: 'Sections', cs: 'Sekce', ru: 'Разделы' } satisfies L,
   work: { en: 'Work', cs: 'Práce', ru: 'Работы' } satisfies L,
   path: { en: 'Path', cs: 'Cesta', ru: 'Путь' } satisfies L,
-  contact: { en: 'Contact', cs: 'Kontakt', ru: 'Контакт' } satisfies L,
+  contact: { en: 'Contact', cs: 'Kontakt', ru: 'Контакты' } satisfies L,
   language: { en: 'Language', cs: 'Jazyk', ru: 'Язык' } satisfies L,
   rev: { en: 'Sheet set rev.', cs: 'Sada výkresů, rev.', ru: 'Комплект листов, ред.' } satisfies L,
   drawn: { en: 'Drawn in Prague', cs: 'Nakresleno v Praze', ru: 'Начерчено в Праге' } satisfies L,
@@ -37,6 +37,11 @@ export const SHELL = {
     en: 'Reduce motion is on in your system, so the drawings are shown finished: no revisions, no layers pulling apart.',
     cs: 'V systému je zapnuté omezení pohybu, takže jsou výkresy hned hotové: bez revizí a bez rozevírání vrstev.',
     ru: 'В системе включено «Уменьшение движения», поэтому чертёж показан сразу готовым: без ревизий, без раздвигания слоёв.',
+  } satisfies L,
+  motionLabel: {
+    en: 'Motion setting',
+    cs: 'Nastavení pohybu',
+    ru: 'Настройка движения',
   } satisfies L,
   motionForce: {
     en: 'Show motion anyway',

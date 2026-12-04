@@ -20,7 +20,7 @@ export function LangSwitch({ locale }: { locale: Locale }) {
             lang={target}
             aria-current={current ? 'true' : undefined}
             className={`inline-flex min-h-6 min-w-6 items-center justify-center px-1 no-underline ${
-              current ? 'font-semibold' : 'text-ink-2 hover:text-ink opacity-70 hover:opacity-100'
+              current ? 'font-semibold' : 'text-ink-2 hover:text-ink'
             }`}
           >
             {target.toUpperCase()}

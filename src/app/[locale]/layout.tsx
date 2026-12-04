@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
       <body>
         <a
           href="#main"
-          className="bg-ink text-ground mono sr-only z-40 px-3.5 py-2.5 text-xs focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          className="bg-ink text-ground mono sr-only z-40 px-3.5 py-2.5 text-xs focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-3.5 focus:py-2.5"
         >
           {SHELL.skip[locale]}
         </a>

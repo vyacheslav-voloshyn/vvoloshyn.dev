@@ -85,3 +85,22 @@ test('header controls are at least 24 px square', async ({ page }) => {
     expect(h).toBeGreaterThanOrEqual(24);
   }
 });
+
+test('A-01 is current on a sheet route and nothing is current on home', async ({ page }) => {
+  await page.goto('/cs/work/pujdu');
+  const current = page.locator('header nav ol a[aria-current="true"]');
+  await expect(current).toHaveCount(1);
+  await expect(current).toContainText('A-01');
+  await page.goto('/');
+  await expect(page.locator('header nav ol a[aria-current]')).toHaveCount(0);
+});
+
+test('the mark link name starts with its visible text', async ({ page }) => {
+  await page.goto('/');
+  const mark = page.locator('header a[href="/"]').first();
+  await expect(mark).not.toHaveAttribute('aria-label', /.+/);
+  const name = (await mark.evaluate((a) => a.textContent ?? '')).trim();
+  expect(name.startsWith('VV')).toBe(true);
+  if ((page.viewportSize()?.width ?? 0) > 760)
+    expect((await mark.innerText()).toLowerCase()).toContain('sheet set');
+});

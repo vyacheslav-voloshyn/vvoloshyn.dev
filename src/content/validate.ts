@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { imageSize } from 'image-size';
 import { LOCALES, type L, type Locale } from '@/i18n/locales';
+import { PATH } from './path';
 import { SITE } from './site';
 import { SHEETS, SHEET_SLUGS } from './sheets';
 import type { Img, Sheet } from './types';
@@ -324,10 +325,11 @@ export function validateSheet(sheet: Sheet, index: number): Issue[] {
   return issues;
 }
 
-/** Every registered sheet plus the page-scope modules that exist so far. */
+/** Every sheet, the Path (dash and self-offer rules only) and the page-scope modules that exist so far. */
 export function validateContent(): Issue[] {
   return [
     ...SHEETS.flatMap((sheet) => validateSheet(sheet, SHEET_SLUGS.indexOf(sheet.slug))),
+    ...textIssues(collectTexts(PATH, 'PATH')),
     ...validatePageStrings('SITE', SITE),
     ...validatePageStrings('UI', { THEME, SHELL }),
   ];

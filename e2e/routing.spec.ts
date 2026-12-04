@@ -60,6 +60,15 @@ test('www host redirects to the apex', async ({ request }) => {
   expect(new URL(response.headers()['location']).href).toBe('https://vvoloshyn.dev/');
 });
 
+test('www host redirect carries the path', async ({ request }) => {
+  const response = await request.get('/work/be-fit-prg', {
+    maxRedirects: 0,
+    headers: { Host: 'www.vvoloshyn.dev' },
+  });
+  expect(response.status()).toBe(308);
+  expect(response.headers()['location']).toBe('https://vvoloshyn.dev/work/be-fit-prg');
+});
+
 for (const path of NOT_FOUND) {
   test(`${path} answers 404 with the register page`, async ({ request }) => {
     const response = await request.get(path, { maxRedirects: 0 });

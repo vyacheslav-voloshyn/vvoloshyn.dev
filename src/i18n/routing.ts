@@ -14,7 +14,7 @@ export function siteRewrites(): {
     beforeFiles: [
       { source: '/', destination: `/${DEFAULT_LOCALE}` },
       { source: '/contact', destination: `/${DEFAULT_LOCALE}/contact` },
-      { source: '/work/:slug', destination: `/${DEFAULT_LOCALE}/work/:slug` },
+      { source: '/work/:slug([^/.]+)', destination: `/${DEFAULT_LOCALE}/work/:slug` },
     ],
     afterFiles: [],
     fallback: [],

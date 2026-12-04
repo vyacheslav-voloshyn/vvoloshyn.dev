@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// Mirrors SHEET_SLUGS in src/content/sheets/index.ts, the source of truth.
 const SLUGS = [
   'be-fit-prg',
   'pulmonology',

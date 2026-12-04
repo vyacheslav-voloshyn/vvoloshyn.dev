@@ -1,12 +1,15 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const LIST = join('.private', 'prusa-sources.md');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LIST = join(ROOT, '.private', 'prusa-sources.md');
 
 // Public names that may appear in tracked files.
 const ALLOWED = new Set([
   'prusa-connect',
+  'prusa3d',
   'prusa3d/prusa-connect',
   'github.com/prusa3d/prusa-connect',
   'design/screens',
@@ -15,6 +18,8 @@ const ALLOWED = new Set([
 
 const clean = (token) =>
   token
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//i, '')
+    .replace(/[*_<>]/g, '')
     .replace(/^[("'`[]+|[)"'`\],;:.]+$/g, '')
     .replace(/\/+$/, '')
     .toLowerCase();
@@ -22,24 +27,28 @@ const clean = (token) =>
 /** Deny entries for one token of a list line; empty when it is not a repository entry. */
 function entriesFor(raw) {
   const token = clean(raw);
-  if (token === '') return [];
+  if (token.length < 3) return [];
   if (!token.includes('/')) return token.includes('-') ? [token] : [];
   const segments = token
     .replace(/^~\/src\//, '')
     .split('/')
     .filter(Boolean);
   if (segments.length > 1 && segments[0].includes('.')) segments.shift();
-  const last = segments.at(-1);
-  const entries = [segments.join('/'), segments.slice(-2).join('/')];
-  if (last.includes('-')) entries.push(last);
-  return entries;
+  const full = segments.join('/');
+  if (ALLOWED.has(full)) return [];
+  const entries = [full, segments.slice(-2).join('/'), segments[0]];
+  for (const segment of segments) {
+    if (segment.includes('-')) entries.push(segment);
+  }
+  return entries.filter((entry) => entry.length >= 3);
 }
 
 function denyList(text) {
   const deny = new Set();
   for (const line of text.split('\n')) {
-    if (!line.startsWith('- ')) continue;
-    for (const token of line.slice(2).split(/\s+/)) {
+    const item = line.match(/^\s*[-*]\s+(.*)$/);
+    if (!item) continue;
+    for (const token of item[1].split(/\s+/)) {
       for (const entry of entriesFor(token)) {
         if (!ALLOWED.has(entry)) deny.add(entry);
       }

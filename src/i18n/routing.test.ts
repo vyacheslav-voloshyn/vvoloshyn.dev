@@ -27,7 +27,14 @@ describe('siteRewrites', () => {
     expect(siteRewrites().beforeFiles.map((x) => x.source)).toEqual([
       '/',
       '/contact',
-      '/work/:slug',
+      '/work/:slug([^/.]+)',
     ]);
+  });
+
+  it('does not match dotted paths, so files in public/ stay reachable', () => {
+    const source = siteRewrites().beforeFiles[2].source;
+    const pattern = new RegExp(`^${source.replace(':slug', '')}$`);
+    expect(pattern.test('/work/pujdu')).toBe(true);
+    expect(pattern.test('/work/x.webp')).toBe(false);
   });
 });

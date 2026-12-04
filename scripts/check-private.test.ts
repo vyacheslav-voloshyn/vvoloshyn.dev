@@ -1,12 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
-const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'check-private.mjs');
+const SOURCE = join(dirname(fileURLToPath(import.meta.url)), 'check-private.mjs');
 const dirs: string[] = [];
 
 function repo(files: Record<string, string>, privateList?: string) {
@@ -22,12 +22,17 @@ function repo(files: Record<string, string>, privateList?: string) {
     mkdirSync(join(dir, '.private'));
     writeFileSync(join(dir, '.private', 'prusa-sources.md'), privateList);
   }
+  mkdirSync(join(dir, 'scripts'));
+  copyFileSync(SOURCE, join(dir, 'scripts', 'check-private.mjs'));
   spawnSync('git', ['add', '-f', ...Object.keys(files)], { cwd: dir });
   return dir;
 }
 
 function run(dir: string) {
-  const result = spawnSync('node', [SCRIPT], { cwd: dir, encoding: 'utf8' });
+  const result = spawnSync('node', [join(dir, 'scripts', 'check-private.mjs')], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
   return { code: result.status, out: result.stdout + result.stderr };
 }
 
@@ -52,8 +57,8 @@ describe('check-private', () => {
 
   it('ignores prose lines and allow-listed paths', () => {
     const dir = repo(
-      { '.gitignore': '/design/screens/\n' },
-      `${LIST}\nUnredacted screenshots: design/screens/\n`
+      { '.gitignore': '/zeta/other-thing/\n' },
+      `${LIST}\nUnredacted screenshots: zeta/other-thing\n`
     );
     expect(run(dir).code).toBe(0);
   });

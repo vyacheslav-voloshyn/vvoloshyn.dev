@@ -51,7 +51,8 @@ export function RevisionCanvas({
 }) {
   const still = useStill();
   const arrived = useArrivedBySoftNav();
-  const [rev, setRev] = useState<Rev>(arrived && !still ? 'a' : 'c');
+  const [playing, setRev] = useState<Rev>(arrived && !still ? 'a' : 'c');
+  const rev = still ? 'c' : playing;
   const figure = useRef<HTMLElement>(null);
   const run = useRef(0);
   const cancel = useRef<() => void>(() => {});
@@ -64,7 +65,13 @@ export function RevisionCanvas({
 
   const play = useCallback(async () => {
     const id = ++run.current;
-    const { gsap } = await import('gsap');
+    let gsap: typeof import('gsap').gsap;
+    try {
+      ({ gsap } = await import('gsap'));
+    } catch {
+      if (id === run.current) setRev('c');
+      return;
+    }
     const fig = figure.current;
     if (!fig || id !== run.current) return;
     cancel.current();
@@ -89,7 +96,14 @@ export function RevisionCanvas({
       .fromTo(
         strokes,
         { strokeDasharray: 1, strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: 0.75, ease: 'power3.inOut', stagger: 0.026 },
+        {
+          strokeDashoffset: 0,
+          duration: 0.75,
+          ease: 'power2.inOut',
+          stagger: 0.026,
+          // The unit-less dash offset would otherwise be rounded to whole pixels every frame.
+          autoRound: false,
+        },
         0
       )
       .call(setRev, ['b'], 1.5)
@@ -124,6 +138,10 @@ export function RevisionCanvas({
       setRev('c');
     };
   }, [arrived, still, play, stop]);
+
+  useEffect(() => {
+    if (still) stop();
+  }, [still, stop]);
 
   useEffect(() => stop, [stop]);
 

@@ -132,8 +132,22 @@ test.describe('revisions', () => {
 
   test('Redraw runs A, then B, then C', async ({ page }) => {
     await page.goto(path('be-fit-prg'));
-    await redraw(page).click();
-    await expect(figure(page)).toHaveAttribute('data-rev', 'a', { timeout: 1000 });
+    await expect(async () => {
+      await redraw(page).click();
+      await expect(figure(page)).toHaveAttribute('data-rev', 'a', { timeout: 1000 });
+    }).toPass();
+    await expect
+      .poll(() =>
+        figure(page)
+          .locator('[data-layer="sketch"] path')
+          .evaluateAll((paths) =>
+            paths.some((p) => {
+              const offset = parseFloat(getComputedStyle(p).strokeDashoffset);
+              return offset > 0 && offset < 1;
+            })
+          )
+      )
+      .toBe(true);
     await expect(figure(page)).toHaveAttribute('data-rev', 'b', { timeout: 3000 });
     await expect(figure(page)).toHaveAttribute('data-rev', 'c', { timeout: 3000 });
     await expect(figure(page).getByText(UI.revTags.c.en)).toBeVisible();
@@ -142,7 +156,10 @@ test.describe('revisions', () => {
 
   test('a superseded sheet keeps its tag while it is redrawn', async ({ page }) => {
     await page.goto(path('pujdu'));
-    await redraw(page).click();
+    await expect(async () => {
+      await redraw(page).click();
+      await expect(figure(page)).toHaveAttribute('data-rev', 'a', { timeout: 1000 });
+    }).toPass();
     await expect(figure(page)).toHaveAttribute('data-rev', 'b', { timeout: 3000 });
     const header = figure(page).locator('header');
     await expect(header).toContainText(UI.superseded.en);
@@ -163,10 +180,18 @@ test.describe('revisions', () => {
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 
-    test('the Redraw button is hidden and the sheet stays at Rev C', async ({ page }) => {
-      await page.goto(path('be-fit-prg'));
+    test('the Redraw button is hidden and a sheet reached by a link stays at Rev C', async ({
+      page,
+    }) => {
+      await page.goto('/');
+      await page
+        .getByRole('link', { name: new RegExp(SHEETS[0].title.en) })
+        .first()
+        .click();
+      await page.waitForURL(`**${path(SHEETS[0].slug)}`);
+      await expect(figure(page)).toHaveAttribute('data-rev', 'c', { timeout: 100 });
       await expect(redraw(page)).toBeHidden();
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(2000);
       await expect(figure(page)).toHaveAttribute('data-rev', 'c');
     });
   });

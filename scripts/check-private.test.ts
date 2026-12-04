@@ -55,7 +55,7 @@ describe('check-private', () => {
     expect(run(dir).code).toBe(0);
   });
 
-  it('ignores prose lines and allow-listed paths', () => {
+  it('ignores prose lines', () => {
     const dir = repo(
       { '.gitignore': '/zeta/other-thing/\n' },
       `${LIST}\nUnredacted screenshots: zeta/other-thing\n`
@@ -66,6 +66,29 @@ describe('check-private', () => {
   it('does not treat a shorter public name as a hit', () => {
     const dir = repo({ 'a.md': 'tool-suite\n' }, '- acme/tool-suite-extra\n');
     expect(run(dir).code).toBe(0);
+  });
+
+  it('scans the whole repository when run from a subdirectory', () => {
+    const dir = repo({ 'a.md': 'acme/secret-api\n', 'sub/b.md': 'clean\n' }, LIST);
+    expect(run(dir, join(dir, 'sub')).code).toBe(1);
+  });
+
+  it('denies the owner, repository and path of a wrapped URL entry', () => {
+    const list = '- <https://github.com/acme/secret-api>\n';
+    expect(run(repo({ 'a.md': 'see acme\n' }, list)).code).toBe(1);
+    expect(run(repo({ 'a.md': 'see secret-api\n' }, list)).code).toBe(1);
+    expect(run(repo({ 'a.md': 'see https:\n' }, list)).code).toBe(0);
+  });
+
+  it('keeps characters inside a token', () => {
+    const list = '- acme/my_repo-x\n';
+    expect(run(repo({ 'a.md': 'my_repo-x\n' }, list)).code).toBe(1);
+    expect(run(repo({ 'a.md': 'myrepo-x\n' }, list)).code).toBe(0);
+  });
+
+  it('does not deny the first segment of a host-less relative path', () => {
+    const list = '- design/screens/x.png\n';
+    expect(run(repo({ 'a.md': 'design\n' }, list)).code).toBe(0);
   });
 
   it('is skipped when the private list is absent', () => {

@@ -16,27 +16,33 @@ const ALLOWED = new Set([
   'design/prototype/img',
 ]);
 
+// Wrapping characters go first, then the scheme; characters inside a token stay.
 const clean = (token) =>
   token
+    .replace(/^[<>()*_"'`[]+|[<>()*_"'`\],;:.]+$/g, '')
     .replace(/^[a-z][a-z0-9+.-]*:\/\//i, '')
-    .replace(/[*_<>]/g, '')
-    .replace(/^[("'`[]+|[)"'`\],;:.]+$/g, '')
     .replace(/\/+$/, '')
     .toLowerCase();
 
 /** Deny entries for one token of a list line; empty when it is not a repository entry. */
 function entriesFor(raw) {
   const token = clean(raw);
+  const hadScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw.replace(/^[<>()*_"'`[]+/, ''));
   if (token.length < 3) return [];
   if (!token.includes('/')) return token.includes('-') ? [token] : [];
   const segments = token
     .replace(/^~\/src\//, '')
     .split('/')
     .filter(Boolean);
-  if (segments.length > 1 && segments[0].includes('.')) segments.shift();
+  let hosted = hadScheme || token.startsWith('~/src/');
+  if (segments.length > 1 && segments[0].includes('.')) {
+    segments.shift();
+    hosted = true;
+  }
   const full = segments.join('/');
   if (ALLOWED.has(full)) return [];
-  const entries = [full, segments.slice(-2).join('/'), segments[0]];
+  const entries = [full, segments.slice(-2).join('/')];
+  if (hosted) entries.push(segments[0]);
   for (const segment of segments) {
     if (segment.includes('-')) entries.push(segment);
   }
@@ -63,14 +69,15 @@ if (!existsSync(LIST)) {
 }
 
 const deny = denyList(readFileSync(LIST, 'utf8'));
-const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+const files = execFileSync('git', ['-C', ROOT, 'ls-files', '-z'], { encoding: 'utf8' })
   .split('\0')
   .filter(Boolean);
 
 let hits = 0;
 for (const file of files) {
-  if (!existsSync(file)) continue;
-  const buffer = readFileSync(file);
+  const path = join(ROOT, file);
+  if (!existsSync(path)) continue;
+  const buffer = readFileSync(path);
   if (buffer.includes(0)) continue;
   buffer
     .toString('utf8')

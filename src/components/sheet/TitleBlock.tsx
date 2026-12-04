@@ -1,4 +1,5 @@
 import { Arrow } from './Arrow';
+import { RevisionChips } from './RevisionCanvas';
 import { UI } from '@/content/ui';
 import type { Sheet } from '@/content/types';
 import type { Locale } from '@/i18n/locales';
@@ -33,23 +34,6 @@ function period({ from, to }: NonNullable<Sheet['period']>, locale: Locale): str
   return `${from} – ${to ?? UI.now[locale]}`;
 }
 
-/** Revision chips at rest: A and B are done, C is the current one. */
-function Revisions({ locale }: { locale: Locale }) {
-  const chip = 'border-hair text-ink-2 -mr-px flex-1 border px-1.5 py-1';
-  return (
-    <span className="flex">
-      <span className={`${chip} !border-ink !text-ink`}>{UI.revisions.a[locale]}</span>
-      <span className={`${chip} !border-ink !text-ink`}>{UI.revisions.b[locale]}</span>
-      <span
-        aria-current="step"
-        className={`${chip} !border-pencil-ink bg-pencil-ink !text-on-pencil`}
-      >
-        {UI.revisions.c[locale]}
-      </span>
-    </span>
-  );
-}
-
 export function TitleBlock({ sheet, locale }: { sheet: Sheet; locale: Locale }) {
   const t = UI.titleBlock;
   return (
@@ -75,7 +59,7 @@ export function TitleBlock({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
         ) : null}
       </Cell>
       <Cell label={t.revisions[locale]}>
-        <Revisions locale={locale} />
+        <RevisionChips />
       </Cell>
     </dl>
   );

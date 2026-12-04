@@ -70,7 +70,6 @@ export const UI = {
     period: { en: 'Period', cs: 'Období', ru: 'Период' } satisfies L,
     stack: { en: 'Stack', cs: 'Technologie', ru: 'Стек' } satisfies L,
     live: { en: 'Live', cs: 'Web', ru: 'Онлайн' } satisfies L,
-    status: { en: 'Status', cs: 'Stav', ru: 'Статус' } satisfies L,
     revisions: { en: 'Revisions', cs: 'Revize', ru: 'Ревизии' } satisfies L,
   },
   /** End of an open period, and of the open Path entry. */

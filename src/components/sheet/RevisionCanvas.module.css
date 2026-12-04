@@ -1,0 +1,60 @@
+/* The sheet figure carries data-rev. The rules below are the static state of
+   each revision; the timeline in RevisionCanvas.tsx tweens inline styles on top
+   and clears them when it ends, so Rev C is also what remains without script. */
+.fig [data-layer='sketch'],
+.fig [data-layer='wire'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.fig [data-layer='shot'] {
+  opacity: 1;
+}
+
+.fig[data-rev='a'] [data-layer='sketch'] {
+  opacity: 1;
+}
+.fig[data-rev='a'] [data-layer='sketch'] path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.fig[data-rev='a'] [data-layer='wire'] {
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+}
+.fig[data-rev='b'] [data-layer='sketch'] {
+  opacity: 0.32;
+}
+.fig[data-rev='b'] [data-layer='wire'] {
+  opacity: 1;
+}
+.fig[data-rev='a'] [data-layer='shot'],
+.fig[data-rev='b'] [data-layer='shot'] {
+  opacity: 0;
+  filter: grayscale(1) contrast(2.2) brightness(1.35) blur(5px);
+}
+
+.sketch path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.28;
+  stroke-linecap: round;
+}
+.sketch path[data-construction] {
+  stroke: var(--ink-2);
+  stroke-width: 0.18;
+}
+
+.wire rect {
+  fill: var(--wf);
+  stroke: var(--ink);
+  stroke-width: 0.2;
+}
+.wire text {
+  font: 400 2.1px var(--font-mono);
+  fill: var(--ink-2);
+  letter-spacing: 0.05px;
+}

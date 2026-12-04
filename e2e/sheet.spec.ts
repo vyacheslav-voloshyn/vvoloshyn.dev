@@ -114,3 +114,60 @@ test.describe('layout', () => {
     }
   }
 });
+
+test.describe('revisions', () => {
+  const figure = (page: Page) => page.locator('figure[data-rev]');
+  const redraw = (page: Page) => page.getByRole('button', { name: UI.redraw.en });
+
+  test('a direct load is Rev C and the screenshot is never hidden', async ({ page }) => {
+    await page.goto(path('be-fit-prg'));
+    const shot = figure(page).locator('img');
+    await expect(figure(page)).toHaveAttribute('data-rev', 'c');
+    for (let i = 0; i < 15; i++) {
+      expect(await shot.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+      await page.waitForTimeout(200);
+    }
+    await expect(figure(page)).toHaveAttribute('data-rev', 'c');
+  });
+
+  test('Redraw runs A, then B, then C', async ({ page }) => {
+    await page.goto(path('be-fit-prg'));
+    await redraw(page).click();
+    await expect(figure(page)).toHaveAttribute('data-rev', 'a', { timeout: 1000 });
+    await expect(figure(page)).toHaveAttribute('data-rev', 'b', { timeout: 3000 });
+    await expect(figure(page)).toHaveAttribute('data-rev', 'c', { timeout: 3000 });
+    await expect(figure(page).getByText(UI.revTags.c.en)).toBeVisible();
+    await expect(figure(page).locator('[aria-current="step"]')).toHaveText(UI.revisions.c.en);
+  });
+
+  test('a superseded sheet keeps its tag while it is redrawn', async ({ page }) => {
+    await page.goto(path('pujdu'));
+    await redraw(page).click();
+    await expect(figure(page)).toHaveAttribute('data-rev', 'b', { timeout: 3000 });
+    const header = figure(page).locator('header');
+    await expect(header).toContainText(UI.superseded.en);
+    await expect(header).not.toContainText(UI.revTags.b.en);
+  });
+
+  test('arriving from the register starts at Rev A', async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('link', { name: new RegExp(SHEETS[0].title.en) })
+      .first()
+      .click();
+    await page.waitForURL(`**${path(SHEETS[0].slug)}`);
+    await expect(figure(page)).toHaveAttribute('data-rev', 'a', { timeout: 500 });
+    await expect(figure(page)).toHaveAttribute('data-rev', 'c', { timeout: 4000 });
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('the Redraw button is hidden and the sheet stays at Rev C', async ({ page }) => {
+      await page.goto(path('be-fit-prg'));
+      await expect(redraw(page)).toBeHidden();
+      await page.waitForTimeout(500);
+      await expect(figure(page)).toHaveAttribute('data-rev', 'c');
+    });
+  });
+});

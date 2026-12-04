@@ -41,9 +41,9 @@ export const connectLocal: Sheet = {
     width: 1200,
     height: 750,
     alt: {
-      en: 'Connect Local dashboard with a printer card, a live camera and an empty temperature chart; printer name and host blurred',
-      cs: 'Nástěnka Connect Local s kartou tiskárny, živou kamerou a prázdným grafem teplot; název tiskárny a host jsou rozmazané',
-      ru: 'Дашборд Connect Local: карточка принтера, живая камера и пустой график температур; имя принтера и хост размыты',
+      en: 'Connect Local dashboard with a printer card, a live camera and an empty temperature chart; printer name blurred',
+      cs: 'Nástěnka Connect Local s kartou tiskárny, živou kamerou a prázdným grafem teplot; název tiskárny je rozmazaný',
+      ru: 'Дашборд Connect Local: карточка принтера, живая камера и пустой график температур; имя принтера размыто',
     },
   },
   lede: {

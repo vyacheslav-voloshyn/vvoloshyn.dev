@@ -34,6 +34,7 @@ function entriesFor(raw) {
     .replace(/^~\/src\//, '')
     .split('/')
     .filter(Boolean);
+  while (segments[0] === '.' || segments[0] === '..') segments.shift();
   let hosted = hadScheme || token.startsWith('~/src/');
   if (segments.length > 1 && segments[0].includes('.')) {
     segments.shift();

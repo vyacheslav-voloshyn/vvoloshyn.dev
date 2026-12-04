@@ -28,9 +28,9 @@ function repo(files: Record<string, string>, privateList?: string) {
   return dir;
 }
 
-function run(dir: string) {
+function run(dir: string, cwd = dir) {
   const result = spawnSync('node', [join(dir, 'scripts', 'check-private.mjs')], {
-    cwd: dir,
+    cwd,
     encoding: 'utf8',
   });
   return { code: result.status, out: result.stdout + result.stderr };
@@ -89,6 +89,11 @@ describe('check-private', () => {
   it('does not deny the first segment of a host-less relative path', () => {
     const list = '- design/screens/x.png\n';
     expect(run(repo({ 'a.md': 'design\n' }, list)).code).toBe(0);
+  });
+
+  it('does not take a leading . or .. segment for a host', () => {
+    expect(run(repo({ 'a.md': 'design\n' }, '- ./design/other/x.png\n')).code).toBe(0);
+    expect(run(repo({ 'a.md': 'acme\n' }, '- ../acme/tool\n')).code).toBe(0);
   });
 
   it('is skipped when the private list is absent', () => {

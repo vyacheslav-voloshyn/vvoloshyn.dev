@@ -47,4 +47,4 @@ All copy and project data live in `src/content`.
 
 ## Deployment
 
-A push to `main` deploys on Vercel. CI runs the check named `Build and Test` on every push and pull request.
+A push to `main` deploys on Vercel. CI runs the check named `Build and Test` on pushes to `main` and on pull requests into `main`.

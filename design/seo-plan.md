@@ -251,7 +251,7 @@ Title pattern: `<Project>: <what it is>` and the template appends the name. Keep
 
 | Slug          | en                                              | cs                                            | ru                                              | uk                                            |
 | ------------- | ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------- | --------------------------------------------- |
-| be-fit-prg    | be-fit-prg.cz: booking for a personal trainer   | be-fit-prg.cz: rezervace k osobnímu trenérovi | be-fit-prg.cz: запись к персональному тренеру   | be-fit-prg.cz: запис до персонального тренера |
+| be-fit-prg    | be-fit-prg.cz: booking for a personal trainer   | be-fit-prg.cz: rezervace k osobní trenérce | be-fit-prg.cz: запись к персональному тренеру   | be-fit-prg.cz: запис до персонального тренера |
 | pulmonology   | Pulmonology.cz: website of a pulmonology clinic | Pulmonology.cz: web plicní kliniky            | Pulmonology.cz: сайт пульмонологической клиники | Pulmonology.cz: сайт пульмонологічної клініки |
 | prusa-connect | Prusa Connect: cloud for Prusa 3D printers      | Prusa Connect: cloud pro 3D tiskárny Prusa    | Prusa Connect: облако для 3D-принтеров Prusa    | Prusa Connect: хмара для 3D-принтерів Prusa   |
 | connect-farm  | Connect Farm: print-farm management             | Connect Farm: správa tiskové farmy            | Connect Farm: управление фермой 3D-печати       | Connect Farm: керування фермою 3D-друку       |
@@ -267,7 +267,7 @@ Examples:
 | Slug          | Locale | Description                                                                                                                                                  |
 | ------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | be-fit-prg    | en     | Booking site for a personal trainer in Prague: free-slot picker, client area with lesson balance, Telegram reminders and calendar invites. Built end to end. |
-| be-fit-prg    | cs     | Rezervační web osobního trenéra v Praze: výběr volných termínů, klientská zóna se zůstatkem lekcí, připomínky v Telegramu a pozvánky do kalendáře.           |
+| be-fit-prg    | cs     | Rezervační web osobní trenérky v Praze: výběr volných termínů, klientská zóna se zůstatkem lekcí, připomínky v Telegramu a pozvánky do kalendáře.           |
 | be-fit-prg    | ru     | Сайт записи к персональному тренеру в Праге: выбор свободного времени, личный кабинет с балансом занятий, напоминания в Telegram и приглашения в календарь.  |
 | be-fit-prg    | uk     | Сайт запису до персонального тренера в Празі: вибір вільного часу, особистий кабінет із балансом занять, нагадування в Telegram і запрошення в календар.     |
 | prusa-connect | en     | Prusa Connect, the cloud service for Prusa 3D printers: live printer status, files, materials and remote printing. Fullstack work at Prusa Research.         |
@@ -432,7 +432,7 @@ Notes:
       "@type": "WebPage",
       "@id": "https://vvoloshyn.dev/cs/work/be-fit-prg#webpage",
       "url": "https://vvoloshyn.dev/cs/work/be-fit-prg",
-      "name": "be-fit-prg.cz: rezervace k osobnímu trenérovi",
+      "name": "be-fit-prg.cz: rezervace k osobní trenérce",
       "inLanguage": "cs",
       "isPartOf": { "@id": "https://vvoloshyn.dev/#website" },
       "author": { "@id": "https://vvoloshyn.dev/#person" },

@@ -73,19 +73,19 @@ export const beFitPrg: Sheet = {
   technicalNote: {
     en: [
       'The reminder the day before a lesson has no one to send it, so a scheduled job does. A weekly lesson is stored as a rule, with no row of its own to mark as reminded. The job first turns the next 26 hours of the schedule into real lessons and only then looks for the ones still owed a reminder.',
-      'The job takes every lesson that starts between one and 26 hours from now. Vercel runs it every evening, and that run can start up to an hour late and in winter starts an hour earlier by Prague time, so 26 hours still reach the last lesson of the next day. A lesson that one run misses gets its reminder from the next run, a little late. From 22:00 to 06:00 Prague time the job sends nothing.',
+      'The job is called every hour, and Vercel also runs it once every evening as a fallback. It takes every lesson that starts between one and 26 hours from now, so the evening run alone still reaches the last lesson of the next day, even when it starts up to an hour late and, in winter, an hour earlier by Prague time. A lesson one run misses is still inside the window at the next. From 22:00 to 06:00 Prague time the job sends nothing.',
       'A lesson is never reminded twice, even when two runs overlap. A single database update marks the due lessons as reminded and returns only the rows it actually changed, and messages go out only for those rows. The mark is written before the message: a lost message costs one reminder, while a lost mark would send every reminder again.',
       'The message goes to Telegram when the client has connected the bot and by email otherwise. Booking confirmations link or attach a calendar file written by hand to the iCalendar standard. Its 75-character line limit is counted in bytes, and Cyrillic and accented Czech letters take more than one byte, so long lines are folded without splitting a letter.',
     ],
     cs: [
       'Připomínku den před lekcí nemá kdo poslat, a tak ji posílá naplánovaná úloha. Pravidelná týdenní lekce je uložená jako pravidlo a nemá vlastní řádek, který by šlo označit jako připomenutý. Úloha proto nejdřív převede rozvrh na příštích 26 hodin na skutečné lekce a teprve potom hledá ty, kterým připomínka ještě nepřišla.',
-      'Úloha bere každou lekci, která začíná za jednu až 26 hodin. Vercel ji spouští každý večer. Ten běh může začít až o hodinu později a v zimě začíná podle pražského času o hodinu dřív, takže 26 hodin stále dosáhne na poslední lekci následujícího dne. Lekce, kterou jeden běh mine, dostane připomínku od dalšího, jen o něco později. Mezi 22:00 a 6:00 pražského času úloha nic neposílá.',
+      'Úlohu volá plánovač každou hodinu a Vercel ji navíc jako zálohu spouští každý večer. Bere každou lekci, která začíná za jednu až 26 hodin, takže i samotný večerní běh dosáhne na poslední lekci následujícího dne, i když začne až o hodinu později a v zimě podle pražského času o hodinu dřív. Lekce, kterou jeden běh mine, je při dalším běhu stále v okně. Mezi 22:00 a 6:00 pražského času úloha nic neposílá.',
       'Žádná lekce nedostane připomínku dvakrát, ani když se dva běhy překryjí. Jediný zápis do databáze označí lekce jako připomenuté a vrátí jen řádky, které opravdu změnil, a zprávy odejdou jen pro ně. Značka se zapisuje před odesláním zprávy: ztracená zpráva stojí jednu připomínku, ztracená značka by poslala všechny znovu.',
       'Pokud klientka připojila bota, zpráva jde do Telegramu, jinak e-mailem. Potvrzení rezervace odkazuje na soubor do kalendáře nebo ho přikládá; soubor je psaný ručně podle standardu iCalendar. Jeho limit 75 znaků na řádek se počítá v bajtech a azbuka i česká písmena s diakritikou zabírají víc než jeden bajt, takže se dlouhé řádky zalamují tak, aby se žádné písmeno nerozdělilo.',
     ],
     ru: [
       'Напоминание накануне занятия некому отправить, поэтому его отправляет задача по расписанию. Еженедельное занятие хранится как правило, и у него нет своей строки, которую можно пометить как напомненную. Задача сначала превращает расписание на ближайшие 26 часов в настоящие занятия и только потом ищет те, которым напоминание ещё положено.',
-      'Задача берёт каждое занятие, до начала которого от одного до 26 часов. Vercel запускает её каждый вечер. Этот запуск может опоздать на час, а зимой по пражскому времени стартует на час раньше, и 26 часов всё равно хватает до последнего занятия следующего дня. Занятие, которое один запуск пропустил, получит напоминание от следующего, чуть позже. С 22:00 до 06:00 по пражскому времени задача ничего не шлёт.',
+      'Задачу каждый час вызывает планировщик, а Vercel в качестве запасного варианта запускает её каждый вечер. Она берёт каждое занятие, до начала которого от одного до 26 часов, поэтому даже один вечерний запуск достаёт до последнего занятия следующего дня, хотя может опоздать на час, а зимой по пражскому времени стартует на час раньше. Занятие, которое один запуск пропустил, при следующем всё ещё в окне. С 22:00 до 06:00 по пражскому времени задача ничего не шлёт.',
       'Ни одно занятие не получит напоминание дважды, даже если два запуска совпали. Одно обновление в базе помечает занятия как напомненные и возвращает только те строки, которые действительно изменило, и сообщения уходят только по ним. Отметка ставится до отправки: потерянное сообщение стоит одного напоминания, а потерянная отметка отправила бы все напоминания заново.',
       'Если клиентка подключила бота, сообщение приходит в Telegram, иначе на почту. В подтверждении записи есть ссылка на файл календаря или сам файл, собранный вручную по стандарту iCalendar. Его предел в 75 символов на строку считается в байтах, а кириллица и чешские буквы с диакритикой занимают больше одного байта, поэтому длинные строки переносятся так, чтобы не разрезать букву.',
     ],
@@ -157,12 +157,12 @@ export const beFitPrg: Sheet = {
   meta: {
     title: {
       en: 'be-fit-prg.cz: booking for a personal trainer',
-      cs: 'be-fit-prg.cz: rezervace k osobnímu trenérovi',
+      cs: 'be-fit-prg.cz: rezervace k osobní trenérce',
       ru: 'be-fit-prg.cz: запись к персональному тренеру',
     },
     description: {
       en: 'Booking site for a personal trainer in Prague: free-slot picker, client area with lesson balance, Telegram reminders and calendar invites. Built end to end.',
-      cs: 'Rezervační web osobního trenéra v Praze: výběr volných termínů, klientská zóna se zůstatkem lekcí, připomínky v Telegramu a pozvánky do kalendáře.',
+      cs: 'Rezervační web osobní trenérky v Praze: výběr volných termínů, klientská zóna se zůstatkem lekcí, připomínky v Telegramu a pozvánky do kalendáře.',
       ru: 'Сайт записи к персональному тренеру в Праге: выбор свободного времени, личный кабинет с балансом занятий, напоминания в Telegram и приглашения в календарь.',
     },
     ogAlt: {

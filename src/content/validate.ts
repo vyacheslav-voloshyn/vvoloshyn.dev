@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { imageSize } from 'image-size';
 import { LOCALES, type L, type Locale } from '@/i18n/locales';
 import { CONTACT } from './contact';
@@ -12,7 +12,8 @@ import { SHELL, THEME, UI } from './ui';
 
 export type Issue = { where: string; locale?: Locale; rule: string };
 
-const PUBLIC_DIR = fileURLToPath(new URL('../../public', import.meta.url));
+/** Tools run from the repository root, so the module reads the same under Vitest and Playwright. */
+const PUBLIC_DIR = join(process.cwd(), 'public');
 const EM_DASH = '—';
 
 /**

@@ -10,7 +10,7 @@ export const SITE: {
 } = {
   name: { en: 'Vyacheslav Voloshyn', cs: 'Vyacheslav Voloshyn', ru: 'Вячеслав Волошин' },
   email: 'vyacheslav.voloshyn@gmail.com',
-  github: 'https://github.com/slava-voloshyn',
+  github: 'https://github.com/vyacheslav-voloshyn',
   linkedin: 'https://www.linkedin.com/in/vyacheslav-voloshyn-74ab3b194/',
   city: { en: 'Prague', cs: 'Praha', ru: 'Прага' },
   revision: '2026-12',

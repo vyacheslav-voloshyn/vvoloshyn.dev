@@ -8,5 +8,5 @@ export function generateStaticParams() {
 
 export default async function Sheet({ params }: PageProps<'/[locale]/work/[slug]'>) {
   const { slug } = await params;
-  return <h1>{slug}</h1>;
+  return <h1 className="disp">{slug}</h1>;
 }

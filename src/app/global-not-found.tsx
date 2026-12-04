@@ -1,3 +1,6 @@
+import { ThemeScript } from '@/components/shell/ThemeScript';
+
+import { FONT_VARIABLES } from './fonts';
 import './globals.css';
 
 const LINES = [
@@ -23,7 +26,10 @@ const LINES = [
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" className={FONT_VARIABLES} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body data-page="not-found">
         <main>
           {LINES.map(({ lang, href, text, link }) => (

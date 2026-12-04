@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "rebuild",
+  "goal": "Take the vvoloshyn.dev rebuild from the plan in docs/superpowers/plans/2026-12-04-vvoloshyn-rebuild.md to production",
+  "mode": "team",
+  "language": "en",
+  "lead": {
+    "agent": "claude",
+    "model": "opus",
+    "effort": "high"
+  },
+  "roles": [
+    {
+      "name": "builder-a",
+      "agent": "claude",
+      "model": "sonnet",
+      "folders": ["src", "public", "scripts", "e2e", ".github", "docs/launch"],
+      "instructions": "Implements plan tasks the lead assigns, one task at a time, following the task's steps, the plan's Global Constraints and Protocols. Claims files before editing. Commits per task. Never pushes or merges."
+    },
+    {
+      "name": "builder-b",
+      "agent": "claude",
+      "model": "sonnet",
+      "folders": ["src", "public", "scripts", "e2e", ".github", "docs/launch"],
+      "instructions": "Same as builder-a. Takes tasks that can run in parallel with builder-a (separate sheets or layouts) and claims files so the two never edit the same file."
+    },
+    {
+      "name": "copy",
+      "agent": "claude",
+      "model": "opus",
+      "folders": ["src/content"],
+      "instructions": "Writes and fixes site copy in en, cs and ru for Phase 2 and Task 25, following spec 5.8 and the plan's CR protocol: facts only from the sources the spec allows, nothing invented, then .claude/skills/humanizer and .claude/skills/stop-slop. Czech and Russian are written as native copy, not translated sentence by sentence."
+    },
+    {
+      "name": "reviewer",
+      "agent": "claude",
+      "model": "opus",
+      "folders": [],
+      "instructions": "Reviews each finished task's diff against the spec, the plan task and Global Constraints; runs the plan's VC visual checks and the CR copy review for text it did not write. Reports blocking findings with file:line. Never edits code."
+    }
+  ],
+  "candidates": [
+    {
+      "name": "runner",
+      "agent": "claude",
+      "model": "haiku",
+      "notes": "Good at: running long commands (build, test suites, lint, Lighthouse, smoke) and returning a short digest; file searches.\nDo not give it: code changes, copy, review decisions."
+    }
+  ]
+}

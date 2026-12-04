@@ -30,24 +30,46 @@ for (const locale of LOCALES) {
     await expect(page.locator('h1')).toContainText(SITE.name[locale]);
   });
 
-  test(`${locale}: no overflow and no word broken across lines at 360 px`, async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
+  test(`${locale}: no overflow and no mid-word break at the project viewport`, async ({ page }) => {
     await page.goto(localePath(locale));
     await expectNoOverflow(page);
     expect(await brokenWords(page)).toEqual([]);
   });
 
-  test(`${locale}: no overflow and no word broken across lines at 1440 px`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test(`${locale}: no overflow and no mid-word break at 360 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(localePath(locale));
     await expectNoOverflow(page);
     expect(await brokenWords(page)).toEqual([]);
   });
 }
 
-/** Words of the H1 and the row titles that wrap in the middle (overflow-wrap: anywhere). */
+// A classic scrollbar takes 15 to 17 px of the page width but not of `vw`. Headless
+// Chromium has none, so the page is narrowed by padding on the root instead.
+test.describe('with a classic scrollbar', () => {
+  for (const locale of LOCALES) {
+    for (const width of [1000, 1100]) {
+      test(`${locale}: titles stay inside their column at ${width} px`, async ({ page }, info) => {
+        test.skip(info.project.name !== 'desktop', 'wide viewports are checked once');
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(localePath(locale));
+        await page.addStyleTag({ content: 'html { padding-right: 17px; }' });
+        await expectNoOverflow(page);
+        expect(await brokenWords(page)).toEqual([]);
+      });
+    }
+  }
+});
+
+/**
+ * Words of the H1 and the row titles that wrap in the middle for lack of room
+ * (overflow-wrap: anywhere). Hyphenation is switched off first: a hyphenated break is allowed.
+ */
 function brokenWords(page: Page): Promise<string[]> {
   return page.evaluate(() => {
+    const style = document.createElement('style');
+    style.textContent = 'h1, #work * { hyphens: manual !important; }';
+    document.head.append(style);
     const broken: string[] = [];
     const targets = document.querySelectorAll('h1, #work a > span:nth-child(2)');
     for (const el of targets) {
@@ -63,6 +85,7 @@ function brokenWords(page: Page): Promise<string[]> {
         }
       }
     }
+    style.remove();
     return broken;
   });
 }
@@ -100,8 +123,12 @@ test.describe('without JavaScript', () => {
 test('a tap on a row shows no preview sheet on a touch viewport', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'the preview is a desktop effect');
   await page.goto('/');
+  const preview = page.locator('[data-preview]');
+  await expect(preview).toHaveCount(0);
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
   await rows(page).first().tap();
-  await expect(page.locator('[data-preview]')).not.toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(preview).toHaveCount(0);
 });
 
 test('a hovered row shows the preview sheet with its number and title', async ({ page }, info) => {

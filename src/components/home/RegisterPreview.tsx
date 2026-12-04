@@ -11,8 +11,6 @@ export type Preview = {
   title: string;
   rev: string;
   src: `/work/${string}.webp`;
-  width: number;
-  height: number;
 };
 
 const WIDTH = 340;

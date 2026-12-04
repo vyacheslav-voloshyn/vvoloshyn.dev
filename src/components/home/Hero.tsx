@@ -18,13 +18,13 @@ export function Hero({ locale }: { locale: Locale }) {
   ] as const;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-7 pt-[clamp(36px,6vw,72px)] pb-7 max-[760px]:grid-cols-1">
-      <h1 className="disp col-span-full text-[clamp(2.9rem,8.4vw,6rem)] hyphens-none">
+      <h1 className="disp col-span-full text-[clamp(2.9rem,8.4vw,6rem)]">
         {SITE.name[locale]} <em className="text-pencil not-italic">/</em> {HOME.tagline[locale]}
       </h1>
       <div>
         <ol
           aria-label={chain.label[locale]}
-          className={`${styles.chain} before:bg-ink relative m-0 grid max-w-[620px] list-none grid-cols-4 p-0 pt-3.5 before:absolute before:inset-x-0 before:top-0 before:h-[1.5px] before:origin-left before:content-['']`}
+          className={`${styles.chain} before:bg-ink relative m-0 grid max-w-[620px] list-none grid-cols-[repeat(4,1fr)] p-0 pt-3.5 before:absolute before:inset-x-0 before:top-0 before:h-[1.5px] before:origin-left before:content-['']`}
         >
           {chain.steps.map((step, i) => (
             <li
@@ -47,7 +47,7 @@ export function Hero({ locale }: { locale: Locale }) {
         className={`${styles.fade} border-ink bg-sheet mono grid min-w-0 grid-cols-[auto_auto] self-end border-[1.5px] text-[11px]/[1.3] max-[760px]:justify-self-start`}
         style={delay(1)}
       >
-        <div className="border-ink face-display col-span-2 border-[.5px] px-2.5 py-[7px] text-xl/none font-[850] uppercase">
+        <div className="border-ink face-cond col-span-2 border-[.5px] px-2.5 py-[7px] text-xl/none font-[850] uppercase">
           {titleBlock.title[locale]}
         </div>
         {cells.map(([label, value]) => (

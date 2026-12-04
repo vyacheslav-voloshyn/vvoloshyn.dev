@@ -198,6 +198,10 @@
   font-family: var(--font-mono);
 }
 
+@utility face-cond {
+  font-family: var(--font-cond);
+}
+
 @utility face-display {
   font-family: var(--font-display);
 }

@@ -1,0 +1,146 @@
+<title>Cyrillic Type Sheets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;700&family=Martian+Mono:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@400..1000&family=Sofia+Sans:wght@400..700&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Golos+Text:wght@400..700&family=Science+Gothic:wdth,wght@50..200,100..900&family=Onest:wght@400..700&display=swap">
+<style>
+/* Layout: a type sheet set on millimetre film. Each candidate pairing is one sheet with a title block; the same copy is set in EN, CS and RU side by side. */
+:root {
+  --ground: #eef1f0; --sheet: #f8faf9; --ink: #14181b; --ink-2: #4b5357; --hair: #14181b2e;
+  --grid: #14181b14; --grid-fine: #14181b09; --pencil: #f04a00; --pencil-ink: #c43c00; --on-pencil: #ffffff;
+  --f-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #123f73; --sheet: #0f3766; --ink: #e6eefb; --ink-2: #b0c4e2; --hair: #e6eefb3d;
+    --grid: #e6eefb17; --grid-fine: #e6eefb09; --pencil: #ff6a26; --pencil-ink: #ff9a66; --on-pencil: #14181b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #123f73; --sheet: #0f3766; --ink: #e6eefb; --ink-2: #b0c4e2; --hair: #e6eefb3d;
+  --grid: #e6eefb17; --grid-fine: #e6eefb09; --pencil: #ff6a26; --pencil-ink: #ff9a66; --on-pencil: #14181b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font: 400 16px/1.55 "Hanken Grotesk", system-ui, sans-serif;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-fine) 1px, transparent 1px), linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+  background-size: 10mm 10mm, 10mm 10mm, 2mm 2mm, 2mm 2mm;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.lab { font: 600 11px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.lab b { color: var(--pencil-ink); font-weight: 600; }
+
+header.intro { padding-block: 40px 24px; display: grid; gap: 14px; }
+header.intro h1 { font: 850 clamp(44px, 8vw, 96px)/.86 "Archivo", "Arial Narrow", sans-serif; font-stretch: 62%; text-transform: uppercase; }
+header.intro p { max-width: 64ch; color: var(--ink-2); }
+
+.ctl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; padding-block: 8px 28px; }
+.ctl label { display: grid; gap: 6px; flex: 1 1 320px; min-width: 0; }
+.ctl input { font: 400 16px/1.3 var(--f-mono); color: var(--ink); background: var(--sheet); border: 1px solid var(--hair); padding: 11px 12px; width: 100%; border-radius: 0; }
+.ctl input:focus-visible, .ctl button:focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; }
+.ctl button { font: 600 11px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; background: none; color: var(--ink); border: 0; box-shadow: inset 0 0 0 1px var(--hair); padding: 13px 14px; cursor: pointer; }
+.ctl button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+
+.sheets { display: grid; gap: 28px; padding-bottom: 64px; }
+.sheet { background: var(--sheet); border: 1px solid var(--hair); box-shadow: 0 1px 2px #14181b14, 0 8px 16px -10px #14181b4d; }
+.tb { display: grid; grid-template-columns: auto 1fr; border-bottom: 1px solid var(--hair); }
+.tb .no { font: 600 13px/1 var(--f-mono); padding: 16px 18px; border-right: 1px solid var(--hair); color: var(--pencil-ink); display: grid; place-items: center; }
+.tb .meta { padding: 14px 18px; display: grid; gap: 6px; min-width: 0; }
+.tb h2 { font: 600 15px/1.3 var(--f-mono); letter-spacing: .02em; }
+.tb p { font-size: 15px; color: var(--ink-2); max-width: 80ch; }
+.rec { display: inline-block; background: var(--pencil); color: var(--on-pencil); font: 600 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 7px; margin-left: 8px; vertical-align: 2px; }
+
+.langs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lang { padding: 18px; display: grid; gap: 14px; align-content: start; min-width: 0; border-right: 1px solid var(--hair); }
+.lang:last-child { border-right: 0; }
+.lang .disp { font-family: var(--d); font-weight: var(--dw); font-stretch: var(--ds); text-transform: uppercase; line-height: .86; hyphens: auto; overflow-wrap: anywhere; }
+.lang .h1 { font-size: clamp(38px, 4.6vw, 64px); }
+.lang .h1 em { font-style: normal; color: var(--pencil); }
+.lang .h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.lang .stress { font-size: clamp(22px, 2.2vw, 30px); padding-top: 10px; border-top: 1px dashed var(--hair); }
+.lang .body { font-family: var(--b); font-size: 17px; line-height: 1.55; }
+.lang .body strong { font-weight: 700; }
+.lang .mono { font: 400 13px/1.5 var(--f-mono); color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .langs { grid-template-columns: minmax(0, 1fr); }
+  .lang { border-right: 0; border-bottom: 1px solid var(--hair); }
+  .lang:last-child { border-bottom: 0; }
+}
+</style>
+
+<header class="intro gut"><div class="wrap" style="display:grid;gap:14px">
+  <span class="lab">vvoloshyn.dev · <b>Type sheets</b> · EN / CS / RU</span>
+  <h1>Cyrillic type sheets</h1>
+  <p>The prototype's display face (Archivo) and body face (Hanken Grotesk) have no basic Cyrillic. Each sheet below sets the same prototype copy in English, Czech and Russian with one candidate pairing. Martian Mono stays for labels: it already covers Cyrillic. The last line in every column is a stress test: Czech carons and Russian Й under the tight .86 line height of the display style.</p>
+</div></header>
+
+<div class="ctl gut"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;width:100%">
+  <label for="own"><span class="lab">Try your own headline (all sheets, all columns)</span><input id="own" type="text" placeholder="e.g. Příliš žluťoučký kůň / Съешь же ещё этих мягких булок"></label>
+  <button id="reset" type="button">Reset copy</button>
+</div></div>
+
+<main class="sheets gut"><div class="wrap" id="sheets" style="display:grid;gap:28px"></div></main>
+
+<script>
+const COPY = {
+  en: { tag: 'EN', h1: 'Vyacheslav Voloshyn <em>/</em> built &amp; shipped', h2: 'Write to me',
+        body: 'Pick what your message is about, or just write. It comes straight to me. <strong>be-fit-prg.cz</strong>: booking with Telegram reminders, from the database to production.',
+        mono: 'A-01.1 · REV C · SCALE 1:1', stress: 'Path · seven years to scale' },
+  cs: { tag: 'CS', h1: 'Vyacheslav Voloshyn <em>/</em> navrženo a spuštěno', h2: 'Napište mi',
+        body: 'Vyberte, čeho se zpráva týká, nebo prostě pište. Přijde přímo mně. <strong>be-fit-prg.cz</strong>: rezervační systém s připomínkami v Telegramu, od databáze po produkci.',
+        mono: 'A-01.1 · REVIZE C · MĚŘÍTKO 1:1', stress: 'Příliš žluťoučký kůň úpěl ďábelské ódy' },
+  ru: { tag: 'RU', h1: 'Вячеслав Волошин <em>/</em> спроектировано и запущено', h2: 'Напишите мне',
+        body: 'Выберите тему сообщения или просто напишите. Оно придёт прямо ко мне. <strong>be-fit-prg.cz</strong>: онлайн-запись с напоминаниями в Telegram, от базы данных до продакшена.',
+        mono: 'A-01.1 · РЕВ. C · МАСШТАБ 1:1', stress: 'Съешь же ещё этих мягких французских булок, да выпей чаю' }
+};
+
+const SHEETS = [
+  { no: 'T-01', name: 'Archivo + Hanken Grotesk (prototype today)',
+    note: 'Baseline. In the RU column the browser falls back to a system face for every Cyrillic letter, so this pairing cannot ship for Russian as is. Keeping it for EN and CS means a second pairing only for RU.',
+    d: '"Archivo", "Arial Narrow", sans-serif', dw: 850, ds: '62%', b: '"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif' },
+  { no: 'T-02', name: 'Sofia Sans Extra Condensed + Sofia Sans', rec: true,
+    note: 'One superfamily from a Bulgarian foundry: Cyrillic is drawn natively, not added later. Extra Condensed at heavy weight keeps the narrow, tall voice of the prototype headlines; Sofia Sans for running text; Sofia Sans Condensed is there for in-between roles. Same look in all three languages.',
+    d: '"Sofia Sans Extra Condensed", "Arial Narrow", sans-serif', dw: 850, ds: 'normal', b: '"Sofia Sans", "Helvetica Neue", Arial, sans-serif' },
+  { no: 'T-03', name: 'Roboto Flex (condensed) + Golos Text',
+    note: 'Roboto Flex has a width axis from 25 to 151, so the condensed setting can be tuned to match Archivo closely. The letterforms read familiar (Roboto heritage). Golos Text is a Russian-designed text face with clear Cyrillic; its Latin is plainer than Hanken.',
+    d: '"Roboto Flex", "Arial Narrow", sans-serif', dw: 850, ds: '38%', b: '"Golos Text", "Helvetica Neue", Arial, sans-serif' },
+  { no: 'T-04', name: 'Science Gothic (narrow) + Onest',
+    note: 'Squared, technical lettering in the tradition of title-block and stencil faces, with a width axis. The most on-theme for a drawing set and the biggest change of character from the prototype. Onest is a neutral Cyrillic grotesk for text.',
+    d: '"Science Gothic", "Arial Narrow", sans-serif', dw: 800, ds: '55%', b: '"Onest", "Helvetica Neue", Arial, sans-serif' }
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let own = '';
+
+function render() {
+  document.getElementById('sheets').innerHTML = SHEETS.map(s => {
+    const style = `--d:${s.d};--dw:${s.dw};--ds:${s.ds};--b:${s.b}`.replace(/"/g, "'");
+    const cols = Object.values(COPY).map(c => `
+      <div class="lang" lang="${c.tag.toLowerCase()}" style="${style}">
+        <span class="lab"><b>${c.tag}</b> · ${s.no}</span>
+        <h3 class="disp h1">${own ? esc(own) : c.h1}</h3>
+        <h3 class="disp h2">${c.h2}</h3>
+        <p class="body">${c.body}</p>
+        <p class="mono">${c.mono}</p>
+        <p class="disp stress">${c.stress}</p>
+      </div>`).join('');
+    return `<section class="sheet" aria-labelledby="${s.no}">
+      <div class="tb"><span class="no">${s.no}</span><div class="meta">
+        <h2 id="${s.no}">${s.name}${s.rec ? '<span class="rec">Designer pick</span>' : ''}</h2>
+        <p>${s.note}</p></div></div>
+      <div class="langs">${cols}</div></section>`;
+  }).join('');
+}
+document.getElementById('own').addEventListener('input', e => { own = e.target.value.trim(); render(); });
+document.getElementById('reset').addEventListener('click', () => { own = ''; document.getElementById('own').value = ''; render(); });
+render();
+</script>

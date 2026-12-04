@@ -2,11 +2,13 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { imageSize } from 'image-size';
 import { LOCALES, type L, type Locale } from '@/i18n/locales';
+import { CONTACT } from './contact';
+import { HOME } from './home';
 import { PATH } from './path';
 import { SITE } from './site';
 import { SHEETS, SHEET_SLUGS } from './sheets';
 import type { Img, Sheet } from './types';
-import { SHELL, THEME } from './ui';
+import { SHELL, THEME, UI } from './ui';
 
 export type Issue = { where: string; locale?: Locale; rule: string };
 
@@ -289,6 +291,21 @@ function stackIssues(sheet: Sheet, at: string, texts: Text[]): Issue[] {
   return issues;
 }
 
+/** Description 110 to 165 characters and title at most 60, per locale. */
+export function validateMeta(where: string, meta: { title: L; description: L }): Issue[] {
+  const issues: Issue[] = [];
+  for (const locale of LOCALES) {
+    const { title, description } = meta;
+    if (description[locale].length < 110 || description[locale].length > 165) {
+      issues.push({ where: `${where}.description`, locale, rule: 'meta-length' });
+    }
+    if (title[locale].length > 60) {
+      issues.push({ where: `${where}.title`, locale, rule: 'meta-length' });
+    }
+  }
+  return issues;
+}
+
 export function validateSheet(sheet: Sheet, index: number): Issue[] {
   const at = sheet.slug;
   const issues: Issue[] = [];
@@ -296,15 +313,7 @@ export function validateSheet(sheet: Sheet, index: number): Issue[] {
     issues.push({ where: at, rule: 'number' });
   }
   issues.push(...parityIssues(sheet, at));
-  for (const locale of LOCALES) {
-    const { title, description } = sheet.meta;
-    if (description[locale].length < 110 || description[locale].length > 165) {
-      issues.push({ where: `${at}.meta.description`, locale, rule: 'meta-length' });
-    }
-    if (title[locale].length > 60) {
-      issues.push({ where: `${at}.meta.title`, locale, rule: 'meta-length' });
-    }
-  }
+  issues.push(...validateMeta(`${at}.meta`, sheet.meta));
   const texts = collectTexts(sheet, at);
   issues.push(...textIssues(texts));
   issues.push(...stackIssues(sheet, at, texts));
@@ -325,12 +334,16 @@ export function validateSheet(sheet: Sheet, index: number): Issue[] {
   return issues;
 }
 
-/** Every sheet, the Path (dash and self-offer rules only) and the page-scope modules that exist so far. */
+/** Every sheet, the Path (dash and self-offer rules only), the page-scope modules and their metadata. */
 export function validateContent(): Issue[] {
   return [
     ...SHEETS.flatMap((sheet) => validateSheet(sheet, SHEET_SLUGS.indexOf(sheet.slug))),
     ...textIssues(collectTexts(PATH, 'PATH')),
     ...validatePageStrings('SITE', SITE),
-    ...validatePageStrings('UI', { THEME, SHELL }),
+    ...validatePageStrings('UI', { THEME, SHELL, UI }),
+    ...validatePageStrings('HOME', HOME),
+    ...validatePageStrings('CONTACT', CONTACT),
+    ...validateMeta('HOME.meta', HOME.meta),
+    ...validateMeta('CONTACT.meta', CONTACT.meta),
   ];
 }

@@ -17,3 +17,6 @@ export const SITE: {
 };
 
 export const CONTACT_FORM_ENABLED = true;
+
+/** Last content change; `dateModified` of pages without their own date. */
+export const CONTENT_UPDATED_AT = '2026-12-04';

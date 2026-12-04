@@ -4,6 +4,7 @@ import {
   GENERIC_TECH_TERMS,
   containsSelfOffer,
   validateContent,
+  validateMeta,
   validatePageStrings,
   validateSheet,
 } from './validate';
@@ -244,6 +245,17 @@ describe('validatePageStrings', () => {
     const issues = validatePageStrings('HOME', { a: l('Our Pricing page') });
     expect(issues.map((i) => i.rule)).toContain('self-offer');
     expect(validatePageStrings('HOME', { a: l('Preservices') })).toEqual([]);
+  });
+});
+
+describe('validateMeta', () => {
+  it('flags a page title over 60 characters and a short description', () => {
+    const meta = { title: l('T'.repeat(61), 'Titul', 'Заголовок'), description: l(description) };
+    meta.description = { ...meta.description, ru: 'Коротко' };
+    expect(validateMeta('HOME.meta', meta)).toEqual([
+      { where: 'HOME.meta.title', locale: 'en', rule: 'meta-length' },
+      { where: 'HOME.meta.description', locale: 'ru', rule: 'meta-length' },
+    ]);
   });
 });
 

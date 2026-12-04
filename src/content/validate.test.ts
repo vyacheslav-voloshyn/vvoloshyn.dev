@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Img, Sheet } from './types';
 import {
   GENERIC_TECH_TERMS,
+  containsSelfOffer,
   validateContent,
   validatePageStrings,
   validateSheet,
@@ -156,6 +157,18 @@ describe('validateSheet', () => {
       layout: { kind: 'assembly', image, parts: [part, part, { ...part, x: 101 }] },
     };
     expect(rules(out)).toContain('parts');
+    const negative = { ...part, x: 49, y: 93, dx: -14, dy: -4 };
+    const signed: Sheet = {
+      ...sheet,
+      layout: { kind: 'assembly', image, parts: [part, part, negative] },
+    };
+    expect(rules(signed)).toEqual([]);
+    const outside = { ...part, x: 5, y: 50, dx: -14, dy: 0 };
+    const lost: Sheet = {
+      ...sheet,
+      layout: { kind: 'assembly', image, parts: [part, part, outside] },
+    };
+    expect(rules(lost)).toContain('parts');
     const ok: Sheet = { ...sheet, layout: { kind: 'assembly', image, parts: [part, part, part] } };
     expect(rules(ok)).toEqual([]);
   });
@@ -175,11 +188,16 @@ describe('tech term matching', () => {
   it('does not trip on the English word "go"', () => {
     expect(rules(noStack("Let's go"))).toEqual([]);
     expect(rules(noStack('Where to go next'))).toEqual([]);
-    expect(rules(noStack('Go to the register'))).toEqual([]);
   });
 
-  it('flags "Go" written as a language name', () => {
+  it('flags "Go" written as a language name, also at the start of the text', () => {
     expect(rules(noStack('Written in Go'))).toContain('tech-name');
+    expect(rules(noStack('Go services handle telemetry'))).toContain('tech-name');
+  });
+
+  it('allows a plural and matches Node', () => {
+    expect(rules(noStack('Live WebSockets'))).toContain('tech-name');
+    expect(rules(noStack('Runs on Node'))).toContain('tech-name');
   });
 
   it('matches whole words only', () => {
@@ -192,7 +210,29 @@ describe('tech term matching', () => {
   });
 });
 
+describe('word rules', () => {
+  it('matches self-offer inflections and non-breaking spaces', () => {
+    expect(containsSelfOffer('Я фрилансер')).toBe(true);
+    expect(containsSelfOffer('на фрилансе')).toBe(true);
+    expect(containsSelfOffer('A freelancer')).toBe(true);
+    expect(containsSelfOffer('ищу\u00a0работу')).toBe(true);
+    expect(containsSelfOffer('Open to workshops')).toBe(false);
+  });
+
+  it('flags a dash in a string without a locale', () => {
+    const sheet = fixture();
+    const dashed = { ...sheet, live: { href: 'https://example.com', label: 'a \u2014 b' } };
+    expect(rules(dashed)).toContain('dash');
+  });
+});
+
 describe('validatePageStrings', () => {
+  it('still checks the strings of from/to label objects', () => {
+    const label = { from: l('Pricing'), to: l('Fine') };
+    expect(validatePageStrings('PATH', label).map((i) => i.rule)).toContain('self-offer');
+    expect(validatePageStrings('PATH', { from: 'pricing', slug: 'pricing' })).toEqual([]);
+  });
+
   it('flags page-scope words in whole-word, case-insensitive form', () => {
     const issues = validatePageStrings('HOME', { a: l('Our Pricing page') });
     expect(issues.map((i) => i.rule)).toContain('self-offer');

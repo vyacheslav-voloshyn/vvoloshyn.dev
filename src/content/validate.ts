@@ -12,11 +12,15 @@ export type Issue = { where: string; locale?: Locale; rule: string };
 const PUBLIC_DIR = fileURLToPath(new URL('../../public', import.meta.url));
 const EM_DASH = '—';
 
-/** Wording that offers the owner's services; forbidden in every string of every page. */
-const SELF_OFFER = [
+/**
+ * Wording that offers the owner's services; forbidden in every string of every page.
+ * Entries in STEMS match as word-start prefixes so inflections are caught
+ * (freelancer, фрилансер, на фрилансе); the rest match as whole phrases.
+ */
+export const SELF_OFFER = [
   'hire me',
   'open to work',
-  'freelance',
+  'freelanc',
   'available for hire',
   'available for work',
   'na volné noze',
@@ -65,6 +69,7 @@ export const GENERIC_TECH_TERMS: readonly string[] = [
   'PHP',
   'Ruby',
   'Rails',
+  'Node',
   'Node.js',
   'Deno',
   'PostgreSQL',
@@ -108,37 +113,43 @@ export const GENERIC_TECH_TERMS: readonly string[] = [
 
 /**
  * Terms that are also ordinary English words. They match only in their capitalised
- * spelling and not as the first word of a sentence, so "let's go" and "Go to the
- * register" pass while "written in Go" fails. Every other term matches
- * case-insensitively.
+ * spelling, everywhere including the start of a string, so "let's go" passes while
+ * "Written in Go" and "Go services handle telemetry" fail. Every other term matches
+ * case-insensitively and may take a plural "s" ("WebSockets").
  */
 const AMBIGUOUS_TERMS = new Set(['Go', 'Swift', 'Express', 'Spring', 'Rails', 'Ruby']);
 
 const WORD_START = '(?<![\\p{L}\\p{N}])';
 const WORD_END = '(?![\\p{L}\\p{N}])';
-const SENTENCE_START = '(?<!^|[.!?]\\s+)';
-
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-function wholeWord(term: string, flags: string, sentenceStart = false): RegExp {
-  return new RegExp(
-    `${WORD_START}${sentenceStart ? SENTENCE_START : ''}${escapeRegExp(term)}${WORD_END}`,
-    flags
-  );
+/** Spaces inside a phrase match any whitespace run, non-breaking spaces included. */
+function phrase(term: string, flags: string, { prefix = false, plural = false } = {}): RegExp {
+  const body = escapeRegExp(term).replace(/ +/g, '\\s+');
+  return new RegExp(`${WORD_START}${body}${plural ? 's?' : ''}${prefix ? '' : WORD_END}`, flags);
 }
 
 const TECH_MATCHERS = GENERIC_TECH_TERMS.map((term) =>
-  AMBIGUOUS_TERMS.has(term) ? wholeWord(term, 'u', true) : wholeWord(term, 'iu')
+  AMBIGUOUS_TERMS.has(term) ? phrase(term, 'u') : phrase(term, 'iu', { plural: true })
 );
-const SELF_OFFER_MATCHERS = SELF_OFFER.map((p) => wholeWord(p, 'iu'));
-const PAGE_SCOPE_MATCHERS = PAGE_SCOPE_WORDS.map((p) => wholeWord(p, 'iu'));
+/** SELF_OFFER entries that match as word-start prefixes. */
+const SELF_OFFER_STEMS = new Set(['freelanc', 'фриланс']);
+const SELF_OFFER_MATCHERS = SELF_OFFER.map((p) =>
+  phrase(p, 'iu', { prefix: SELF_OFFER_STEMS.has(p) })
+);
+const PAGE_SCOPE_MATCHERS = PAGE_SCOPE_WORDS.map((p) => phrase(p, 'iu'));
+
+export const containsSelfOffer = (text: string): boolean =>
+  SELF_OFFER_MATCHERS.some((re) => re.test(text));
+export const containsTechTerm = (text: string): boolean =>
+  TECH_MATCHERS.some((re) => re.test(text));
 
 type Text = { where: string; locale?: Locale; text: string };
 
 const isLocaleMap = (value: object): value is Record<Locale, unknown> =>
   LOCALES.every((locale) => locale in value) && Object.keys(value).length === LOCALES.length;
 
-/** Keys whose strings are paths, URLs or identifiers rather than copy. */
+/** Keys whose plain-string values are paths, URLs or identifiers rather than copy. */
 const NON_COPY_KEYS = new Set([
   'src',
   'href',
@@ -162,7 +173,8 @@ function collectTexts(value: unknown, where: string, locale?: Locale, out: Text[
       for (const loc of LOCALES) collectTexts(value[loc], `${where}.${loc}`, loc, out);
     } else {
       for (const [key, child] of Object.entries(value)) {
-        if (!NON_COPY_KEYS.has(key)) collectTexts(child, `${where}.${key}`, locale, out);
+        if (!(NON_COPY_KEYS.has(key) && typeof child === 'string'))
+          collectTexts(child, `${where}.${key}`, locale, out);
       }
     }
   }
@@ -173,10 +185,10 @@ function textIssues(texts: Text[], extraWords: RegExp[] = []): Issue[] {
   const issues: Issue[] = [];
   for (const { where, locale, text } of texts) {
     const at = locale ? { where, locale } : { where };
-    if ((locale === 'en' || locale === 'cs') && text.includes(EM_DASH)) {
+    if (locale !== 'ru' && text.includes(EM_DASH)) {
       issues.push({ ...at, rule: 'dash' });
     }
-    if ([...SELF_OFFER_MATCHERS, ...extraWords].some((re) => re.test(text))) {
+    if (containsSelfOffer(text) || extraWords.some((re) => re.test(text))) {
       issues.push({ ...at, rule: 'self-offer' });
     }
   }
@@ -255,7 +267,7 @@ function stackIssues(sheet: Sheet, at: string, texts: Text[]): Issue[] {
     }
   }
   for (const { where, locale, text } of texts) {
-    if (TECH_MATCHERS.some((re) => re.test(text))) {
+    if (containsTechTerm(text)) {
       issues.push(locale ? { where, locale, rule: 'tech-name' } : { where, rule: 'tech-name' });
     }
   }
@@ -287,7 +299,10 @@ export function validateSheet(sheet: Sheet, index: number): Issue[] {
   issues.push(...imageIssues(sheet, at));
   if (sheet.layout.kind === 'assembly') {
     const { parts } = sheet.layout;
-    const inRange = parts.every((p) => [p.x, p.y, p.dx, p.dy].every((n) => n >= 0 && n <= 100));
+    // dx and dy are signed offsets of the balloon from the anchor point.
+    const inRange = parts.every((p) =>
+      [p.x, p.y, p.x + p.dx, p.y + p.dy].every((n) => n >= 0 && n <= 100)
+    );
     if (parts.length < 3 || parts.length > 7 || !inRange) {
       issues.push({ where: `${at}.layout.parts`, rule: 'parts' });
     }
@@ -298,7 +313,7 @@ export function validateSheet(sheet: Sheet, index: number): Issue[] {
 /** Every registered sheet plus the page-scope modules that exist so far. */
 export function validateContent(): Issue[] {
   return [
-    ...SHEETS.flatMap((sheet, i) => validateSheet(sheet, i)),
+    ...SHEETS.flatMap((sheet) => validateSheet(sheet, SHEET_SLUGS.indexOf(sheet.slug))),
     ...validatePageStrings('SITE', SITE),
     ...validatePageStrings('UI', { THEME, SHELL }),
   ];

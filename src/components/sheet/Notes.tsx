@@ -47,7 +47,7 @@ export function Notes({ sheet, locale }: { sheet: Sheet; locale: Locale }) {
       <h2 id="notes" className="lab">
         {UI.notes[locale]}
       </h2>
-      <ol className="text-ink-2 marker:text-ink m-0 grid gap-1.5 pl-[22px] text-[15px] marker:font-[600]">
+      <ol className="text-ink-2 marker:text-ink m-0 grid gap-1.5 pl-[22px] text-[15px] marker:[font:600_11px_var(--font-mono)]">
         {sheet.notes[locale].map((note) => (
           <li key={note}>{note}</li>
         ))}

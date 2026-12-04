@@ -1,3 +1,4 @@
+import { Arrow } from './Arrow';
 import { UI } from '@/content/ui';
 import type { Sheet } from '@/content/types';
 import type { Locale } from '@/i18n/locales';
@@ -39,7 +40,10 @@ function Revisions({ locale }: { locale: Locale }) {
     <span className="flex">
       <span className={`${chip} !border-ink !text-ink`}>{UI.revisions.a[locale]}</span>
       <span className={`${chip} !border-ink !text-ink`}>{UI.revisions.b[locale]}</span>
-      <span aria-current="step" className={`${chip} !border-pencil bg-pencil !text-on-pencil`}>
+      <span
+        aria-current="step"
+        className={`${chip} !border-pencil-ink bg-pencil-ink !text-on-pencil`}
+      >
         {UI.revisions.c[locale]}
       </span>
     </span>
@@ -61,16 +65,15 @@ export function TitleBlock({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
       </Cell>
       {sheet.period ? <Cell label={t.period[locale]}>{period(sheet.period, locale)}</Cell> : null}
       {sheet.stack ? <Cell label={t.stack[locale]}>{sheet.stack.join(' · ')}</Cell> : null}
-      {sheet.live ? (
-        <Cell label={t.live[locale]}>
+      <Cell label={t.live[locale]}>
+        {sheet.live ? (
           <a href={sheet.live.href} target="_blank" rel="noopener">
-            {sheet.live.label} ↗
+            {sheet.live.label} <Arrow direction="up-right" />
           </a>
-        </Cell>
-      ) : null}
-      {sheet.status.kind === 'superseded' ? (
-        <Cell label={t.status[locale]}>{sheet.status.note[locale]}</Cell>
-      ) : null}
+        ) : sheet.status.kind === 'superseded' ? (
+          sheet.status.note[locale]
+        ) : null}
+      </Cell>
       <Cell label={t.revisions[locale]}>
         <Revisions locale={locale} />
       </Cell>

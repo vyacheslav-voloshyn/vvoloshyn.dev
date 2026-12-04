@@ -6,6 +6,7 @@ import { UI } from '@/content/ui';
 import type { Sheet } from '@/content/types';
 import { localePath, type Locale } from '@/i18n/locales';
 
+import { ArrowText } from './Arrow';
 import { TitleBlock } from './TitleBlock';
 
 /** Crumbs, the H1 and the drawing sheet: the screenshot as the finished revision, the lede and the title block. */
@@ -21,7 +22,7 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
           href={`${localePath(locale)}#work`}
           className="hover:text-pencil-ink py-1.5 no-underline"
         >
-          {UI.backToRegister[locale]}
+          <ArrowText text={UI.backToRegister[locale]} />
         </Link>
         <span className="py-1.5">
           {sheet.no} / A-01.{SHEETS.length} · {UI.layouts[sheet.layout.kind].crumb[locale]}
@@ -31,7 +32,7 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
         {sheet.title[locale]}
       </h1>
       <figure className="border-ink bg-sheet shadow-sheet m-0 border-[1.5px]">
-        <header className="border-ink mono flex flex-wrap justify-between gap-x-3 gap-y-1 border-b px-3 py-[9px] text-[11px]/none font-semibold tracking-[.05em]">
+        <header className="border-ink mono flex justify-between gap-3 border-b px-3 py-[9px] text-[11px]/none font-semibold tracking-[.05em]">
           <span>
             {sheet.no} · {sheet.title[locale]}
           </span>
@@ -49,7 +50,7 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
             className="object-cover object-top"
           />
           {superseded ? (
-            <div className="bg-sheet/60 absolute inset-0 grid place-content-center p-6">
+            <div className="bg-sheet/80 absolute inset-0 grid place-content-center p-6 backdrop-blur-[2px]">
               <div className="border-pencil -rotate-[5deg] rounded-md border-[2.5px] p-1.5">
                 <b className="face-display text-pencil border-pencil block rounded-[3px] border-[2.5px] px-5 py-3 text-center text-[clamp(1.6rem,6vw,4.4rem)]/[.9] font-[850] uppercase">
                   {UI.superseded[locale]} · {superseded.since}

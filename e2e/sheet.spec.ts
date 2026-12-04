@@ -60,6 +60,7 @@ test.describe('technology names', () => {
   for (const slug of ['prusa-connect', 'connect-farm']) {
     test(`${slug}: the page text names no technology`, async ({ page }) => {
       await page.goto(path(slug));
+      await page.addStyleTag({ content: 'main * { text-transform: none !important; }' });
       const text = await page.locator('main').innerText();
       expect(containsTechTerm(text)).toBe(false);
     });
@@ -81,12 +82,14 @@ test.describe('without JavaScript', () => {
       const sheet = SHEETS[0];
       await page.goto(path(sheet.slug, locale));
       await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('h1')).toHaveText(sheet.title[locale]);
       await expect(page.getByText(sheet.lede[locale])).toBeVisible();
       const features = page.getByRole('region', { name: UI.features[locale] });
       await expect(features.getByRole('listitem')).toHaveCount(sheet.features[locale].length);
       for (const item of await features.getByRole('listitem').all())
         await expect(item).toBeVisible();
       const notes = page.getByRole('region', { name: UI.notes[locale] });
+      await expect(notes.getByRole('listitem')).toHaveCount(sheet.notes[locale].length);
       for (const item of await notes.getByRole('listitem').all()) await expect(item).toBeVisible();
     });
   }

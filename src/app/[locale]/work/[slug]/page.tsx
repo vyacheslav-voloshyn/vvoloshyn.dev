@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSheet, SHEET_SLUGS, type SheetSlug } from '@/content/sheets';
 import { UI } from '@/content/ui';
 import { localePath, type Locale } from '@/i18n/locales';
+import { ArrowText } from '@/components/sheet/Arrow';
 import { LayoutSection } from '@/components/sheet/LayoutSection';
 import { Features, Notes, TechnicalNote } from '@/components/sheet/Notes';
 import { Pager } from '@/components/sheet/Pager';
@@ -27,7 +28,7 @@ export default async function SheetPage({ params }: PageProps<'/[locale]/work/[s
       <Notes sheet={sheet} locale={locale} />
       <p className="mono mt-[clamp(40px,6vw,72px)] mb-0 text-[12px]/none">
         <Link href={`${localePath(locale)}#path`} className="inline-block py-1.5">
-          {UI.toPath[locale]}
+          <ArrowText text={UI.toPath[locale]} />
         </Link>
       </p>
       <Pager sheet={sheet} locale={locale} />

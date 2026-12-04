@@ -95,7 +95,7 @@ export const UI = {
       ru: 'РЕВ. C · В ПРОДАКШЕНЕ',
     } satisfies L,
   },
-  /** Stamp on a superseded sheet, followed by `status.since`. */
+  /** Stamp on a superseded sheet, followed by `status.since`; alone it is the rev tag in the sheet header. */
   superseded: { en: 'SUPERSEDED', cs: 'NAHRAZENO', ru: 'ЗАМЕНЁН' } satisfies L,
   redraw: { en: 'Redraw the sheet', cs: 'Překreslit výkres', ru: 'Перечертить лист' } satisfies L,
   features: { en: 'What was built', cs: 'Co vzniklo', ru: 'Что сделано' } satisfies L,

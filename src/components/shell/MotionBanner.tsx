@@ -17,7 +17,7 @@ export function MotionBanner({ locale }: { locale: Locale }) {
         <button
           type="button"
           onClick={forceMotion}
-          className="bg-ink text-ground hover:bg-pencil hover:text-on-pencil mono cursor-pointer border-0 px-3.5 py-[11px] text-[11px]/none font-semibold tracking-[.07em] uppercase transition-colors duration-200"
+          className="bg-ink text-ground hover:bg-pencil-ink hover:text-on-pencil mono cursor-pointer border-0 px-3.5 py-[11px] text-[11px]/none font-semibold tracking-[.07em] uppercase transition-colors duration-200"
         >
           {SHELL.motionForce[locale]}
         </button>

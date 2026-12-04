@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { Arrow } from './Arrow';
 import { SHEETS } from '@/content/sheets';
 import { UI } from '@/content/ui';
 import type { Sheet } from '@/content/types';
@@ -20,14 +21,15 @@ export function Pager({ sheet, locale }: { sheet: Sheet; locale: Locale }) {
     >
       <Link href={localePath(locale, `/work/${previous.slug}`)} className={link}>
         <small className="mono text-ink-2 text-[11.5px]/none">
-          <span className="sr-only">{UI.pager.previous[locale]}: </span>← {previous.no}
+          <span className="sr-only">{UI.pager.previous[locale]}: </span>
+          <Arrow direction="left" /> {previous.no}
         </small>
         <b className={title}>{previous.title[locale]}</b>
       </Link>
       <Link href={localePath(locale, `/work/${next.slug}`)} className={`${link} text-right`}>
         <small className="mono text-ink-2 text-[11.5px]/none">
           <span className="sr-only">{UI.pager.next[locale]}: </span>
-          {next.no} →
+          {next.no} <Arrow direction="right" />
         </small>
         <b className={title}>{next.title[locale]}</b>
       </Link>

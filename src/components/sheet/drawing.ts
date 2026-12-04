@@ -56,7 +56,7 @@ const TEMPLATES: Record<Tpl, readonly Box[]> = {
 
 /** Wireframe boxes of a page template in a 160 x 100 view box. */
 export function wireBoxes(tpl: Tpl): Box[] {
-  return [...TEMPLATES[tpl]];
+  return TEMPLATES[tpl].map((b) => ({ ...b }));
 }
 
 const seg = (x1: number, y1: number, x2: number, y2: number, construction: boolean) => ({

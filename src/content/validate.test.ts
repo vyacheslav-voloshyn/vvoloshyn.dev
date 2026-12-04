@@ -195,14 +195,21 @@ describe('tech term matching', () => {
     expect(rules(noStack('Go services handle telemetry'))).toContain('tech-name');
   });
 
-  it('allows a plural and matches Node', () => {
-    expect(rules(noStack('Live WebSockets'))).toContain('tech-name');
+  it('matches Node, React and WebSockets as technology names', () => {
+    expect(rules(noStack('via WebSockets'))).toContain('tech-name');
     expect(rules(noStack('Runs on Node'))).toContain('tech-name');
+    expect(rules(noStack('built on React'))).toContain('tech-name');
+  });
+
+  it('keeps common English words out of the rule', () => {
+    for (const text of ['the page reacts to scroll', 'lymph nodes', 'printer nodes', 'each node']) {
+      expect(rules(noStack(text))).toEqual([]);
+    }
   });
 
   it('matches whole words only', () => {
     expect(rules(noStack('Reactive layouts'))).toEqual([]);
-    expect(rules(noStack('Built with react'))).toContain('tech-name');
+    expect(rules(noStack('Built with docker'))).toContain('tech-name');
   });
 
   it('holds at least 40 generic terms', () => {

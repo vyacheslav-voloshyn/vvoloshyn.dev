@@ -114,10 +114,22 @@ export const GENERIC_TECH_TERMS: readonly string[] = [
 /**
  * Terms that are also ordinary English words. They match only in their capitalised
  * spelling, everywhere including the start of a string, so "let's go" passes while
- * "Written in Go" and "Go services handle telemetry" fail. Every other term matches
- * case-insensitively and may take a plural "s" ("WebSockets").
+ * "Written in Go" and "Go services handle telemetry" fail ("lymph nodes" and "the page
+ * reacts" pass). They take no plural. Every other term matches case-insensitively.
  */
-const AMBIGUOUS_TERMS = new Set(['Go', 'Swift', 'Express', 'Spring', 'Rails', 'Ruby']);
+/** Terms that are not English words, so a trailing plural "s" is still the technology. */
+const PLURAL_TERMS = new Set(['WebSocket']);
+
+const AMBIGUOUS_TERMS = new Set([
+  'Go',
+  'Swift',
+  'Express',
+  'Spring',
+  'Rails',
+  'Ruby',
+  'Node',
+  'React',
+]);
 
 const WORD_START = '(?<![\\p{L}\\p{N}])';
 const WORD_END = '(?![\\p{L}\\p{N}])';
@@ -130,7 +142,9 @@ function phrase(term: string, flags: string, { prefix = false, plural = false } 
 }
 
 const TECH_MATCHERS = GENERIC_TECH_TERMS.map((term) =>
-  AMBIGUOUS_TERMS.has(term) ? phrase(term, 'u') : phrase(term, 'iu', { plural: true })
+  AMBIGUOUS_TERMS.has(term)
+    ? phrase(term, 'u')
+    : phrase(term, 'iu', { plural: PLURAL_TERMS.has(term) })
 );
 /** SELF_OFFER entries that match as word-start prefixes. */
 const SELF_OFFER_STEMS = new Set(['freelanc', 'фриланс']);

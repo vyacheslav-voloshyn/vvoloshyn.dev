@@ -17,7 +17,6 @@ export const SHELL = {
     cs: 'Přeskočit na obsah',
     ru: 'Перейти к содержимому',
   } satisfies L,
-  home: { en: 'Home', cs: 'Domů', ru: 'На главную' } satisfies L,
   sheetSet: {
     en: 'Sheet set',
     cs: 'Sada výkresů',

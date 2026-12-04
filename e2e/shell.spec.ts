@@ -99,8 +99,7 @@ test('the mark link name starts with its visible text', async ({ page }) => {
   await page.goto('/');
   const mark = page.locator('header a[href="/"]').first();
   await expect(mark).not.toHaveAttribute('aria-label', /.+/);
-  const name = (await mark.evaluate((a) => a.textContent ?? '')).trim();
-  expect(name.startsWith('VV')).toBe(true);
+  await expect(mark).toHaveAccessibleName(/^VV/);
   if ((page.viewportSize()?.width ?? 0) > 760)
     expect((await mark.innerText()).toLowerCase()).toContain('sheet set');
 });

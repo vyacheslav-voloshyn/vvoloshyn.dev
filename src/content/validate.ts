@@ -17,7 +17,7 @@ const EM_DASH = '—';
 
 /**
  * Wording that offers the owner's services; forbidden in every string of every page.
- * Entries in STEMS match as word-start prefixes so inflections are caught
+ * Entries in SELF_OFFER_STEMS match as word-start prefixes so inflections are caught
  * (freelancer, фрилансер, на фрилансе); the rest match as whole phrases.
  */
 export const SELF_OFFER = [
@@ -36,15 +36,21 @@ export const SELF_OFFER = [
 
 /**
  * Extra words for page-scope strings (HOME, CONTACT, UI, SITE and their metadata).
- * Sheet strings are exempt: one sheet's kind is "Services".
+ * Sheet strings are exempt: one sheet's kind is "Services". The Czech and Russian entries
+ * are whole stems: in cs and ru strings an inflection suffix may follow, so a bare "цен"
+ * would also match "центр".
  */
 export const PAGE_SCOPE_WORDS = [
   'services',
   'pricing',
-  'služby',
+  'služb',
+  'služeb',
   'ceník',
-  'услуги',
+  'услуг',
   'цены',
+  'ценам',
+  'ценах',
+  'ценами',
   'Remote, Worldwide',
   'project in mind',
 ] as const;
@@ -114,15 +120,15 @@ export const GENERIC_TECH_TERMS: readonly string[] = [
   'Jenkins',
 ];
 
+/** Terms that are not English words, so a trailing plural "s" is still the technology. */
+const PLURAL_TERMS = new Set(['WebSocket']);
+
 /**
  * Terms that are also ordinary English words. They match only in their capitalised
  * spelling, everywhere including the start of a string, so "let's go" passes while
  * "Written in Go" and "Go services handle telemetry" fail ("lymph nodes" and "the page
  * reacts" pass). They take no plural. Every other term matches case-insensitively.
  */
-/** Terms that are not English words, so a trailing plural "s" is still the technology. */
-const PLURAL_TERMS = new Set(['WebSocket']);
-
 const AMBIGUOUS_TERMS = new Set([
   'Go',
   'Swift',
@@ -139,27 +145,51 @@ const WORD_END = '(?![\\p{L}\\p{N}])';
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Spaces inside a phrase match any whitespace run, non-breaking spaces included. */
-function phrase(term: string, flags: string, { prefix = false, plural = false } = {}): RegExp {
+function phrase(
+  term: string,
+  flags: string,
+  { prefix = false, plural = false, suffix = '' } = {}
+): RegExp {
   const body = escapeRegExp(term).replace(/ +/g, '\\s+');
-  return new RegExp(`${WORD_START}${body}${plural ? 's?' : ''}${prefix ? '' : WORD_END}`, flags);
+  return new RegExp(
+    `${WORD_START}${body}${plural ? 's?' : ''}${suffix}${prefix ? '' : WORD_END}`,
+    flags
+  );
 }
 
-const TECH_MATCHERS = GENERIC_TECH_TERMS.map((term) =>
-  AMBIGUOUS_TERMS.has(term)
-    ? phrase(term, 'u')
-    : phrase(term, 'iu', { plural: PLURAL_TERMS.has(term) })
+/** Up to three letters of Czech or Russian inflection after a term ("v Pythonu", "услуг"). */
+const INFLECTION: Partial<Record<Locale, string>> = {
+  cs: '[a-záčďéěíňóřšťúůýž]{0,3}',
+  ru: '[а-яё]{0,3}',
+};
+
+/** Matchers for strings without a locale and for en, and the inflected set for cs and ru. */
+function matchersBy(make: (suffix: string) => RegExp[]): (locale?: Locale) => RegExp[] {
+  const plain = make('');
+  const inflected = { cs: make(INFLECTION.cs!), ru: make(INFLECTION.ru!) };
+  return (locale) => (locale === 'cs' || locale === 'ru' ? inflected[locale] : plain);
+}
+
+const techMatchers = matchersBy((suffix) =>
+  GENERIC_TECH_TERMS.map((term) =>
+    AMBIGUOUS_TERMS.has(term)
+      ? phrase(term, 'u', { suffix })
+      : phrase(term, 'iu', { plural: PLURAL_TERMS.has(term), suffix })
+  )
 );
 /** SELF_OFFER entries that match as word-start prefixes. */
 const SELF_OFFER_STEMS = new Set(['freelanc', 'фриланс']);
 const SELF_OFFER_MATCHERS = SELF_OFFER.map((p) =>
   phrase(p, 'iu', { prefix: SELF_OFFER_STEMS.has(p) })
 );
-const PAGE_SCOPE_MATCHERS = PAGE_SCOPE_WORDS.map((p) => phrase(p, 'iu'));
+const pageScopeMatchers = matchersBy((suffix) =>
+  PAGE_SCOPE_WORDS.map((p) => phrase(p, 'iu', { suffix }))
+);
 
 export const containsSelfOffer = (text: string): boolean =>
   SELF_OFFER_MATCHERS.some((re) => re.test(text));
-export const containsTechTerm = (text: string): boolean =>
-  TECH_MATCHERS.some((re) => re.test(text));
+export const containsTechTerm = (text: string, locale?: Locale): boolean =>
+  techMatchers(locale).some((re) => re.test(text));
 
 type Text = { where: string; locale?: Locale; text: string };
 
@@ -198,14 +228,14 @@ function collectTexts(value: unknown, where: string, locale?: Locale, out: Text[
   return out;
 }
 
-function textIssues(texts: Text[], extraWords: RegExp[] = []): Issue[] {
+function textIssues(texts: Text[], extraWords?: (locale?: Locale) => RegExp[]): Issue[] {
   const issues: Issue[] = [];
   for (const { where, locale, text } of texts) {
     const at = locale ? { where, locale } : { where };
     if (locale !== 'ru' && text.includes(EM_DASH)) {
       issues.push({ ...at, rule: 'dash' });
     }
-    if (containsSelfOffer(text) || extraWords.some((re) => re.test(text))) {
+    if (containsSelfOffer(text) || extraWords?.(locale).some((re) => re.test(text))) {
       issues.push({ ...at, rule: 'self-offer' });
     }
   }
@@ -214,7 +244,7 @@ function textIssues(texts: Text[], extraWords: RegExp[] = []): Issue[] {
 
 /** Dash and self-offer rules plus the page-scope word list, for the strings of a non-sheet module. */
 export function validatePageStrings(where: string, value: unknown): Issue[] {
-  return textIssues(collectTexts(value, where), PAGE_SCOPE_MATCHERS);
+  return textIssues(collectTexts(value, where), pageScopeMatchers);
 }
 
 function imagesOf(sheet: Sheet): { where: string; img: Img }[] {
@@ -284,7 +314,7 @@ function stackIssues(sheet: Sheet, at: string, texts: Text[]): Issue[] {
     }
   }
   for (const { where, locale, text } of texts) {
-    if (containsTechTerm(text)) {
+    if (containsTechTerm(text, locale)) {
       issues.push(locale ? { where, locale, rule: 'tech-name' } : { where, rule: 'tech-name' });
     }
   }
@@ -306,6 +336,8 @@ export function validateMeta(where: string, meta: { title: L; description: L }):
   return issues;
 }
 
+const inPercent = (n: number) => n >= 0 && n <= 100;
+
 export function validateSheet(sheet: Sheet, index: number): Issue[] {
   const at = sheet.slug;
   const issues: Issue[] = [];
@@ -324,21 +356,36 @@ export function validateSheet(sheet: Sheet, index: number): Issue[] {
   if (sheet.layout.kind === 'assembly') {
     const { parts } = sheet.layout;
     // dx and dy are signed offsets of the balloon from the anchor point.
-    const inRange = parts.every((p) =>
-      [p.x, p.y, p.x + p.dx, p.y + p.dy].every((n) => n >= 0 && n <= 100)
-    );
+    const inRange = parts.every((p) => [p.x, p.y, p.x + p.dx, p.y + p.dy].every(inPercent));
     if (parts.length < 3 || parts.length > 7 || !inRange) {
       issues.push({ where: `${at}.layout.parts`, rule: 'parts' });
     }
   }
+  if (sheet.layout.kind === 'elevations' && !sheet.layout.detail.every(inPercent)) {
+    issues.push({ where: `${at}.layout.detail`, rule: 'detail' });
+  }
   return issues;
 }
 
-/** Every sheet, the Path (dash and self-offer rules only), the page-scope modules and their metadata. */
+/** The Path is page copy, and its Prusa entry names no technology. */
+function validatePath(): Issue[] {
+  const issues = validatePageStrings('PATH', PATH);
+  PATH.forEach((entry, i) => {
+    if (entry.id !== 'prusa') return;
+    for (const { where, locale, text } of collectTexts(entry, `PATH[${i}]`)) {
+      if (containsTechTerm(text, locale)) {
+        issues.push(locale ? { where, locale, rule: 'tech-name' } : { where, rule: 'tech-name' });
+      }
+    }
+  });
+  return issues;
+}
+
+/** Every sheet by position, the Path, the page-scope modules and their metadata. */
 export function validateContent(): Issue[] {
   return [
-    ...SHEETS.flatMap((sheet) => validateSheet(sheet, SHEET_SLUGS.indexOf(sheet.slug))),
-    ...textIssues(collectTexts(PATH, 'PATH')),
+    ...SHEETS.flatMap((sheet, i) => validateSheet(sheet, i)),
+    ...validatePath(),
     ...validatePageStrings('SITE', SITE),
     ...validatePageStrings('UI', { THEME, SHELL, UI }),
     ...validatePageStrings('HOME', HOME),

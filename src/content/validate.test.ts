@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Img, Sheet } from './types';
 import {
   GENERIC_TECH_TERMS,
   containsSelfOffer,
+  containsTechTerm,
   validateContent,
   validateMeta,
   validatePageStrings,
@@ -173,6 +174,13 @@ describe('validateSheet', () => {
     const ok: Sheet = { ...sheet, layout: { kind: 'assembly', image, parts: [part, part, part] } };
     expect(rules(ok)).toEqual([]);
   });
+
+  it('flags elevation detail coordinates outside 0 to 100', () => {
+    const sheet = fixture();
+    if (sheet.layout.kind !== 'elevations') throw new Error('fixture layout');
+    const off: Sheet = { ...sheet, layout: { ...sheet.layout, detail: [10, 101] } };
+    expect(rules(off)).toContain('detail');
+  });
 });
 
 describe('tech term matching', () => {
@@ -213,6 +221,16 @@ describe('tech term matching', () => {
     expect(rules(noStack('Built with docker'))).toContain('tech-name');
   });
 
+  it('matches inflected technology names in cs and ru only', () => {
+    expect(containsTechTerm('v Pythonu', 'cs')).toBe(true);
+    expect(containsTechTerm('v Reactu', 'cs')).toBe(true);
+    expect(containsTechTerm('v Pythonu', 'en')).toBe(false);
+    expect(containsTechTerm('v Pythonu')).toBe(false);
+    expect(containsTechTerm('React', 'en')).toBe(true);
+    expect(containsTechTerm('the page reacts', 'en')).toBe(false);
+    expect(containsTechTerm('v reactu', 'cs')).toBe(false);
+  });
+
   it('holds at least 40 generic terms', () => {
     expect(GENERIC_TECH_TERMS.length).toBeGreaterThanOrEqual(40);
   });
@@ -248,6 +266,25 @@ describe('validatePageStrings', () => {
   });
 });
 
+describe('inflected page-scope words', () => {
+  const flagged = (cs: string) =>
+    validatePageStrings('HOME', { a: { en: 'Text', cs, ru: 'Текст' } }).length > 0;
+  const flaggedRu = (ru: string) =>
+    validatePageStrings('HOME', { a: { en: 'Text', cs: 'Text', ru } }).length > 0;
+
+  it('catches Czech and Russian inflections', () => {
+    expect(flagged('Seznam služeb')).toBe(true);
+    expect(flagged('Najdete v ceníku')).toBe(true);
+    expect(flaggedRu('Список услуг')).toBe(true);
+    expect(flaggedRu('Прайс: цены')).toBe(true);
+  });
+
+  it('keeps unrelated words that share letters with a stem', () => {
+    expect(flaggedRu('Центр города')).toBe(false);
+    expect(flagged('Cena za tisk')).toBe(false);
+  });
+});
+
 describe('validateMeta', () => {
   it('flags a page title over 60 characters and a short description', () => {
     const meta = { title: l('T'.repeat(61), 'Titul', 'Заголовок'), description: l(description) };
@@ -262,5 +299,17 @@ describe('validateMeta', () => {
 describe('validateContent', () => {
   it('finds no issue in the registered content', () => {
     expect(validateContent()).toEqual([]);
+  });
+
+  it('validates each registered sheet by its position', async () => {
+    vi.resetModules();
+    vi.doMock('./sheets', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('./sheets')>();
+      const [first, second, ...rest] = actual.SHEETS;
+      return { ...actual, SHEETS: [second, first, ...rest] };
+    });
+    const { validateContent: validateSwapped } = await import('./validate');
+    expect(validateSwapped().map((i) => i.rule)).toContain('number');
+    vi.doUnmock('./sheets');
   });
 });

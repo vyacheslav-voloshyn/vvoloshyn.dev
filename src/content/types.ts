@@ -2,7 +2,8 @@ import type { L } from '@/i18n/locales';
 import type { SheetSlug } from './sheets';
 
 export type Img = { src: `/work/${string}.webp`; width: number; height: number; alt: L };
-export type LayerKey = 'data' | 'api' | 'interface' | 'production';
+export const LAYER_KEYS = ['data', 'api', 'interface', 'production'] as const;
+export type LayerKey = (typeof LAYER_KEYS)[number];
 /** `parts`: technology names, or function words (L) when the sheet has no stack. */
 export type Layer = { parts: string | L; does: L };
 /** Percentages, as the prototype's `parts` tuples. */

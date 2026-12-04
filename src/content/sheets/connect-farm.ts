@@ -5,7 +5,7 @@ export const connectFarm: Sheet = {
   slug: 'connect-farm',
   tpl: 'app',
   title: { en: 'Connect Farm', cs: 'Connect Farm', ru: 'Connect Farm' },
-  kind: { en: 'Print-farm ops', cs: 'Provoz tiskové farmy', ru: 'Управление фермой' },
+  kind: { en: 'Print-farm ops', cs: 'Provoz tiskové farmy', ru: 'Управление фермой 3D-печати' },
   context: { en: 'Prusa Research', cs: 'Prusa Research', ru: 'Prusa Research' },
   role: {
     en: 'Fullstack · idea to implementation',
@@ -15,7 +15,7 @@ export const connectFarm: Sheet = {
   registerStack: {
     en: 'Dashboard · API · Live data',
     cs: 'Přehled · API · Živá data',
-    ru: 'Дашборд · API · Живые данные',
+    ru: 'Дашборд · API · Онлайн-данные',
   },
   stack: null,
   live: { href: 'https://connect.prusa3d.com', label: 'connect.prusa3d.com' },
@@ -34,7 +34,7 @@ export const connectFarm: Sheet = {
   lede: {
     en: 'Print-farm management on top of Prusa Connect: orders with deadlines and progress, printers, files and quality, with a dashboard of the whole farm.',
     cs: 'Správa tiskové farmy nad Prusa Connect: zakázky s termíny a průběhem, tiskárny, soubory a kvalita, s přehledem celé farmy.',
-    ru: 'Управление фермой 3D-печати на базе Prusa Connect: заказы со сроками и прогрессом, принтеры, файлы и контроль качества, плюс дашборд всей фермы.',
+    ru: 'Управление фермой 3D-печати на базе Prusa Connect: заказы со сроками и ходом выполнения, принтеры, файлы и качество, плюс дашборд всей фермы.',
   },
   features: {
     en: [
@@ -54,11 +54,11 @@ export const connectFarm: Sheet = {
       'Role určují, co kdo v organizaci vidí a co smí dělat.',
     ],
     ru: [
-      'Заказы: вы указываете деталь и количество, а заказ показывает статус, прогресс, плановую дату и расчётное время готовности.',
+      'Заказы: вы указываете деталь и количество, а заказ показывает статус, ход выполнения, плановую дату завершения и расчётное время готовности.',
       'Connect Farm отправляет каждый заказ на принтеры, в которые заправлен нужный материал.',
       'Оператор снимает готовую деталь и подтверждает её, после чего принтер начинает следующее задание.',
-      'Дашборд: принтеры по статусу и модели, счётчики активных, подключённых, сбойных и всех принтеров, ход активных заказов.',
-      'Заказы разделены на черновики, в работе, завершённые и отменённые, с поиском по названию и фильтром по меткам.',
+      'Дашборд: принтеры по статусу и модели; счётчики активных, подключённых и всех принтеров, а также принтеров с ошибкой; ход активных заказов.',
+      'Заказы разбиты на вкладки «Черновики», «В работе», «Завершённые» и «Отменённые», есть поиск по названию и фильтр по меткам.',
       'Роли определяют, что каждый в организации видит и что может делать.',
     ],
   },
@@ -72,8 +72,8 @@ export const connectFarm: Sheet = {
       'U každé zakázky je vidět, kolik kusů je hotových, plánovaný termín a odhad dokončení, takže operátor může obě data porovnat.',
     ],
     ru: [
-      'На ферме работа начинается с заказа: деталь, количество и дата, к которой они нужны. Connect Farm превращает заказ в задания печати на принтерах с подходящим материалом.',
-      'По каждому заказу видно, сколько деталей готово, плановую дату и расчётное время готовности, и оператор может сравнить эти две даты.',
+      'На ферме работа начинается с заказа: какая деталь, сколько штук и к какой дате они нужны. Connect Farm превращает заказ в задания печати на принтерах с подходящим материалом.',
+      'По каждому заказу видны число готовых деталей, плановая дата завершения и расчётное время готовности, так что оператор может сравнить эти две даты.',
     ],
   },
   notes: {
@@ -90,7 +90,7 @@ export const connectFarm: Sheet = {
     ru: [
       'Часть Prusa Connect. Работа в команде Prusa Connect, от идеи до реализации.',
       'Названия заказов и имена пользователей на скриншотах размыты.',
-      'На собственных экранах продукт помечен как бета.',
+      'В интерфейсе продукта стоит пометка «бета».',
     ],
   },
   layout: {
@@ -139,7 +139,7 @@ export const connectFarm: Sheet = {
         does: {
           en: 'Active, online, failing and total printers.',
           cs: 'Aktivní, připojené, chybové a všechny tiskárny.',
-          ru: 'Активные, подключённые, сбойные и все принтеры.',
+          ru: 'Число активных, подключённых и всех принтеров, а также принтеров с ошибкой.',
         },
       },
       {
@@ -178,7 +178,7 @@ export const connectFarm: Sheet = {
     description: {
       en: 'Connect Farm, print-farm management on top of Prusa Connect: orders with deadlines and progress, a fleet dashboard, roles. Fullstack work at Prusa Research.',
       cs: 'Connect Farm, správa tiskové farmy nad Prusa Connect: zakázky s termíny a průběhem, přehled tiskáren, role. Fullstack vývoj v Prusa Research.',
-      ru: 'Connect Farm, управление фермой 3D-печати на базе Prusa Connect: заказы со сроками и прогрессом, дашборд принтеров, роли. Fullstack в Prusa Research.',
+      ru: 'Connect Farm, управление фермой 3D-печати на базе Prusa Connect: заказы со сроками и ходом выполнения, дашборд принтеров, роли. Fullstack в Prusa Research.',
     },
     ogAlt: {
       en: 'Connect Farm dashboard with the fleet chart and active orders',

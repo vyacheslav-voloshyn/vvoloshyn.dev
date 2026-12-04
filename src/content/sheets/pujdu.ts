@@ -48,7 +48,7 @@ export const pujdu: Sheet = {
       'Time presets such as half a day or until closing time.',
     ],
     cs: [
-      'Typ akce na začátek: hospoda, setkání, sport, kultura nebo párty.',
+      'Typy akcí na výběr: hospoda, setkání, sport, kultura nebo párty.',
       'Karta schůzky s názvem, krátkým popisem a místem.',
       'Výběr měsíce, časová osa po hodinách a tlačítko Dnes.',
       'Předvolby času, třeba půl dne nebo do zavíračky.',

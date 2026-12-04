@@ -11,7 +11,7 @@ export const pulmonology: Sheet = {
     cs: 'Plicní klinika',
     ru: 'Пульмонологическая клиника',
   },
-  role: { en: 'Idea to production', cs: 'Od nápadu po produkci', ru: 'От идеи до продакшена' },
+  role: { en: 'Idea to production', cs: 'Od nápadu po provoz', ru: 'От идеи до продакшена' },
   registerStack: 'Next.js 16 · i18next',
   stack: [
     'Next.js 16',
@@ -43,14 +43,14 @@ export const pulmonology: Sheet = {
   lede: {
     en: 'Website of a pulmonology clinic with three sites, in Ústí nad Labem, Žatec and Liberec. Patients find their clinic, its hours and the examinations it offers, and request an appointment online, in Czech or English.',
     cs: 'Web plicní kliniky se třemi pracovišti v Ústí nad Labem, Žatci a Liberci. Pacient najde své pracoviště, jeho ordinační hodiny a vyšetření, která nabízí, a objedná se online, česky nebo anglicky.',
-    ru: 'Сайт пульмонологической клиники с тремя отделениями: в Усти-над-Лабем, Жатеце и Либерце. Пациент находит своё отделение, часы приёма и обследования, которые там делают, и записывается онлайн, на чешском или английском.',
+    ru: 'Сайт пульмонологической клиники с тремя отделениями: в Усти-над-Лабем, Жатце и Либерце. Пациент находит своё отделение, часы приёма и обследования, которые там делают, и записывается онлайн, на чешском или английском.',
   },
   features: {
     en: [
       'Clinic and contact pages for all three sites: address, opening hours, examinations, parking and a map, plus public transport directions for Ústí and Liberec.',
       'An online appointment request: the patient picks a clinic, a preferred time and how to be contacted. That clinic gets the request by email and the patient gets a confirmation.',
       'A page for each of nine examinations, from spirometry to the sleep study.',
-      'News written by the clinic staff in an editor with image upload; the pages update as soon as an article is saved.',
+      'News written in an editor with image upload; the pages update as soon as an article is saved.',
       'An admin view of appointment requests with counts per clinic.',
       'Every page in Czech and English.',
     ],
@@ -144,7 +144,7 @@ export const pulmonology: Sheet = {
     description: {
       en: 'Website of a pulmonology clinic in Ústí nad Labem, Žatec and Liberec: online appointment requests, opening hours and a map for each site. Built end to end.',
       cs: 'Web plicní kliniky v Ústí nad Labem, Žatci a Liberci: online objednání, ordinační hodiny a mapa každého pracoviště, česky i anglicky.',
-      ru: 'Сайт пульмонологической клиники в Усти-над-Лабем, Жатеце и Либерце: онлайн-запись на приём, часы работы и карта каждого отделения.',
+      ru: 'Сайт пульмонологической клиники в Усти-над-Лабем, Жатце и Либерце: онлайн-запись на приём, часы приёма и карта каждого отделения.',
     },
     ogAlt: {
       en: 'Pulmonology.cz, website of a pulmonology clinic with three sites',

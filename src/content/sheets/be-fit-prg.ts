@@ -11,7 +11,7 @@ export const beFitPrg: Sheet = {
     cs: 'Osobní trenérka, Praha',
     ru: 'Персональный тренер, Прага',
   },
-  role: { en: 'Idea to production', cs: 'Od nápadu po produkci', ru: 'От идеи до продакшена' },
+  role: { en: 'Idea to production', cs: 'Od nápadu po provoz', ru: 'От идеи до продакшена' },
   registerStack: 'TanStack Start · Drizzle · Neon',
   stack: [
     'TanStack Start',
@@ -50,8 +50,8 @@ export const beFitPrg: Sheet = {
   features: {
     en: [
       'Booking in two steps: first the day, where days with free time are marked, then the hour. A name and an email are enough.',
-      'A client area with the next lesson, the lessons left on her balance and how long they last.',
-      'Moving or cancelling a lesson herself, into time that is really free, up to the deadline the trainer sets.',
+      'A client area with the next lesson, the lessons left on her balance and when they run out.',
+      'Moving a lesson herself into a free slot, or cancelling it, up to the deadline the trainer sets.',
       'A reminder the day before in Telegram, or by email if she has not connected the bot. Each booking confirmation links or attaches a calendar file.',
       "The trainer's side: working hours, days off and holidays, requests for lesson packages, payments and a log of each lesson with exercises, sets and weights.",
     ],
@@ -63,9 +63,9 @@ export const beFitPrg: Sheet = {
       'Část pro trenérku: pracovní doba, volné dny a dovolená, žádosti o balíčky lekcí, platby a záznam každé lekce s cviky, sériemi a váhami.',
     ],
     ru: [
-      'Запись в два шага: сначала день, дни со свободным временем отмечены, потом час. Хватает имени и почты.',
+      'Запись в два шага: сначала день (дни со свободным временем отмечены), потом час. Хватает имени и почты.',
       'Личный кабинет: ближайшее занятие, остаток занятий на балансе и до какого числа его хватит.',
-      'Клиентка сама переносит или отменяет занятие, только на действительно свободное время и до срока, который задаёт тренер.',
+      'Клиентка сама переносит занятие на действительно свободное время или отменяет его, но не позже срока, который задаёт тренер.',
       'Напоминание накануне в Telegram, а если бот не подключён, на почту. В подтверждении каждой записи есть файл для календаря, ссылкой или вложением.',
       'Раздел тренера: рабочие часы, выходные и отпуск, заявки на пакеты занятий, оплаты и журнал каждого занятия с упражнениями, подходами и весами.',
     ],
@@ -74,7 +74,7 @@ export const beFitPrg: Sheet = {
     en: [
       'The reminder the day before a lesson has no one to send it, so a scheduled job does. A weekly lesson is stored as a rule, with no row of its own to mark as reminded. The job first turns the next 26 hours of the schedule into real lessons and only then looks for the ones still owed a reminder.',
       'The job is called every hour, and Vercel also runs it once every evening as a fallback. It takes every lesson that starts between one and 26 hours from now, so the evening run alone still reaches the last lesson of the next day, even when it starts up to an hour late and, in winter, an hour earlier by Prague time. A lesson one run misses is still inside the window at the next. From 22:00 to 06:00 Prague time the job sends nothing.',
-      'A lesson is never reminded twice, even when two runs overlap. A single database update marks the due lessons as reminded and returns only the rows it actually changed, and messages go out only for those rows. The mark is written before the message: a lost message costs one reminder, while a lost mark would send every reminder again.',
+      'A lesson is never reminded twice, even when two runs overlap. A single database update marks the due lessons as reminded and returns only the rows it changed, and messages go out only for those rows. The mark is written before the message: a lost message costs one reminder, while a lost mark would send every reminder again.',
       'The message goes to Telegram when the client has connected the bot and by email otherwise. Booking confirmations link or attach a calendar file written by hand to the iCalendar standard. Its 75-character line limit is counted in bytes, and Cyrillic and accented Czech letters take more than one byte, so long lines are folded without splitting a letter.',
     ],
     cs: [
@@ -84,9 +84,9 @@ export const beFitPrg: Sheet = {
       'Pokud klientka připojila bota, zpráva jde do Telegramu, jinak e-mailem. Potvrzení rezervace odkazuje na soubor do kalendáře nebo ho přikládá; soubor je psaný ručně podle standardu iCalendar. Jeho limit 75 znaků na řádek se počítá v bajtech a azbuka i česká písmena s diakritikou zabírají víc než jeden bajt, takže se dlouhé řádky zalamují tak, aby se žádné písmeno nerozdělilo.',
     ],
     ru: [
-      'Напоминание накануне занятия некому отправить, поэтому его отправляет задача по расписанию. Еженедельное занятие хранится как правило, и у него нет своей строки, которую можно пометить как напомненную. Задача сначала превращает расписание на ближайшие 26 часов в настоящие занятия и только потом ищет те, которым напоминание ещё положено.',
+      'Напоминание накануне занятия некому отправить, поэтому его отправляет задача по расписанию. Еженедельное занятие хранится как правило, и у него нет своей строки в базе, где можно отметить, что напоминание отправлено. Задача сначала превращает расписание на ближайшие 26 часов в настоящие занятия и только потом ищет те, которым напоминание ещё положено.',
       'Задачу каждый час вызывает планировщик, а Vercel в качестве запасного варианта запускает её каждый вечер. Она берёт каждое занятие, до начала которого от одного до 26 часов, поэтому даже один вечерний запуск достаёт до последнего занятия следующего дня, хотя может опоздать на час, а зимой по пражскому времени стартует на час раньше. Занятие, которое один запуск пропустил, при следующем всё ещё в окне. С 22:00 до 06:00 по пражскому времени задача ничего не шлёт.',
-      'Ни одно занятие не получит напоминание дважды, даже если два запуска совпали. Одно обновление в базе помечает занятия как напомненные и возвращает только те строки, которые действительно изменило, и сообщения уходят только по ним. Отметка ставится до отправки: потерянное сообщение стоит одного напоминания, а потерянная отметка отправила бы все напоминания заново.',
+      'Ни одно занятие не получит напоминание дважды, даже если два запуска пересеклись по времени. Одно обновление в базе ставит занятиям отметку о напоминании и возвращает только те строки, которые действительно изменило; сообщения уходят только по ним. Отметка ставится до отправки: если потеряется сообщение, пропадёт одно напоминание, а если потеряется отметка, все напоминания уйдут заново.',
       'Если клиентка подключила бота, сообщение приходит в Telegram, иначе на почту. В подтверждении записи есть ссылка на файл календаря или сам файл, собранный вручную по стандарту iCalendar. Его предел в 75 символов на строку считается в байтах, а кириллица и чешские буквы с диакритикой занимают больше одного байта, поэтому длинные строки переносятся так, чтобы не разрезать букву.',
     ],
   },
@@ -101,7 +101,7 @@ export const beFitPrg: Sheet = {
       'Každý text česky i rusky; chybějící překlad neprojde sestavením.',
       'Klientka vidí zbývající lekce ve své zóně.',
       'Ke každému potvrzení rezervace patří soubor do kalendáře, den předem přijde připomínka.',
-      'Testováno ve Vitest a Playwright.',
+      'Testováno ve Vitestu a Playwrightu.',
     ],
     ru: [
       'Каждый текст на русском и чешском; без перевода сборка не проходит.',

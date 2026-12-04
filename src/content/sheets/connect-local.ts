@@ -43,13 +43,13 @@ export const connectLocal: Sheet = {
     alt: {
       en: 'Connect Local dashboard with a printer card, a live camera and an empty temperature chart; printer name blurred',
       cs: 'Nástěnka Connect Local s kartou tiskárny, živou kamerou a prázdným grafem teplot; název tiskárny je rozmazaný',
-      ru: 'Дашборд Connect Local: карточка принтера, живая камера и пустой график температур; имя принтера размыто',
+      ru: 'Дашборд Connect Local: карточка принтера, живая камера и пустой график температур; название принтера размыто',
     },
   },
   lede: {
     en: 'Prusa Connect on your own network: a server you run yourself, with dashboards, a live camera, printer state and temperatures, and extensions for printer logs, materials, parts and a print queue.',
     cs: 'Prusa Connect ve vaší vlastní síti: server, který si spustíte sami, s nástěnkami, živou kamerou, stavem a teplotami tiskáren a rozšířeními pro logy tiskáren, materiály, díly a tiskovou frontu.',
-    ru: 'Prusa Connect в вашей собственной сети: сервер, который вы запускаете сами, с дашбордами, живой камерой, состоянием и температурами принтеров и расширениями для логов принтеров, материалов, деталей и очереди печати.',
+    ru: 'Prusa Connect в вашей сети: сервер, который вы запускаете сами. В нём дашборды, живая камера, статус и температуры принтеров, а расширения добавляют логи принтеров, материалы, детали и очередь печати.',
   },
   features: {
     en: [
@@ -90,7 +90,7 @@ export const connectLocal: Sheet = {
     ],
     ru: [
       'Расширение может работать как отдельная программа. Сервер запускает его, следит за ним и перезапускает после сбоя, а расширение добавляет свои страницы и API-маршруты, хранит свои записи и публикует события.',
-      'У расширений для логов принтеров, материалов, деталей и очереди печати есть часть на Go на сервере и часть на Svelte в браузере. Их собирают на SDK из того же репозитория.',
+      'У расширений для логов принтеров, материалов, деталей и очереди печати есть часть на Go на сервере и часть на Svelte в браузере. Все они построены на SDK из того же репозитория.',
       'Симулятор принтера работает по тому же протоколу WebSocket, что и прошивка, поэтому над сервером можно работать без железа. Нагрузочный тест подключает к одному серверу 400 симулированных принтеров.',
     ],
   },
@@ -107,14 +107,14 @@ export const connectLocal: Sheet = {
       'Veřejná beta: vydání jsou předběžné verze 0.x.',
       'Server v Go s chi, WebSocket, MQTT a metrikami pro Prometheus; vychází jako jeden binární soubor nebo jako Docker image.',
       'Webová aplikace ve Svelte 5 s Vite, Tailwind 4 a Storybookem; testy běží ve Vitestu, v reálném prohlížeči přes Playwright.',
-      'Snímky z domácí instalace; název tiskárny a host jsou rozmazané.',
+      'Snímky z domácí instalace; název tiskárny a název hostitele jsou rozmazané.',
     ],
     ru: [
       'Работа в команде Prusa Connect в Prusa Research, от идеи до реализации.',
       'Публичная бета: релизы выходят как предварительные версии 0.x.',
       'Сервер на Go с chi, WebSocket, MQTT и метриками для Prometheus; поставляется одним бинарным файлом или Docker-образом.',
       'Веб-приложение на Svelte 5 с Vite, Tailwind 4 и Storybook; тесты идут в Vitest, в настоящем браузере через Playwright.',
-      'Скриншоты с домашней установки; имя принтера и хост размыты.',
+      'Скриншоты с домашней установки; название принтера и хост размыты.',
     ],
   },
   layout: {
@@ -139,7 +139,7 @@ export const connectLocal: Sheet = {
         does: {
           en: 'Editable dashboards and a wall view.',
           cs: 'Upravitelné nástěnky a zobrazení na zeď.',
-          ru: 'Редактируемые дашборды и настенный вид.',
+          ru: 'Редактируемые дашборды и режим для настенного экрана.',
         },
       },
       {
@@ -205,7 +205,7 @@ export const connectLocal: Sheet = {
     },
     description: {
       en: 'Connect Local, Prusa Connect on your own server: dashboards with a live camera, printing from the browser, an API and extensions. Fullstack work at Prusa Research.',
-      cs: 'Connect Local provozuje Prusa Connect ve vaší síti: nástěnky s živou kamerou, tisk z prohlížeče, API a rozšíření. Fullstack vývoj v Prusa Research.',
+      cs: 'Connect Local, Prusa Connect na vlastním serveru: nástěnky s živou kamerou, tisk z prohlížeče, API a rozšíření. Fullstack vývoj v Prusa Research.',
       ru: 'Connect Local запускает Prusa Connect в вашей сети: дашборды с живой камерой, печать из браузера, API и расширения. Fullstack в Prusa Research.',
     },
     ogAlt: {

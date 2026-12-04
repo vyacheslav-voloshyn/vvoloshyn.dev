@@ -1,6 +1,6 @@
 import type { Locale } from './locales';
 
-type Forms = { one?: string; few?: string; many?: string; other: string };
+export type Forms = { one?: string; few?: string; many?: string; other: string };
 
 /** Picks the form for `n` by the locale's CLDR plural category; a missing category falls back to `other`. */
 export function plural(locale: Locale, n: number, forms: Forms): string {

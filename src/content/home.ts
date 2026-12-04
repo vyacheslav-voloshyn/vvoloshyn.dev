@@ -21,19 +21,19 @@ export const HOME = {
       { en: 'Data', cs: 'Data', ru: 'Данные' },
       { en: 'Idea', cs: 'Nápad', ru: 'Идея' },
       { en: 'Interface', cs: 'Rozhraní', ru: 'Интерфейс' },
-      { en: 'Production', cs: 'Produkce', ru: 'Продакшен' },
+      { en: 'Production', cs: 'Provoz', ru: 'Продакшен' },
     ] satisfies readonly L[],
   },
   lede: {
     en: 'Fullstack developer in Prague. I take a product from raw data and the first idea through the interface to production.',
-    cs: 'Fullstack vývojář v Praze. Produkt vedu od surových dat a prvního nápadu přes rozhraní až do produkce.',
+    cs: 'Fullstack vývojář v Praze. Produkt vedu od surových dat a prvního nápadu přes rozhraní až do provozu.',
     ru: 'Fullstack-разработчик в Праге. Веду продукт от сырых данных и первой идеи через интерфейс до продакшена.',
   } satisfies L,
   /** Title block beside the hero; the values (09, 2026-12, 1 : 1) come from data. */
   titleBlock: {
     title: { en: 'Drawing register', cs: 'Seznam výkresů', ru: 'Реестр чертежей' } satisfies L,
     sheets: { en: 'SHEETS', cs: 'VÝKRESŮ', ru: 'ЛИСТОВ' } satisfies L,
-    rev: { en: 'REV', cs: 'REVIZE', ru: 'РЕД.' } satisfies L,
+    rev: { en: 'REV', cs: 'REVIZE', ru: 'РЕВ.' } satisfies L,
     scale: { en: 'SCALE', cs: 'MĚŘÍTKO', ru: 'МАСШТАБ' } satisfies L,
     drawn: { en: 'DRAWN', cs: 'KRESLIL', ru: 'РАЗРАБ.' } satisfies L,
     drawnBy: { en: 'V. Voloshyn', cs: 'V. Voloshyn', ru: 'В. Волошин' } satisfies L,
@@ -66,8 +66,8 @@ export const HOME = {
       ru: 'Вячеслав Волошин, fullstack-разработчик в Праге',
     } satisfies L,
     description: {
-      en: 'Fullstack developer in Prague. Projects taken from data and idea to production: a booking system, a clinic site, Prusa Connect, live election and sport graphics.',
-      cs: 'Fullstack vývojář v Praze. Projekty od dat a nápadu až do produkce: rezervační systém, web kliniky, Prusa Connect, živé grafiky voleb a sportu.',
+      en: 'Fullstack developer in Prague. A booking system and a clinic site taken from idea to production, fullstack work on Prusa Connect, live election and sport graphics.',
+      cs: 'Fullstack vývojář v Praze. Projekty od dat a nápadu až do provozu: rezervační systém, web kliniky, Prusa Connect, živé grafiky voleb a sportu.',
       ru: 'Fullstack-разработчик в Праге. Проекты от данных и идеи до продакшена: онлайн-запись, сайт клиники, Prusa Connect, live-графика выборов и спорта.',
     } satisfies L,
   },

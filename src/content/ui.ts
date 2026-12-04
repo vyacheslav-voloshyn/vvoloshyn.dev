@@ -28,7 +28,7 @@ export const SHELL = {
   path: { en: 'Path', cs: 'Cesta', ru: 'Путь' } satisfies L,
   contact: { en: 'Contact', cs: 'Kontakt', ru: 'Контакты' } satisfies L,
   language: { en: 'Language', cs: 'Jazyk', ru: 'Язык' } satisfies L,
-  rev: { en: 'Sheet set rev.', cs: 'Sada výkresů, rev.', ru: 'Комплект листов, ред.' } satisfies L,
+  rev: { en: 'Sheet set rev.', cs: 'Sada výkresů, rev.', ru: 'Комплект листов, рев.' } satisfies L,
   drawn: { en: 'Drawn in Prague', cs: 'Nakresleno v Praze', ru: 'Начерчено в Праге' } satisfies L,
   footer: { en: 'Site footer', cs: 'Patička webu', ru: 'Подвал сайта' } satisfies L,
   github: { en: 'GitHub', cs: 'GitHub', ru: 'GitHub' } satisfies L,
@@ -69,7 +69,7 @@ export const UI = {
     role: { en: 'Role', cs: 'Role', ru: 'Роль' } satisfies L,
     period: { en: 'Period', cs: 'Období', ru: 'Период' } satisfies L,
     stack: { en: 'Stack', cs: 'Technologie', ru: 'Стек' } satisfies L,
-    live: { en: 'Live', cs: 'Naživo', ru: 'Онлайн' } satisfies L,
+    live: { en: 'Live', cs: 'Web', ru: 'Онлайн' } satisfies L,
     status: { en: 'Status', cs: 'Stav', ru: 'Статус' } satisfies L,
     revisions: { en: 'Revisions', cs: 'Revize', ru: 'Ревизии' } satisfies L,
   },
@@ -79,7 +79,7 @@ export const UI = {
   revisions: {
     a: { en: 'A · Sketch', cs: 'A · Skica', ru: 'A · Эскиз' } satisfies L,
     b: { en: 'B · Wireframe', cs: 'B · Drátěný model', ru: 'B · Каркас' } satisfies L,
-    c: { en: 'C · Production', cs: 'C · Produkce', ru: 'C · Продакшен' } satisfies L,
+    c: { en: 'C · Production', cs: 'C · Provoz', ru: 'C · Продакшен' } satisfies L,
   },
   /** Revision tag in the sheet header. */
   revTags: {
@@ -91,7 +91,7 @@ export const UI = {
     } satisfies L,
     c: {
       en: 'REV C · IN PRODUCTION',
-      cs: 'REVIZE C · V PRODUKCI',
+      cs: 'REVIZE C · V PROVOZU',
       ru: 'РЕВ. C · В ПРОДАКШЕНЕ',
     } satisfies L,
   },
@@ -130,7 +130,7 @@ export const UI = {
       crumb: { en: 'assembly', cs: 'sestava', ru: 'сборочный чертёж' } satisfies L,
       description: {
         en: '{title} with its parts numbered. Point at a balloon or a row to find the part.',
-        cs: '{title} s očíslovanými částmi. Najeďte na číslo pozice nebo na řádek tabulky a část se zvýrazní.',
+        cs: '{title} s očíslovanými částmi. Najetím na číslo pozice nebo na řádek tabulky část najdete.',
         ru: '{title} с пронумерованными частями. Наведите на номер позиции или на строку таблицы, чтобы найти часть.',
       } satisfies L,
     },
@@ -139,7 +139,7 @@ export const UI = {
     data: { en: 'Data', cs: 'Data', ru: 'Данные' },
     api: { en: 'API', cs: 'API', ru: 'API' },
     interface: { en: 'Interface', cs: 'Rozhraní', ru: 'Интерфейс' },
-    production: { en: 'Production', cs: 'Produkce', ru: 'Продакшен' },
+    production: { en: 'Production', cs: 'Provoz', ru: 'Продакшен' },
   } satisfies Record<LayerKey, L>,
   /** Exploded view readout of the distance between plates. */
   gap: {

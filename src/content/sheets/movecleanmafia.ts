@@ -11,7 +11,7 @@ export const moveCleanMafia: Sheet = {
     cs: 'Stěhovací a úklidová firma',
     ru: 'Компания по переездам и уборке',
   },
-  role: { en: 'Idea to production', cs: 'Od nápadu po produkci', ru: 'От идеи до продакшена' },
+  role: { en: 'Idea to production', cs: 'Od nápadu po provoz', ru: 'От идеи до продакшена' },
   registerStack: 'Next.js 16 · Firebase',
   stack: [
     'Next.js 16',
@@ -70,7 +70,7 @@ export const moveCleanMafia: Sheet = {
     en: [
       'One order form serves every service. The browser checks an order with a zod schema, and the server checks it again with a matching schema before it stores anything.',
       'The order is saved to Firebase first. Only then does the team get it in a Telegram chat and the customer get a confirmation email in the language of the page. Either message can fail without failing the order: it is already stored and waits in the admin area.',
-      'Which services the site shows is one switch per service. Turning a service off removes it from the header, the footer, the services page, the sitemap and the order form, and its own page returns a 404. Dropping or bringing back a service is a one-line change.',
+      'Each service has one switch that decides whether the site shows it. Turning a service off removes it from the header, the footer, the services page, the sitemap and the order form, and its own page returns a 404. Dropping or bringing back a service is a one-line change.',
     ],
     cs: [
       'Jeden objednávkový formulář slouží všem službám. Prohlížeč objednávku zkontroluje schématem zod a server ji před uložením zkontroluje znovu odpovídajícím schématem.',
@@ -78,7 +78,7 @@ export const moveCleanMafia: Sheet = {
       'Které služby web ukazuje, určuje jeden přepínač pro každou službu. Vypnutá služba zmizí z hlavičky, patičky, stránky služeb, sitemapy i objednávkového formuláře a její vlastní stránka vrátí 404. Stáhnout nebo vrátit službu znamená změnit jeden řádek.',
     ],
     ru: [
-      'Одна форма заказа обслуживает все услуги. Браузер проверяет заказ схемой zod, а сервер перед сохранением проверяет его ещё раз такой же по содержанию схемой.',
+      'Одна форма заказа обслуживает все услуги. Браузер проверяет заказ схемой zod, а сервер перед сохранением ещё раз проверяет его такой же схемой.',
       'Сначала заказ сохраняется в Firebase. Только после этого команда получает его в чат в Telegram, а клиент получает подтверждение на почту на языке страницы. Любое из этих сообщений может не дойти, но заказ от этого не пропадёт: он уже сохранён и ждёт в админке.',
       'Какие услуги показывает сайт, решает один переключатель на каждую услугу. Выключенная услуга исчезает из шапки, подвала, страницы услуг, карты сайта и формы заказа, а её собственная страница отдаёт 404. Чтобы убрать или вернуть услугу, достаточно поменять одну строку.',
     ],
@@ -97,7 +97,7 @@ export const moveCleanMafia: Sheet = {
     ru: [
       'Next.js 16, React 19, TypeScript, Tailwind и Radix UI.',
       'Заказы проверяет zod и хранит Firebase, письма уходят через Resend.',
-      'Переводы на i18next на трёх языках, Vercel Analytics.',
+      'Переводы через i18next на три языка, Vercel Analytics.',
     ],
   },
   layout: {
@@ -139,7 +139,7 @@ export const moveCleanMafia: Sheet = {
     description: {
       en: 'Website of a moving and cleaning company in Prague: service pages with prices, an online order form that reaches the team in Telegram, in three languages.',
       cs: 'Web stěhovací a úklidové firmy v Praze: stránky služeb s cenami, online objednávka, která dorazí týmu do Telegramu, česky, anglicky a ukrajinsky.',
-      ru: 'Сайт компании по переездам и уборке в Праге: страницы услуг с ценами, онлайн-заказ, который сразу приходит команде в Telegram, на трёх языках.',
+      ru: 'Сайт компании по переездам и уборке в Праге: страницы услуг с ценами, онлайн-заказ, который приходит команде в Telegram, на трёх языках.',
     },
     ogAlt: {
       en: 'MoveCleanMafia.cz, website of a moving and cleaning company in Prague',

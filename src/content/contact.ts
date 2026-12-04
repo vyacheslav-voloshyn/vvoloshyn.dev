@@ -1,14 +1,12 @@
 import type { ContactErrorCode, TopicId } from '@/contact/types';
+import type { Forms } from '@/i18n/format';
 import type { L } from '@/i18n/locales';
 import { SHELL } from './ui';
 
-/** The argument shape of `plural()` in `@/i18n/format`. */
-type PluralForms = { one?: string; few?: string; many?: string; other: string };
-
 /**
  * Contact section and `/contact` page copy.
- * Placeholders, filled by the component: `counter` {count} {max}; `errors.name_long` and
- * `errors.message_long` {max} (from `LIMITS`); `rateLimited` {minutes}; `failed` {email}.
+ * Placeholders, filled by the component: `counter` {count} {max}; `errors.name_long`,
+ * `errors.link_invalid` and `errors.message_long` {max} (from `LIMITS`); `rateLimited` {minutes}; `failed` {email}.
  */
 export const CONTACT = {
   heading: { en: 'Write to me', cs: 'Napište mi', ru: 'Напишите мне' } satisfies L,
@@ -31,7 +29,7 @@ export const CONTACT = {
       },
       line: {
         en: 'From the first idea to a site that runs in production.',
-        cs: 'Od prvního nápadu po web, který běží v produkci.',
+        cs: 'Od prvního nápadu po web v ostrém provozu.',
         ru: 'От первой идеи до сайта, который работает в продакшене.',
       },
     },
@@ -51,7 +49,7 @@ export const CONTACT = {
       title: {
         en: 'Dashboards and live data',
         cs: 'Přehledy a živá data',
-        ru: 'Дашборды и живые данные',
+        ru: 'Дашборды и онлайн-данные',
       },
       line: {
         en: 'Results, statistics, screens that update while you watch.',
@@ -117,7 +115,7 @@ export const CONTACT = {
       en: { one: 'char', other: 'chars' },
       cs: { one: 'znak', few: 'znaky', other: 'znaků' },
       ru: { one: 'символ', few: 'символа', many: 'символов', other: 'символа' },
-    } satisfies L<PluralForms>,
+    } satisfies L<Forms>,
     replyIn: { en: 'Reply in', cs: 'Jazyk odpovědi', ru: 'Язык ответа' } satisfies L,
   },
   /** Title block beside the topics: photo, address, profiles. */
@@ -158,9 +156,9 @@ export const CONTACT = {
       ru: 'Сообщение может быть не длиннее {max} символов.',
     },
     link_invalid: {
-      en: 'Check the link. It should start with http:// or https://.',
-      cs: 'Zkontrolujte odkaz. Měl by začínat http:// nebo https://.',
-      ru: 'Проверьте ссылку. Она должна начинаться с http:// или https://.',
+      en: 'Check the link: a full http:// or https:// address, up to {max} characters.',
+      cs: 'Zkontrolujte odkaz: úplná adresa s http:// nebo https://, nejvýš {max} znaků.',
+      ru: 'Проверьте ссылку: полный адрес с http:// или https://, не длиннее {max} символов.',
     },
   } satisfies Record<ContactErrorCode, L>,
   rateLimited: {
@@ -182,7 +180,7 @@ export const CONTACT = {
     description: {
       en: 'Vyacheslav Voloshyn, fullstack developer in Prague. Write to me about a website or web app, online booking, live data, or a project on this site.',
       cs: 'Vyacheslav Voloshyn, fullstack vývojář v Praze. Napište mi o webu nebo webové aplikaci, online rezervacích, živých datech nebo o projektu z tohoto webu.',
-      ru: 'Вячеслав Волошин, fullstack-разработчик в Праге. Напишите мне о сайте или веб-приложении, онлайн-записи, живых данных или о проекте с этого сайта.',
+      ru: 'Вячеслав Волошин, fullstack-разработчик в Праге. Напишите мне о сайте или веб-приложении, онлайн-записи, онлайн-данных или о проекте с этого сайта.',
     } satisfies L,
   },
 };

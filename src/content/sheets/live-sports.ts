@@ -31,7 +31,7 @@ export const liveSports: Sheet = {
     alt: {
       en: 'Match centre on sport.aktualne.cz after Czechia against the Faroe Islands: score, scorers and the match timeline',
       cs: 'Zápasové centrum na sport.aktualne.cz po zápase Česko proti Faerským ostrovům: skóre, střelci a časová osa zápasu',
-      ru: 'Матч-центр на sport.aktualne.cz после матча Чехия против Фарерских островов: счёт, авторы голов и хронология матча',
+      ru: 'Матч-центр на sport.aktualne.cz по окончании матча Чехии с Фарерскими островами: счёт, авторы голов и хронология матча',
     },
   },
   lede: {
@@ -71,7 +71,7 @@ export const liveSports: Sheet = {
     ],
     ru: [
       'Проект Economia для Aktuálně.cz.',
-      'На скриншоте отборочный матч чемпионата мира Чехия против Фарерских островов после финального свистка.',
+      'На скриншоте отборочный матч чемпионата мира между Чехией и Фарерскими островами после финального свистка.',
     ],
   },
   layout: {

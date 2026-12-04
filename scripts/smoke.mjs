@@ -81,8 +81,9 @@ function viaVercel(url) {
   const { pathname, search } = new URL(url);
   const result = spawnSync(
     'vercel',
-    ['curl', pathname + search, '--deployment', base, '--cwd', ROOT, '--', '-s', '-i'],
-    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }
+    ['curl', pathname + search, '--deployment', base, '--', '-s', '-i'],
+    // `--cwd` placed in the argument list reaches curl, not the Vercel CLI.
+    { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }
   );
   if (result.status !== 0) throw new Error(result.stderr || `vercel curl exited ${result.status}`);
   const split = result.stdout.search(/\r?\n\r?\n/);

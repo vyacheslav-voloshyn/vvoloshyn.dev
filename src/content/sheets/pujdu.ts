@@ -44,19 +44,19 @@ export const pujdu: Sheet = {
     en: [
       'Meeting types to start from: pub, get-together, sport, culture and party.',
       "A card with the meeting's name, a short description and the place.",
-      'A month view with an hourly timeline and a Today button.',
+      'A month selector, an hourly timeline and a Today button.',
       'Time presets such as half a day or until closing time.',
     ],
     cs: [
       'Typ akce na začátek: hospoda, setkání, sport, kultura nebo párty.',
       'Karta schůzky s názvem, krátkým popisem a místem.',
-      'Měsíční kalendář s časovou osou po hodinách a tlačítkem Dnes.',
+      'Výběr měsíce, časová osa po hodinách a tlačítko Dnes.',
       'Předvolby času, třeba půl dne nebo do zavíračky.',
     ],
     ru: [
       'Форматы на выбор: паб, встреча, спорт, культура или вечеринка.',
       'Карточка встречи с названием, коротким описанием и местом.',
-      'Календарь на месяц с почасовой шкалой и кнопкой «Сегодня».',
+      'Выбор месяца, почасовая шкала и кнопка «Сегодня».',
       'Готовые варианты времени, например полдня или до закрытия.',
     ],
   },
@@ -96,9 +96,9 @@ export const pujdu: Sheet = {
       production: {
         parts: 'pujdu.cz',
         does: {
-          en: 'Closed: the domain redirects to centrum.cz.',
-          cs: 'Mimo provoz, doména přesměrovává na centrum.cz.',
-          ru: 'Закрыт: домен перенаправляет на centrum.cz.',
+          en: 'The domain redirects to centrum.cz.',
+          cs: 'Doména přesměrovává na centrum.cz.',
+          ru: 'Домен перенаправляет на centrum.cz.',
         },
       },
     },

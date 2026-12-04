@@ -140,7 +140,11 @@ export function RevisionCanvas({
   }, [arrived, still, play, stop]);
 
   useEffect(() => {
-    if (still) stop();
+    if (still) return;
+    return () => {
+      stop();
+      setRev('c');
+    };
   }, [still, stop]);
 
   useEffect(() => stop, [stop]);
@@ -250,7 +254,7 @@ export function RevisionChips() {
 export function RedrawButton() {
   const { locale, play } = useRevision();
   return (
-    <div className="still:hidden [@media(scripting:none)]:hidden">
+    <div className="still:hidden mt-3.5 [@media(scripting:none)]:hidden">
       <button
         type="button"
         onClick={play}

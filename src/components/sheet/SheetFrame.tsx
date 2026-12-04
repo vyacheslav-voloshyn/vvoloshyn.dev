@@ -63,9 +63,7 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
         <div className="border-ink grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] border-t max-[760px]:grid-cols-1">
           <div className="grid max-w-[60ch] content-start gap-3.5 px-5 py-[18px] text-[17px]">
             <p className="m-0">{sheet.lede[locale]}</p>
-            <div className="mt-3.5">
-              <RedrawButton />
-            </div>
+            <RedrawButton />
           </div>
           <TitleBlock sheet={sheet} locale={locale} />
         </div>

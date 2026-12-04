@@ -1,0 +1,207 @@
+import { describe, expect, it } from 'vitest';
+import type { Img, Sheet } from './types';
+import {
+  GENERIC_TECH_TERMS,
+  validateContent,
+  validatePageStrings,
+  validateSheet,
+} from './validate';
+
+const l = (en: string, cs = en + ' cs', ru = en + ' ru') => ({ en, cs, ru });
+
+const img = (src: Img['src'], width: number, height: number, alt: string): Img => ({
+  src,
+  width,
+  height,
+  alt: l(alt),
+});
+
+const description =
+  'A plain description of the sheet that is long enough to sit inside the allowed range for search result snippets in every locale.';
+
+function fixture(): Sheet {
+  return {
+    no: 'A-01.1',
+    slug: 'be-fit-prg',
+    tpl: 'site',
+    title: l('Sheet'),
+    kind: l('Website'),
+    context: l('Context'),
+    role: l('Role'),
+    registerStack: 'Next.js, TypeScript',
+    stack: ['Next.js', 'TypeScript'],
+    live: { href: 'https://example.com', label: 'example.com' },
+    status: { kind: 'production' },
+    period: { from: '2024-01', to: null },
+    hero: img('/work/pujdu.webp', 1200, 849, 'Hero view'),
+    lede: l('Lede'),
+    features: {
+      en: ['One', 'Two', 'Three'],
+      cs: ['Jedna', 'Dva', 'Tři'],
+      ru: ['Раз', 'Два', 'Три'],
+    },
+    technicalNote: null,
+    notes: { en: ['Note'], cs: ['Poznámka'], ru: ['Заметка'] },
+    layout: {
+      kind: 'elevations',
+      desktop: img('/work/befit-desk.webp', 1200, 750, 'Desktop view'),
+      phone: img('/work/befit-mob.webp', 390, 844, 'Phone view'),
+      detail: [10, 20],
+    },
+    entity: { type: 'WebSite', creator: 'person' },
+    meta: { title: l('Title'), description: l(description), ogAlt: l('Card') },
+    updatedAt: '2026-12-04',
+  };
+}
+
+const rules = (sheet: Sheet, index = 0) => validateSheet(sheet, index).map((i) => i.rule);
+
+describe('validateSheet', () => {
+  it('accepts a complete sheet', () => {
+    expect(validateSheet(fixture(), 0)).toEqual([]);
+  });
+
+  it('flags a sheet whose number does not follow its position', () => {
+    expect(rules(fixture(), 1)).toContain('number');
+  });
+
+  it('flags a locale with a different feature count', () => {
+    const sheet = fixture();
+    const broken = {
+      ...sheet,
+      features: { ...sheet.features, ru: ['Раз', 'Два', 'Три', 'Четыре'] },
+    };
+    const issues = validateSheet(broken, 0);
+    expect(issues).toContainEqual(expect.objectContaining({ rule: 'parity', locale: 'ru' }));
+  });
+
+  it('flags a feature count outside 3 to 6', () => {
+    const sheet = fixture();
+    const two = { en: ['a', 'b'], cs: ['a', 'b'], ru: ['a', 'b'] };
+    expect(rules({ ...sheet, features: two })).toContain('parity');
+  });
+
+  it('flags a description outside 110 to 165 characters', () => {
+    const sheet = fixture();
+    const meta = { ...sheet.meta, description: { ...sheet.meta.description, cs: 'Too short' } };
+    expect(validateSheet({ ...sheet, meta }, 0)).toContainEqual(
+      expect.objectContaining({ rule: 'meta-length', locale: 'cs' })
+    );
+  });
+
+  it('flags an em dash in en and cs but allows it in ru', () => {
+    const sheet = fixture();
+    const ru = { ...sheet, lede: { ...sheet.lede, ru: 'Слово — слово' } };
+    expect(rules(ru)).toEqual([]);
+    const en = { ...sheet, lede: { ...sheet.lede, en: 'Word — word' } };
+    expect(rules(en)).toContain('dash');
+  });
+
+  it('flags a technology name on a sheet without a stack', () => {
+    const sheet = fixture();
+    const noStack: Sheet = {
+      ...sheet,
+      stack: null,
+      registerStack: l('Web, data'),
+      features: { ...sheet.features, en: ['Built with React', 'Two', 'Three'] },
+    };
+    expect(rules(noStack)).toContain('tech-name');
+  });
+
+  it('requires function words in the register of a sheet without a stack', () => {
+    expect(rules({ ...fixture(), stack: null })).toContain('tech-name');
+  });
+
+  it('flags self-offer wording in any locale', () => {
+    const sheet = fixture();
+    const offer = { ...sheet, lede: { ...sheet.lede, ru: 'Я фриланс' } };
+    expect(rules(offer)).toContain('self-offer');
+  });
+
+  it('flags an image whose declared size differs from the file', () => {
+    const sheet = fixture();
+    const wrong = { ...sheet, hero: { ...sheet.hero, width: 1201 } };
+    expect(rules(wrong)).toContain('image');
+  });
+
+  it('flags an image file that does not exist', () => {
+    const sheet = fixture();
+    const missing = { ...sheet, hero: { ...sheet.hero, src: '/work/nope.webp' as const } };
+    expect(rules(missing)).toContain('image');
+  });
+
+  it('flags two images of one sheet with the same alt text', () => {
+    const sheet = fixture();
+    const same = { ...sheet, hero: { ...sheet.hero, alt: l('Desktop view') } };
+    expect(rules(same)).toContain('image');
+  });
+
+  it('flags a live link on a superseded sheet', () => {
+    const sheet = fixture();
+    const superseded: Sheet = {
+      ...sheet,
+      status: { kind: 'superseded', since: '2025-01', note: l('Replaced') },
+    };
+    expect(rules(superseded)).toContain('superseded');
+  });
+
+  it('flags an assembly with too few parts or coordinates out of range', () => {
+    const sheet = fixture();
+    const part = { x: 10, y: 10, dx: 5, dy: 5, name: l('Part'), does: l('Does') };
+    const image = img('/work/befit-desk.webp', 1200, 750, 'Assembly view');
+    const few: Sheet = { ...sheet, layout: { kind: 'assembly', image, parts: [part, part] } };
+    expect(rules(few)).toContain('parts');
+    const out: Sheet = {
+      ...sheet,
+      layout: { kind: 'assembly', image, parts: [part, part, { ...part, x: 101 }] },
+    };
+    expect(rules(out)).toContain('parts');
+    const ok: Sheet = { ...sheet, layout: { kind: 'assembly', image, parts: [part, part, part] } };
+    expect(rules(ok)).toEqual([]);
+  });
+});
+
+describe('tech term matching', () => {
+  const noStack = (text: string): Sheet => {
+    const sheet = fixture();
+    return {
+      ...sheet,
+      stack: null,
+      registerStack: l('Web, data'),
+      lede: { ...sheet.lede, en: text },
+    };
+  };
+
+  it('does not trip on the English word "go"', () => {
+    expect(rules(noStack("Let's go"))).toEqual([]);
+    expect(rules(noStack('Where to go next'))).toEqual([]);
+    expect(rules(noStack('Go to the register'))).toEqual([]);
+  });
+
+  it('flags "Go" written as a language name', () => {
+    expect(rules(noStack('Written in Go'))).toContain('tech-name');
+  });
+
+  it('matches whole words only', () => {
+    expect(rules(noStack('Reactive layouts'))).toEqual([]);
+    expect(rules(noStack('Built with react'))).toContain('tech-name');
+  });
+
+  it('holds at least 40 generic terms', () => {
+    expect(GENERIC_TECH_TERMS.length).toBeGreaterThanOrEqual(40);
+  });
+});
+
+describe('validatePageStrings', () => {
+  it('flags page-scope words in whole-word, case-insensitive form', () => {
+    const issues = validatePageStrings('HOME', { a: l('Our Pricing page') });
+    expect(issues.map((i) => i.rule)).toContain('self-offer');
+    expect(validatePageStrings('HOME', { a: l('Preservices') })).toEqual([]);
+  });
+});
+
+describe('validateContent', () => {
+  it('finds no issue in the registered content', () => {
+    expect(validateContent()).toEqual([]);
+  });
+});

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { SHEETS } from '../src/content/sheets';
 import { containsTechTerm } from '../src/content/validate';
 import { UI } from '../src/content/ui';
-import { localePath, LOCALES } from '../src/i18n/locales';
+import { localePath, LOCALES, type Locale } from '../src/i18n/locales';
 import { expectNoOverflow } from './helpers';
 
 const path = (slug: string, locale: 'en' | 'cs' | 'ru' = 'en') =>
@@ -194,5 +194,80 @@ test.describe('revisions', () => {
       await page.waitForTimeout(2000);
       await expect(figure(page)).toHaveAttribute('data-rev', 'c');
     });
+  });
+});
+
+const EXPLODED = SHEETS.find((s) => s.layout.kind === 'exploded')!;
+
+test.describe('exploded view', () => {
+  const section = (page: Page, locale: Locale = 'en') =>
+    page.getByRole('region', { name: UI.layouts.exploded.heading[locale] });
+  const scene = (page: Page) => section(page).locator('[data-xv="scene"]');
+  const readK = (page: Page) =>
+    scene(page).evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--k')));
+  /** Scrolls to where the scene progress is 0 (the section top just under the header) or 1 (its bottom at the viewport bottom). */
+  const scrollSection = (page: Page, edge: 'start' | 'end') =>
+    section(page).evaluate((el, at) => {
+      const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'));
+      const rect = el.getBoundingClientRect();
+      const y = rect.top + scrollY;
+      scrollTo(0, at === 'start' ? y - hdr : y + rect.height - innerHeight);
+    }, edge);
+
+  test('the layers close at the start of the section and open by its end', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'the scroll scene is checked once');
+    await page.goto(path(EXPLODED.slug));
+    await expect(section(page)).toHaveAttribute('data-scroll', '');
+    await scrollSection(page, 'start');
+    await expect.poll(() => readK(page)).toBeLessThan(0.1);
+    await scrollSection(page, 'end');
+    await expect.poll(() => readK(page)).toBeGreaterThan(0.95);
+    await expect(section(page).locator('[data-xv="readout"]')).toHaveText(/LAYER GAP \d+\.\d MM/);
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('the layers are apart without scrolling and the section keeps its natural height', async ({
+      page,
+    }) => {
+      await page.goto(path(EXPLODED.slug));
+      await expect(section(page).locator('[data-xv="readout"]')).toHaveText(/LAYER GAP \d+\.\d MM/);
+      expect(await readK(page)).toBe(1);
+      await expect(section(page)).not.toHaveAttribute('data-scroll', '');
+      const { height, viewport } = await section(page).evaluate((el) => ({
+        height: el.getBoundingClientRect().height,
+        viewport: innerHeight,
+      }));
+      expect(height).toBeLessThan(viewport * 1.5);
+    });
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    for (const locale of LOCALES) {
+      test(`${locale}: the four labels name the layer, its parts and what it does`, async ({
+        page,
+      }) => {
+        await page.goto(path(EXPLODED.slug, locale));
+        if (EXPLODED.layout.kind !== 'exploded') throw new Error('not an exploded sheet');
+        const labels = section(page, locale)
+          .getByRole('listitem')
+          .filter({ has: page.locator('b') });
+        await expect(labels).toHaveCount(4);
+        const layers = EXPLODED.layout.layers;
+        for (const [i, key] of (['production', 'interface', 'api', 'data'] as const).entries()) {
+          const label = labels.nth(i);
+          const { parts, does } = layers[key];
+          await expect(label).toBeVisible();
+          await expect(label).toContainText(UI.layers[key][locale]);
+          await expect(label).toContainText(typeof parts === 'string' ? parts : parts[locale]);
+          await expect(label).toContainText(does[locale]);
+        }
+      });
+    }
   });
 });

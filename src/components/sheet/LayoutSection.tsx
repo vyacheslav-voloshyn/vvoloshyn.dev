@@ -1,55 +1,26 @@
 import Image from 'next/image';
 
-import { LAYER_KEYS, type Img, type Layer, type Part, type Sheet } from '@/content/types';
+import type { Img, Part, Sheet } from '@/content/types';
 import { UI } from '@/content/ui';
 import type { Locale } from '@/i18n/locales';
 
+import { ExplodedView } from './ExplodedView';
+
 type Layout = Sheet['layout'];
 
-const LIST = 'border-ink m-0 list-none border-t-[1.5px] p-0';
-const ROW = 'border-hair border-b py-3';
-
-/** Plain, finished forms of the three layouts. The exploded scene, the elevations and the assembly drawing replace each branch. */
+/** Plain, finished forms of the elevations and assembly layouts, which the interactive drawings replace. The exploded view is its own component. */
 export function LayoutSection({ sheet, locale }: { sheet: Sheet; locale: Locale }) {
   const { layout } = sheet;
+  if (layout.kind === 'exploded')
+    return <ExplodedView sheet={sheet} layout={layout} locale={locale} />;
   return (
     <section aria-labelledby="layout" className="mt-[clamp(40px,6vw,72px)]">
       <h2 id="layout" className="disp mb-5 text-[clamp(2rem,4.5vw,3.2rem)]">
         {UI.layouts[layout.kind].heading[locale]}
       </h2>
-      {layout.kind === 'exploded' ? <ExplodedList layout={layout} locale={locale} /> : null}
       {layout.kind === 'elevations' ? <ElevationsList layout={layout} locale={locale} /> : null}
       {layout.kind === 'assembly' ? <AssemblyTable layout={layout} locale={locale} /> : null}
     </section>
-  );
-}
-
-function ExplodedList({
-  layout,
-  locale,
-}: {
-  layout: Extract<Layout, { kind: 'exploded' }>;
-  locale: Locale;
-}) {
-  return (
-    <ol className={LIST}>
-      {LAYER_KEYS.map((key) => {
-        const layer: Layer = layout.layers[key];
-        const parts = typeof layer.parts === 'string' ? layer.parts : layer.parts[locale];
-        return (
-          <li
-            key={key}
-            className={`${ROW} grid grid-cols-[9rem_minmax(0,1fr)] gap-x-5 max-[760px]:grid-cols-1`}
-          >
-            <span className="mono text-[12.5px]">
-              <b className="lab block">{UI.layers[key][locale]}</b>
-              <span className="text-ink-2">{parts}</span>
-            </span>
-            <span className="max-w-[60ch]">{layer.does[locale]}</span>
-          </li>
-        );
-      })}
-    </ol>
   );
 }
 

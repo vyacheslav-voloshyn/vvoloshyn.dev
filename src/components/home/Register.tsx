@@ -53,7 +53,7 @@ export function Register({ locale }: { locale: Locale }) {
                 <span className="text-ink-2 group-hover:text-pencil-ink transition-colors duration-250 max-[760px]:[grid-area:no]">
                   {sheet.no}
                 </span>
-                <span className="face-display group-hover:text-pencil group-focus-visible:text-pencil still:group-hover:translate-x-0 still:group-focus-visible:translate-x-0 w-fit text-[clamp(2.3rem,min(6.2vw,calc((100cqi-648px)/7.3)),5rem)]/[.9] font-[850] [overflow-wrap:anywhere] uppercase [transition:color_.25s,translate_.45s_var(--ease-out)] group-hover:translate-x-3.5 group-focus-visible:translate-x-3.5 max-[1000px]:text-[clamp(2.3rem,min(6.2vw,calc((100cqi-372px)/7.3)),5rem)] max-[760px]:[grid-area:t]">
+                <span className="face-display group-hover:text-pencil group-focus-visible:text-pencil still:group-hover:translate-x-0 still:group-focus-visible:translate-x-0 w-fit text-[clamp(2.3rem,min(6.2vw,calc((100cqi-648px)/7.3)),5rem)]/[.9] font-[850] [overflow-wrap:anywhere] hyphens-auto uppercase [transition:color_.25s,translate_.45s_var(--ease-out)] group-hover:translate-x-3.5 group-focus-visible:translate-x-3.5 max-[1000px]:text-[clamp(2.3rem,min(6.2vw,calc((100cqi-372px)/7.3)),5rem)] max-[760px]:text-[clamp(2.3rem,6.2vw,5rem)] max-[760px]:[grid-area:t]">
                   {sheet.title[locale]}
                 </span>
                 <span className="max-[760px]:text-ink-2 max-[760px]:[grid-area:k]">

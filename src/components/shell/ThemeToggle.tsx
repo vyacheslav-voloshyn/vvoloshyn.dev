@@ -35,8 +35,11 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
     } catch {}
   }
 
-  const word = (on: boolean) =>
-    on ? 'font-semibold text-ink underline decoration-pencil underline-offset-[3px]' : 'text-ink-2';
+  // The emphasis follows the theme through CSS alone, so it is right before hydration.
+  const FILM =
+    'font-semibold text-ink underline decoration-pencil underline-offset-[3px] dark:font-normal dark:text-ink-2 dark:no-underline';
+  const CYANOTYPE =
+    'text-ink-2 decoration-pencil underline-offset-[3px] dark:font-semibold dark:text-ink dark:underline';
 
   return (
     <button
@@ -47,8 +50,8 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
       onClick={toggle}
       className="border-hair text-ink hover:border-ink flex cursor-pointer items-center gap-1.5 border bg-transparent px-2.5 py-2 font-mono text-xs/none"
     >
-      <span className={word(!dark)}>{THEME.film[locale]}</span>/
-      <span className={word(dark)}>{THEME.cyanotype[locale]}</span>
+      <span className={FILM}>{THEME.film[locale]}</span>/
+      <span className={CYANOTYPE}>{THEME.cyanotype[locale]}</span>
     </button>
   );
 }

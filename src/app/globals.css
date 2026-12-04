@@ -63,7 +63,8 @@
 }
 
 /* The colour tokens above switch with the theme, so they map inline. The font
-   variables come from next/font and the shadow keeps a distinct utility name. */
+   variables come from next/font. The shadow utility is shadow-sheet because a
+   --shadow theme key would reference itself. */
 @theme inline {
   --color-ground: var(--ground);
   --color-sheet: var(--sheet);
@@ -122,6 +123,7 @@
   }
   a {
     color: inherit;
+    text-decoration-line: underline;
     text-decoration-color: var(--pencil);
     text-underline-offset: 4px;
     text-decoration-thickness: 1.5px;

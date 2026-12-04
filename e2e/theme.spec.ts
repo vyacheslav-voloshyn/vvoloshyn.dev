@@ -82,3 +82,12 @@ for (const [path, sample] of [
     expect(loaded).toBeGreaterThan(0);
   });
 }
+
+test('links keep their underline', async ({ page }) => {
+  await page.goto('/nope');
+  const line = await page
+    .locator('a')
+    .first()
+    .evaluate((a) => getComputedStyle(a).textDecorationLine);
+  expect(line).toBe('underline');
+});

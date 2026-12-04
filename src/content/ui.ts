@@ -4,7 +4,7 @@ import type { L } from '@/i18n/locales';
 export const THEME: { label: L; film: L; cyanotype: L } = {
   label: {
     en: 'Switch material between drafting film and cyanotype',
-    cs: 'Přepnout materiál: výkresová fólie nebo kyanotypie',
+    cs: 'Přepnout materiál: kreslicí fólie nebo kyanotypie',
     ru: 'Переключить материал: чертёжная плёнка или цианотипия',
   },
   film: { en: 'Film', cs: 'Fólie', ru: 'Плёнка' },

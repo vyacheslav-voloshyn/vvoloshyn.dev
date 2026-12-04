@@ -43,3 +43,7 @@ next-env.d.ts
 # private material, the repository is public
 /.private/
 /design/screens/
+
+# playwright
+/playwright-report/
+/test-results/

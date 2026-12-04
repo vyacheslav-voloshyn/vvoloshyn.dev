@@ -1,86 +1,44 @@
-# Vyacheslav Voloshyn's Portfolio
+# vvoloshyn.dev
 
-An interactive portfolio website built with Next.js, React, and TypeScript, designed to look and feel like a modern IDE.
+The personal site of Vyacheslav Voloshyn, a software engineer. It presents selected work as a set of technical drawings, in English, Czech and Russian.
 
-## Features
+## Stack
 
-- 🎨 IDE-like interface with file explorer, tabs, and terminal
-- ⌨️ Interactive terminal with custom commands
-- 📝 Syntax highlighting for different file types
-- ✨ Smooth animations and transitions
-- 🎮 Easter eggs and fun interactions
-- 🌙 Dark theme with neon accents
+- Next.js 16 (App Router) and React 19
+- TypeScript 6, Tailwind CSS 4
+- motion, GSAP and Lenis for animation
+- Nodemailer for the contact form
+- Vitest for unit tests, Playwright for end-to-end tests
+- pnpm 10, Node 22
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18.x or later
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
+## Commands
 
 ```bash
-git clone https://github.com/yourusername/vvoloshyn.dev.git
-cd vvoloshyn.dev
+pnpm install
+pnpm dev            # development server
+pnpm build          # production build
+pnpm start          # serve the production build
+pnpm typecheck      # next typegen and tsc
+pnpm lint           # eslint
+pnpm format:check   # prettier, use `pnpm format` to fix
+pnpm test           # vitest
+pnpm test:e2e       # playwright, starts the built app on port 3100
+pnpm check:private  # privacy check before a push
 ```
 
-2. Install dependencies:
+`pnpm test:e2e` needs a production build and a Chromium install (`pnpm exec playwright install chromium`).
 
-```bash
-npm install
-# or
-yarn install
-```
+## Content
 
-3. Start the development server:
+All copy and project data live in `src/content`.
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+## Environment variables
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+- `GMAIL_USER`: Gmail account used to send contact messages
+- `GMAIL_APP_PASSWORD`: app password for that account
+- `ADMIN_EMAIL`: address that receives contact messages
+- `CONTACT_DRY_RUN`: set to `1` to skip sending mail (used by the e2e tests)
 
-## Available Terminal Commands
+## Deployment
 
-- `help` - Show available commands
-- `ls` - List available sections
-- `cd <section>` - Navigate to a section
-- `open <project>` - Show project details
-- `contact` - Display contact information
-- `clear` - Clear terminal
-- `sudo` - Try to get admin rights (just for fun)
-
-## Project Structure
-
-```
-src/
-├── app/              # Next.js app directory
-├── components/       # React components
-│   ├── layout/      # Layout components
-│   └── ui/          # UI components
-└── lib/             # Utilities and content
-```
-
-## Technologies Used
-
-- Next.js 14
-- React 19
-- TypeScript
-- TailwindCSS
-- Heroicons
-
-## Customization
-
-1. Update content in `src/lib/content.ts`
-2. Modify styles in `src/app/globals.css`
-3. Add new components in `src/components`
-4. Update terminal commands in `src/components/ui/Terminal.tsx`
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+A push to `main` deploys on Vercel. CI runs the check named `Build and Test` on every push and pull request.

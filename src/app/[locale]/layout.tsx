@@ -1,11 +1,22 @@
+import type { Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+
 import { LOCALES, type Locale } from '@/i18n/locales';
+import { SHELL } from '@/content/ui';
+import { Footer } from '@/components/shell/Footer';
+import { Header } from '@/components/shell/Header';
+import { MotionBanner } from '@/components/shell/MotionBanner';
+import { MotionProvider } from '@/components/shell/MotionProvider';
 import { ThemeScript } from '@/components/shell/ThemeScript';
-import { ThemeToggle } from '@/components/shell/ThemeToggle';
 
 import { FONT_VARIABLES } from '../fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
+
+/** The sticky header sits under the notch, so the page extends into it. */
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -19,10 +30,26 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <ThemeScript />
       </head>
       <body>
-        <div className="mx-auto flex max-w-[1280px] justify-end px-4 py-2">
-          <ThemeToggle locale={locale} />
-        </div>
-        {children}
+        <a
+          href="#main"
+          className="bg-ink text-ground mono sr-only z-40 px-3.5 py-2.5 text-xs focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          {SHELL.skip[locale]}
+        </a>
+        <MotionProvider>
+          <MotionBanner locale={locale} />
+          <Header locale={locale} />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer locale={locale} />
+        </MotionProvider>
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

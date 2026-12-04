@@ -80,6 +80,15 @@
   --shadow-sheet: var(--shadow);
 }
 
+/* Reduced motion requested and not overridden by the banner button. */
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce) {
+    &:where(html:not([data-motion='force']) *) {
+      @slot;
+    }
+  }
+}
+
 @theme static {
   --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -111,6 +120,22 @@
       transition:
         background-color 0.5s ease,
         color 0.5s ease;
+    }
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 30;
+    background: var(--ground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion='force']) *,
+    html:not([data-motion='force']) *::before,
+    html:not([data-motion='force']) *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
   ::selection {
@@ -156,4 +181,23 @@
   font: 600 11px/1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+@utility gut {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@utility wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* next/font exposes the families as variables; a Tailwind font-* theme key of the same name would reference itself. */
+@utility mono {
+  font-family: var(--font-mono);
+}
+
+@utility face-display {
+  font-family: var(--font-display);
 }

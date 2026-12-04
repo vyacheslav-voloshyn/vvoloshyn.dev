@@ -48,7 +48,7 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
       aria-pressed={dark}
       aria-label={THEME.label[locale]}
       onClick={toggle}
-      className="border-hair text-ink hover:border-ink flex cursor-pointer items-center gap-1.5 border bg-transparent px-2.5 py-2 font-mono text-xs/none"
+      className="border-hair text-ink hover:border-ink mono flex cursor-pointer items-center gap-1.5 border bg-transparent px-2.5 py-2 text-xs/none"
     >
       <span className={FILM}>{THEME.film[locale]}</span>/
       <span className={CYANOTYPE}>{THEME.cyanotype[locale]}</span>

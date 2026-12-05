@@ -9,6 +9,7 @@ import { Footer } from '@/components/shell/Footer';
 import { Header } from '@/components/shell/Header';
 import { MotionBanner } from '@/components/shell/MotionBanner';
 import { MotionProvider } from '@/components/shell/MotionProvider';
+import { SmoothScroll } from '@/components/shell/SmoothScroll';
 import { ThemeScript } from '@/components/shell/ThemeScript';
 
 import { FONT_VARIABLES } from '../fonts';
@@ -38,6 +39,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           {SHELL.skip[locale]}
         </a>
         <MotionProvider>
+          <SmoothScroll />
           <MotionBanner locale={locale} />
           <Header locale={locale} />
           <main id="main" tabIndex={-1} className="outline-none">

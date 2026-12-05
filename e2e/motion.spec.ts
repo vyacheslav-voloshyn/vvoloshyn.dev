@@ -4,9 +4,10 @@ import { SHEETS } from '../src/content/sheets';
 import { localePath } from '../src/i18n/locales';
 
 const FIRST = SHEETS[0];
-const readout = (page: Page) => page.locator('[data-xh-read]');
 const row = (page: Page, n = 0) => page.locator('#work > li > a').nth(n);
 const root = (page: Page) => page.locator('html');
+const readout = (page: Page) => page.locator('[data-xh-read]');
+const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
 
 /** Clicks through the register to the first sheet and waits for its H1. */
 async function openFirstSheet(page: Page) {
@@ -45,6 +46,82 @@ test.describe('crosshair', () => {
   });
 });
 
+test.describe('smooth scroll', () => {
+  test('runs on a fine pointer and not on the mobile project', async ({ page }, info) => {
+    await page.goto('/');
+    if (info.project.name === 'desktop') {
+      await expect(root(page)).toHaveClass(/(^|\s)lenis(\s|$)/);
+    } else {
+      await page.waitForTimeout(500);
+      await expect(root(page)).not.toHaveClass(/lenis/);
+    }
+  });
+
+  test('the header link to #path stops with the section top just under the header', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto('/');
+    await page.locator('header nav ol a', { hasText: 'A-02' }).click();
+    await expect
+      .poll(async () => {
+        const { top, bottom } = await page.evaluate(() => ({
+          top: document.getElementById('path')!.getBoundingClientRect().top,
+          bottom: document.getElementById('site-header')!.getBoundingClientRect().bottom,
+        }));
+        return top - bottom;
+      })
+      .toBeGreaterThanOrEqual(0);
+    await page.waitForTimeout(1500);
+    const { top, bottom } = await page.evaluate(() => ({
+      top: document.getElementById('path')!.getBoundingClientRect().top,
+      bottom: document.getElementById('site-header')!.getBoundingClientRect().bottom,
+    }));
+    expect(top - bottom).toBeGreaterThanOrEqual(0);
+    expect(top - bottom).toBeLessThanOrEqual(80);
+  });
+
+  test('End and PageDown scroll the page', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a keyboard page');
+    await page.goto('/');
+    await page.keyboard.press('PageDown');
+    await expect.poll(() => scrollY(page)).toBeGreaterThan(300);
+    await page.keyboard.press('End');
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollHeight - innerHeight - window.scrollY)
+      )
+      .toBeLessThan(5);
+  });
+
+  test('a new page opens at the top and stays there', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto('/');
+    await page.evaluate(() => document.getElementById('work')!.scrollIntoView());
+    expect(await scrollY(page)).toBeGreaterThan(300);
+    await row(page, 3).evaluate((el) => (el as HTMLElement).click());
+    await page.waitForURL(`**${localePath('en', `/work/${SHEETS[3].slug}`)}`);
+    await page.waitForTimeout(1200);
+    expect(await scrollY(page)).toBe(0);
+  });
+
+  test('Back restores the scroll position', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto('/');
+    await page.evaluate(() => document.getElementById('work')!.scrollIntoView());
+    await page.waitForTimeout(300);
+    const before = await scrollY(page);
+    expect(before).toBeGreaterThan(300);
+    await row(page, 3).evaluate((el) => (el as HTMLElement).click());
+    await page.waitForURL(`**${localePath('en', `/work/${SHEETS[3].slug}`)}`);
+    await expect(page.locator('h1')).toBeVisible();
+    await page.goBack();
+    await page.waitForURL('**/');
+    await page.waitForTimeout(1000);
+    expect(Math.abs((await scrollY(page)) - before)).toBeLessThanOrEqual(50);
+  });
+});
+
 test.describe('title morph', () => {
   test('clicking a register row lands on the sheet with the H1 visible', async ({ page }) => {
     await openFirstSheet(page);
@@ -75,8 +152,9 @@ test.describe('title morph', () => {
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 
-    test('lands on the sheet with the H1 visible', async ({ page }) => {
+    test('lands on the sheet with the H1 visible and no smooth scroll', async ({ page }) => {
       await openFirstSheet(page);
+      await expect(root(page)).not.toHaveClass(/lenis/);
     });
   });
 });

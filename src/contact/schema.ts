@@ -34,7 +34,9 @@ function isTopicId(v: string): v is TopicId {
   return (TOPIC_IDS as readonly string[]).includes(v);
 }
 
+// new URL() silently drops tab, CR and LF, so whitespace is rejected first.
 function isWebUrl(v: string): boolean {
+  if (/\s/.test(v)) return false;
   try {
     const { protocol } = new URL(v);
     return protocol === 'http:' || protocol === 'https:';

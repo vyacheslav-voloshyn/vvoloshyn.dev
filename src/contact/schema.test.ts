@@ -46,6 +46,8 @@ describe('validateContact', () => {
   it('collapses line breaks in the name', () => {
     const r = validateContact({ ...base, name: 'A\r\nBcc: x@y.cz' });
     expect(r.ok && r.value.name).toBe('A Bcc: x@y.cz');
+    const tab = validateContact({ ...base, name: 'A\tB' });
+    expect(tab.ok && tab.value.name).toBe('A B');
   });
 
   it('rejects an empty email with email_required', () => {
@@ -74,6 +76,19 @@ describe('validateContact', () => {
     expect(errorsOf({ ...base, link: 'javascript:alert(1)' }).link).toBe('link_invalid');
     expect(errorsOf({ ...base, link: 'not a url' }).link).toBe('link_invalid');
     expect(errorsOf({ ...base, link: 'ftp://example.com' }).link).toBe('link_invalid');
+  });
+
+  it('rejects whitespace inside a link with link_invalid', () => {
+    expect(errorsOf({ ...base, link: 'https://a.cz/\r\nBcc: x' }).link).toBe('link_invalid');
+    expect(errorsOf({ ...base, link: 'https://a.cz/a b' }).link).toBe('link_invalid');
+  });
+
+  it('accepts an email of 254 and a link of 500 characters', () => {
+    const email = `${'a'.repeat(249)}@b.cz`;
+    const link = `https://a.cz/${'a'.repeat(487)}`;
+    expect(email).toHaveLength(LIMITS.email);
+    expect(link).toHaveLength(LIMITS.link);
+    expect(validateContact({ ...base, email, link }).ok).toBe(true);
   });
 
   it('rejects a link over 500 characters with link_invalid', () => {

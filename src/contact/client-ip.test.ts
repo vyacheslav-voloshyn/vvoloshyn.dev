@@ -19,6 +19,12 @@ describe('clientIp', () => {
     expect(clientIp(new Headers({ 'x-forwarded-for': '3.3.3.3' }))).toBe('3.3.3.3');
   });
 
+  it('skips headers that are empty after trimming', () => {
+    expect(clientIp(new Headers({ 'cf-connecting-ip': ' ', 'x-real-ip': '2.2.2.2' }))).toBe(
+      '2.2.2.2'
+    );
+  });
+
   it('takes the first entry of x-forwarded-for', () => {
     expect(clientIp(new Headers({ 'x-forwarded-for': '1.1.1.1, 2.2.2.2' }))).toBe('1.1.1.1');
   });

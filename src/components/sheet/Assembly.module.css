@@ -85,14 +85,14 @@
 }
 
 /* One selector per part number up to the seven validateSheet (content/validate.ts) allows: CSS cannot pair a balloon with its row by number any other way. */
-.as:has(:is(.bl, .row)[data-n='1']:is(:hover, :focus-visible)) :is(.bl, .dt, .ln, .row)[data-n='1'],
-.as:has(:is(.bl, .row)[data-n='2']:is(:hover, :focus-visible)) :is(.bl, .dt, .ln, .row)[data-n='2'],
-.as:has(:is(.bl, .row)[data-n='3']:is(:hover, :focus-visible)) :is(.bl, .dt, .ln, .row)[data-n='3'],
-.as:has(:is(.bl, .row)[data-n='4']:is(:hover, :focus-visible)) :is(.bl, .dt, .ln, .row)[data-n='4'],
-.as:has(:is(.bl, .row)[data-n='5']:is(:hover, :focus-visible)) :is(.bl, .dt, .ln, .row)[data-n='5'],
-.as:has(:is(.bl, .row)[data-n='6']:is(:hover, :focus-visible)) :is(.bl, .dt, .ln, .row)[data-n='6'],
-.as:has(:is(.bl, .row)[data-n='7']:is(:hover, :focus-visible))
-  :is(.bl, .dt, .ln, .row)[data-n='7'] {
+.as:has(:is(.bl, .dt, .row)[data-n='1']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='1'],
+.as:has(:is(.bl, .dt, .row)[data-n='2']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='2'],
+.as:has(:is(.bl, .dt, .row)[data-n='3']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='3'],
+.as:has(:is(.bl, .dt, .row)[data-n='4']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='4'],
+.as:has(:is(.bl, .dt, .row)[data-n='5']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='5'],
+.as:has(:is(.bl, .dt, .row)[data-n='6']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='6'],
+.as:has(:is(.bl, .dt, .row)[data-n='7']:is(:hover, :focus-visible))
+  :is(.bl, .ln, .row)[data-n='7'] {
   --lit: 1;
 }
 

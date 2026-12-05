@@ -135,9 +135,11 @@ test('a tap on a row shows no preview sheet on a touch viewport', async ({ page 
 test('a hovered row shows the preview sheet with its number and title', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'needs a fine pointer');
   await page.goto('/');
+  const sheet = page.locator('[data-preview]');
+  // The preview loads as its own chunk and listens from then on; a hover before that shows nothing.
+  await expect(sheet).toBeAttached();
   const row = rows(page).nth(3);
   await row.hover();
-  const sheet = page.locator('[data-preview]');
   await expect(sheet).toBeVisible();
   await expect(sheet).toContainText(SHEETS[3].no);
   await expect(sheet).toContainText(SHEETS[3].title.en);

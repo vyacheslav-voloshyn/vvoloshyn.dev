@@ -95,16 +95,12 @@ export function Elevations({
   layout: ElevationsLayout;
   locale: Locale;
 }) {
-  const description = UI.layouts.elevations.description[locale].replace(
-    '{title}',
-    sheet.title[locale]
-  );
   return (
     <ElevationsScene detail={layout.detail}>
       <SectionHead
         id="layout"
         title={UI.layouts.elevations.heading[locale]}
-        description={description}
+        description={UI.layouts.elevations.description[locale]}
       />
       <div className={styles.grid}>
         <View a img={layout.desktop} caption={UI.views.a[locale]} sizes={SIZES_A} locale={locale} />

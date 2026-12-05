@@ -3,10 +3,10 @@
 import { useEffect, useRef } from 'react';
 
 import styles from './Crosshair.module.css';
+import { PX_MM } from './measure';
 import { useMediaQuery } from './useMediaQuery';
 
 const FINE_QUERY = '(pointer: fine)';
-const PX_MM = 0.2646;
 const HOT = 'a, button, input, textarea, [data-sheet]';
 const ON = 'xh-on';
 

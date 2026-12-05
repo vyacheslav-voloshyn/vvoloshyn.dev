@@ -50,7 +50,7 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
             fill
             preload
             data-layer="shot"
-            sizes="(min-width: 1312px) 1280px, 100vw"
+            sizes="(min-width: 1280px) 1246px, calc(100vw - 34px)"
             className="object-cover object-top"
           />
           {superseded ? (

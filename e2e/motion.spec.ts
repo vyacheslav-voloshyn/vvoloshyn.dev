@@ -71,6 +71,24 @@ test.describe('crosshair', () => {
   });
 });
 
+test.describe('the register intro', () => {
+  const running = (page: Page) =>
+    row(page).evaluate((el) => ({
+      name: getComputedStyle(el).animationName,
+      count: el.getAnimations().length,
+    }));
+
+  test('plays on a fresh load and not when Back returns to the register', async ({ page }) => {
+    await page.goto('/');
+    expect((await running(page)).name).not.toBe('none');
+    await openFirstSheet(page);
+    await page.goBack();
+    await page.waitForURL('**/');
+    await expect(row(page)).toBeVisible();
+    expect(await running(page)).toEqual({ name: 'none', count: 0 });
+  });
+});
+
 test.describe('smooth scroll', () => {
   test('runs on a fine pointer and not on the mobile project', async ({ page }, info) => {
     await page.goto('/');

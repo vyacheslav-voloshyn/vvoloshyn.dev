@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
+import { clamp01 } from '@/components/shell/measure';
+
 import styles from './Elevations.module.css';
 
 const KEY_STEP = 0.02;
@@ -11,7 +13,6 @@ const ARROWS: Record<string, readonly [number, number]> = {
   ArrowUp: [0, -KEY_STEP],
   ArrowDown: [0, KEY_STEP],
 };
-const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
  * Owns the elevations section. Sizes, marker and loupe are CSS functions of

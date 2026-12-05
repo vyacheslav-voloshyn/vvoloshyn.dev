@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useSpring, useTransform } from 'motion/react';
 
+import { HEADER_ID } from '@/components/shell/measure';
 import { useStill } from '@/components/shell/MotionProvider';
-import { useMediaQuery } from '@/components/shell/useMediaQuery';
 
 export type Preview = {
   no: string;
@@ -18,14 +18,13 @@ const WIDTH = 340;
 const OFFSET = 36;
 const MARGIN = 16;
 const FOLLOW = { stiffness: 150, damping: 24 };
-const HOVER_QUERY = '(pointer: fine) and (min-width: 900px)';
 
 /**
- * A sheet that trails the pointer over the register rows. It exists only for a
- * fine pointer on a wide screen and is decoration: the rows are the links.
+ * A sheet that trails the pointer over the register rows. RegisterPreviewLoader
+ * mounts it for a fine pointer on a wide screen only. It is decoration: the rows
+ * are the links.
  */
 export function RegisterPreview({ previews }: { previews: readonly Preview[] }) {
-  const enabled = useMediaQuery(HOVER_QUERY);
   const still = useStill();
   const stillRef = useRef(still);
   const sheet = useRef<HTMLDivElement>(null);
@@ -42,7 +41,7 @@ export function RegisterPreview({ previews }: { previews: readonly Preview[] }) 
   const y = useTransform(py, (v) => {
     if (typeof window === 'undefined') return v;
     const height = sheet.current?.offsetHeight ?? 0;
-    const header = document.getElementById('site-header')?.offsetHeight ?? 0;
+    const header = document.getElementById(HEADER_ID)?.offsetHeight ?? 0;
     return Math.min(Math.max(v - height / 2, header + 8), window.innerHeight - height - 12);
   });
 
@@ -52,7 +51,7 @@ export function RegisterPreview({ previews }: { previews: readonly Preview[] }) 
 
   useEffect(() => {
     const list = document.getElementById('work');
-    if (!enabled || !list) return;
+    if (!list) return;
     let showing = false;
     const move = (px_: number, py_: number, snap: boolean) => {
       if (snap || stillRef.current) {
@@ -86,9 +85,8 @@ export function RegisterPreview({ previews }: { previews: readonly Preview[] }) 
       list.removeEventListener('pointerleave', leave);
       leave();
     };
-  }, [enabled, previews, px, py]);
+  }, [previews, px, py]);
 
-  if (!enabled) return null;
   return (
     <motion.div
       ref={sheet}

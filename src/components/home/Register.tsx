@@ -6,7 +6,8 @@ import { SHEETS } from '@/content/sheets';
 import { localePath, type Locale } from '@/i18n/locales';
 
 import styles from './intro.module.css';
-import { RegisterPreview, type Preview } from './RegisterPreview';
+import type { Preview } from './RegisterPreview';
+import { RegisterPreviewLoader } from './RegisterPreviewLoader';
 
 const COLUMNS =
   'grid grid-cols-[6.5rem_minmax(0,1fr)_10rem_13rem_6rem] items-baseline gap-x-5 max-[1000px]:grid-cols-[5.5rem_minmax(0,1fr)_9rem_5rem]';
@@ -36,6 +37,7 @@ export function Register({ locale }: { locale: Locale }) {
       <ol
         id="work"
         role="list"
+        aria-label={HOME.titleBlock.title[locale]}
         className="border-ink [container-type:inline-size] m-0 list-none border-t-[1.5px] p-0"
       >
         {SHEETS.map((sheet, i) => {
@@ -88,7 +90,7 @@ export function Register({ locale }: { locale: Locale }) {
           );
         })}
       </ol>
-      <RegisterPreview previews={previews} />
+      <RegisterPreviewLoader previews={previews} />
     </>
   );
 }

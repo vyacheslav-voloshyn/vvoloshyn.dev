@@ -10,13 +10,12 @@ import {
   type ReactNode,
 } from 'react';
 
+import { clamp01, PX_MM } from '@/components/shell/measure';
 import { useStill } from '@/components/shell/MotionProvider';
 import { useMediaQuery } from '@/components/shell/useMediaQuery';
 
 import styles from './Exploded.module.css';
 
-/** Millimetres per CSS pixel. */
-const PX_MM = 0.2646;
 const SIN_TILT = Math.sin((58 * Math.PI) / 180);
 /** Smallest distance between two label anchors, in px. */
 const LABEL_STEP = 92;
@@ -41,13 +40,13 @@ function useHydrated(): boolean {
   );
 }
 
-const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
-
 /**
  * Owns the exploded section. Without script, or with reduced motion, the layers
  * stay apart (--k is 1). When motion is allowed the section is a scroll scene:
  * the layers close up above it and open as it passes. Every layout pass is one
- * animation frame after a scroll or a resize.
+ * animation frame after a scroll or a resize. Scrolling runs a pass only in the
+ * scroll scene and only while the section is in view; otherwise the layout
+ * follows resizes alone.
  */
 export function ExplodedScene({ gapLabel, children }: { gapLabel: string; children: ReactNode }) {
   const still = useStill();
@@ -57,6 +56,7 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
   const scrolling = hydrated && !still && roomy && fits;
   const root = useRef<HTMLElement>(null);
   const pending = useRef(0);
+  const inView = useRef(false);
   // Set on mount and on resize: the fit is decided then, never per frame.
   const check = useRef(true);
   const { scrollY } = useScroll();
@@ -154,11 +154,14 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
     });
   }, [layout]);
 
-  useMotionValueEvent(scrollY, 'change', () => frame.render(layout));
+  useMotionValueEvent(scrollY, 'change', () => {
+    if (scrolling && inView.current) frame.render(layout);
+  });
 
   useEffect(() => {
-    const inner = root.current?.querySelector(`.${styles.in}`);
-    if (!inner) return;
+    const section = root.current;
+    const inner = section?.querySelector(`.${styles.in}`);
+    if (!section || !inner) return;
     check.current = true;
     queue();
     const observer = new ResizeObserver(() => {
@@ -166,8 +169,15 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
       queue();
     });
     observer.observe(inner);
+    // Entering needs a pass for the position the section arrives at; leaving needs one for the position it rests at.
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView.current = entry.isIntersecting;
+      queue();
+    });
+    visibility.observe(section);
     return () => {
       observer.disconnect();
+      visibility.disconnect();
       cancelAnimationFrame(pending.current);
       pending.current = 0;
     };

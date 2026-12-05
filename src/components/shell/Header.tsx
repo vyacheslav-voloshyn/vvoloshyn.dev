@@ -6,19 +6,18 @@ import { localePath, type Locale } from '@/i18n/locales';
 
 import { HeaderHeight } from './HeaderHeight';
 import { LangSwitch } from './LangSwitch';
+import { HEADER_ID } from './measure';
 import { SectionIndex } from './SectionIndex';
 import { ThemeToggle } from './ThemeToggle';
-
-const ID = 'site-header';
 
 export function Header({ locale }: { locale: Locale }) {
   const home = localePath(locale);
   return (
     <header
-      id={ID}
+      id={HEADER_ID}
       className="border-hair sticky top-[env(safe-area-inset-top,0px)] z-20 border-b bg-[color-mix(in_srgb,var(--ground)_88%,transparent)] backdrop-blur-[6px]"
     >
-      <HeaderHeight targetId={ID} />
+      <HeaderHeight targetId={HEADER_ID} />
       <div className="wrap gut flex min-h-[58px] flex-wrap items-center gap-x-7 gap-y-3 py-2 max-[760px]:gap-x-[18px] max-[760px]:gap-y-1">
         <Link
           href={home}

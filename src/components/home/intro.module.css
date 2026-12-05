@@ -1,5 +1,6 @@
-/* The intro runs once on load. Without the animation each element is already
-   in its final state, so nothing stays hidden when the effect cannot run. */
+/* The intro runs once on load, not again on a client navigation back to the page
+   (html[data-soft], set by MotionProvider). Without the animation each element
+   is already in its final state, so nothing stays hidden when the effect cannot run. */
 .wipe {
   animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
   animation-delay: var(--d, 0s);
@@ -10,6 +11,11 @@
 }
 .chain::before {
   animation: grow 1s var(--ease-pen) 0.15s both;
+}
+
+:global(html[data-soft]) :is(.wipe, .fade),
+:global(html[data-soft]) .chain::before {
+  animation: none;
 }
 
 @keyframes wipe {

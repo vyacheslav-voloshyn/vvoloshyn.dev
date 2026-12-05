@@ -7,6 +7,8 @@ import { usePathname } from 'next/navigation';
 import { SHELL } from '@/content/ui';
 import { localePath, switchLocalePath, type Locale } from '@/i18n/locales';
 
+import { HEADER_ID } from './measure';
+
 const INDEX = [
   { no: 'A-01', id: 'work', label: SHELL.work },
   { no: 'A-02', id: 'path', label: SHELL.path },
@@ -26,7 +28,7 @@ function useSectionInView(enabled: boolean, pathname: string): string | null {
   const [current, setCurrent] = useState<string | null>(null);
   useEffect(() => {
     if (!enabled) return;
-    const header = document.getElementById('site-header');
+    const header = document.getElementById(HEADER_ID);
     const footer = document.getElementById('site-footer');
     const sections = INDEX.flatMap(({ id }) => {
       const el = document.getElementById(id);

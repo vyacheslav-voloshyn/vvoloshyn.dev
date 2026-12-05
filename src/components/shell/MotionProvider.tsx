@@ -1,6 +1,13 @@
 'use client';
 
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { usePathname } from 'next/navigation';
 
 const REDUCE_QUERY = '(prefers-reduced-motion: reduce)';
@@ -48,5 +55,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     setSeen(pathname);
     setSoft(true);
   }
+  // `html[data-soft]` lets stylesheets skip the load intro on pages reached by client navigation.
+  useLayoutEffect(() => {
+    if (soft) document.documentElement.dataset.soft = '';
+  }, [soft]);
   return <SoftNav.Provider value={soft}>{children}</SoftNav.Provider>;
 }

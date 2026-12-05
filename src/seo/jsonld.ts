@@ -85,14 +85,14 @@ export function contactJsonLd(locale: Locale): JsonLdGraph {
   };
 }
 
-function projectNode(sheet: Sheet, id: string, locale: Locale) {
+function projectNode(sheet: Sheet, id: string) {
   const { entity } = sheet;
   const byOrganization = entity.creator !== 'person';
   const organizationOf = entity.creator === 'prusa' ? PRUSA : ECONOMIA;
   return {
     '@type': entity.type,
     '@id': id,
-    name: sheet.title[locale],
+    name: sheet.title.en,
     ...(entity.url ? { url: entity.url } : {}),
     ...(entity.applicationCategory ? { applicationCategory: entity.applicationCategory } : {}),
     ...(entity.type === 'WebApplication' ? { operatingSystem: 'Web browser' } : {}),
@@ -123,7 +123,7 @@ export function sheetJsonLd(locale: Locale, sheet: Sheet): JsonLdGraph {
         breadcrumb: ref(`${url}#breadcrumb`),
         dateModified: sheet.updatedAt,
       },
-      projectNode(sheet, projectId, locale),
+      projectNode(sheet, projectId),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,

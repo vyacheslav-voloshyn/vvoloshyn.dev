@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { getSheet } from '@/content/sheets';
 
-import { homeJsonLd, serializeJsonLd, sheetJsonLd } from './jsonld';
+import { contactJsonLd, homeJsonLd, serializeJsonLd, sheetJsonLd } from './jsonld';
 
 type Node = Record<string, unknown> & { '@type': string };
 const node = (graph: { '@graph': object[] }, type: string) =>
@@ -30,6 +30,14 @@ describe('homeJsonLd', () => {
   });
 });
 
+describe('contactJsonLd', () => {
+  it('makes the Person the subject of the WebPage', () => {
+    expect(node(contactJsonLd('ru'), 'WebPage')).toMatchObject({
+      about: { '@id': 'https://vvoloshyn.dev/#person' },
+    });
+  });
+});
+
 describe('sheetJsonLd', () => {
   const graph = sheetJsonLd('cs', getSheet('be-fit-prg'));
 
@@ -50,6 +58,18 @@ describe('sheetJsonLd', () => {
       creator: { name: 'Prusa Research' },
       contributor: { '@id': 'https://vvoloshyn.dev/#person' },
     });
+  });
+
+  it('names the project once across locales', () => {
+    expect(project(sheetJsonLd('ru', getSheet('be-fit-prg')))).toEqual(
+      project(sheetJsonLd('en', getSheet('be-fit-prg')))
+    );
+  });
+
+  it('credits Economia without a url and keeps the Person as contributor', () => {
+    const entity = project(sheetJsonLd('en', getSheet('pujdu')));
+    expect(entity.creator).toEqual({ '@type': 'Organization', name: 'Economia, a.s.' });
+    expect(entity.contributor).toEqual({ '@id': 'https://vvoloshyn.dev/#person' });
   });
 
   it('omits url when the entity has none', () => {

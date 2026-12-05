@@ -29,9 +29,9 @@ export const liveSports: Sheet = {
     width: 1200,
     height: 1002,
     alt: {
-      en: 'Match centre on sport.aktualne.cz after Czechia against the Faroe Islands: score, scorers and the match timeline',
-      cs: 'Zápasové centrum na sport.aktualne.cz po zápase Česko proti Faerským ostrovům: skóre, střelci a časová osa zápasu',
-      ru: 'Матч-центр на sport.aktualne.cz по окончании матча Чехии с Фарерскими островами: счёт, авторы голов и хронология матча',
+      en: 'Match centre on sport.aktualne.cz after the Czechia v Faroe Islands qualifier: score, scorers and the match timeline',
+      cs: 'Zápasové centrum na sport.aktualne.cz po kvalifikačním zápase Česka s Faerskými ostrovy: skóre, střelci a časová osa zápasu',
+      ru: 'Матч-центр на sport.aktualne.cz по окончании отборочного матча Чехии с Фарерскими островами: счёт, авторы голов и хронология матча',
     },
   },
   lede: {
@@ -124,9 +124,9 @@ export const liveSports: Sheet = {
       ru: 'Футбольный матч-центр на Aktuálně.cz: счёт, авторы голов, хронология, составы и статистика по ходу матча. React и TypeScript в Economia.',
     },
     ogAlt: {
-      en: 'Football match centre on sport.aktualne.cz',
-      cs: 'Zápasové centrum na sport.aktualne.cz',
-      ru: 'Матч-центр на sport.aktualne.cz',
+      en: 'Sheet A-01.9: Live Sports Stats, real time',
+      cs: 'Výkres A-01.9: Live Sports Stats, v reálném čase',
+      ru: 'Лист A-01.9: Live Sports Stats, в реальном времени',
     },
   },
   updatedAt: '2026-12-04',

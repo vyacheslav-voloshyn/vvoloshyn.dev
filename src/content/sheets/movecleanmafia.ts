@@ -60,7 +60,7 @@ export const moveCleanMafia: Sheet = {
     ],
     ru: [
       'Страницы услуг с ценами, все цены собраны и на общей странице услуг.',
-      'Форма онлайн-заказа: услуга, дата, время суток, адрес и контакты. Проверяется в браузере и ещё раз на сервере.',
+      'Форма онлайн-заказа: услуга, дата, время суток, адрес и контакты. Данные проверяются в браузере и ещё раз на сервере.',
       'Каждый заказ приходит команде в чат в Telegram, а клиент получает подтверждение на почту на языке страницы.',
       'Админка со входом по логину: список заказов и их статусы.',
       'Чешский, английский и украинский, плюс отдельные посадочные страницы о переезде и о химчистке диванов.',
@@ -137,14 +137,14 @@ export const moveCleanMafia: Sheet = {
       ru: 'MoveCleanMafia.cz: сайт компании по переездам',
     },
     description: {
-      en: 'Website of a moving and cleaning company in Prague: service pages with prices, an online order form that reaches the team in Telegram, in three languages.',
+      en: 'Website of a moving and cleaning company in Prague, in three languages: service pages with prices and an online order form that reaches the team in Telegram.',
       cs: 'Web stěhovací a úklidové firmy v Praze: stránky služeb s cenami, online objednávka, která dorazí týmu do Telegramu, česky, anglicky a ukrajinsky.',
-      ru: 'Сайт компании по переездам и уборке в Праге: страницы услуг с ценами, онлайн-заказ, который приходит команде в Telegram, на трёх языках.',
+      ru: 'Сайт компании по переездам и уборке в Праге на трёх языках: страницы услуг с ценами и онлайн-заказ, который приходит команде в Telegram.',
     },
     ogAlt: {
-      en: 'MoveCleanMafia.cz, website of a moving and cleaning company in Prague',
-      cs: 'MoveCleanMafia.cz, web stěhovací a úklidové firmy v Praze',
-      ru: 'MoveCleanMafia.cz, сайт компании по переездам и уборке в Праге',
+      en: 'Sheet A-01.3: MoveCleanMafia.cz, moving and cleaning company',
+      cs: 'Výkres A-01.3: MoveCleanMafia.cz, stěhovací a úklidová firma',
+      ru: 'Лист A-01.3: MoveCleanMafia.cz, компания по переездам и уборке',
     },
   },
   updatedAt: '2026-12-04',

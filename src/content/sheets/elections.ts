@@ -31,13 +31,13 @@ export const elections: Sheet = {
     alt: {
       en: 'Top of the 2021 election results on Aktuálně.cz: votes counted, turnout, votes per party and the start of the regional map',
       cs: 'Začátek výsledků voleb 2021 na Aktuálně.cz: sečtené hlasy, účast, hlasy pro strany a začátek mapy krajů',
-      ru: 'Начало страницы результатов выборов 2021 на Aktuálně.cz: подсчёт голосов, явка, голоса за партии и начало карты краёв',
+      ru: 'Верх страницы результатов выборов 2021 на Aktuálně.cz: подсчёт голосов, явка, голоса за партии и начало карты краёв',
     },
   },
   lede: {
     en: "Infographics on Aktuálně.cz with the results of the 2021 election to the Czech Chamber of Deputies. They show how much of the vote is counted, the turnout, each party's share and seats, and the results by region.",
     cs: 'Infografika na Aktuálně.cz s výsledky voleb do Poslanecké sněmovny 2021. Ukazuje, kolik hlasů je sečteno, jaká byla účast, kolik hlasů a mandátů získaly jednotlivé strany a jak se volilo v krajích.',
-    ru: 'Инфографика на Aktuálně.cz с итогами выборов в Палату депутатов Чехии 2021 года. Она показывает долю подсчитанных голосов, явку, проценты и мандаты каждой партии и результаты по краям.',
+    ru: 'Инфографика на Aktuálně.cz с итогами выборов в Палату депутатов Чехии 2021 года. Она показывает долю подсчитанных голосов, явку, проценты и мандаты каждой партии, а также результаты по краям.',
   },
   features: {
     en: [
@@ -56,7 +56,7 @@ export const elections: Sheet = {
     ],
     ru: [
       'Индикаторы подсчитанных голосов и явки.',
-      'Столбец с долей голосов для каждой партии и отмеченный порог прохождения в парламент.',
+      'Столбец с долей голосов для каждой партии и отмеченный проходной барьер.',
       'Число мандатов каждой партии под её столбцом.',
       'Карта результатов по краям, отдельно вся Чехия и голоса из-за рубежа.',
       'Оглавление со ссылками на варианты коалиций, избранных депутатов и кандидатов по преференциальным голосам.',
@@ -108,7 +108,7 @@ export const elections: Sheet = {
         does: {
           en: 'Bars per party, with the threshold for entering the Chamber.',
           cs: 'Sloupce stran s hranicí pro vstup do sněmovny.',
-          ru: 'Столбцы партий и порог прохождения в парламент.',
+          ru: 'Столбцы партий и проходной барьер.',
         },
       },
       {
@@ -159,12 +159,12 @@ export const elections: Sheet = {
     description: {
       en: 'Infographics on Aktuálně.cz for the 2021 Czech parliamentary election: count, turnout, party results, seats and a regional map. React and TypeScript at Economia.',
       cs: 'Infografika na Aktuálně.cz k volbám do Poslanecké sněmovny 2021: sečtené hlasy, účast, výsledky stran, mandáty a mapa krajů. React a TypeScript v Economii.',
-      ru: 'Инфографика Aktuálně.cz по выборам в Палату депутатов Чехии 2021: подсчёт голосов, явка, результаты партий, мандаты и карта краёв. React и TypeScript в Economia.',
+      ru: 'Инфографика Aktuálně.cz по выборам 2021 года в Палату депутатов Чехии: подсчёт, явка, результаты партий, мандаты и карта краёв. React и TypeScript в Economia.',
     },
     ogAlt: {
-      en: 'Elections 2021 results page on Aktuálně.cz',
-      cs: 'Výsledky voleb 2021 na Aktuálně.cz',
-      ru: 'Результаты выборов 2021 на Aktuálně.cz',
+      en: 'Sheet A-01.8: Elections 2021, live results',
+      cs: 'Výkres A-01.8: Volby 2021, živé výsledky',
+      ru: 'Лист A-01.8: Выборы 2021, результаты в реальном времени',
     },
   },
   updatedAt: '2026-12-04',

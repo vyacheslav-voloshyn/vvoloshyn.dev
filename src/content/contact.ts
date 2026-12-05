@@ -11,9 +11,9 @@ import { SHELL } from './ui';
 export const CONTACT = {
   heading: { en: 'Write to me', cs: 'Napište mi', ru: 'Напишите мне' } satisfies L,
   intro: {
-    en: 'Pick what your message is about, or just write. It comes straight to me.',
-    cs: 'Vyberte, čeho se zpráva týká, nebo prostě pište. Přijde přímo mně.',
-    ru: 'Выберите тему сообщения или просто напишите. Оно придёт прямо ко мне.',
+    en: 'Pick what your message is about, or skip it and write. It comes straight to me.',
+    cs: 'Vyberte, čeho se zpráva týká, nebo to přeskočte a pište. Přijde přímo mně.',
+    ru: 'Выберите тему или сразу напишите. Сообщение придёт прямо ко мне.',
   } satisfies L,
   topicsLegend: {
     en: 'What to write about',
@@ -121,7 +121,7 @@ export const CONTACT = {
   /** Title block beside the topics: photo, address, profiles. */
   titleBlock: {
     drawnBy: { en: 'Drawn by', cs: 'Kreslil', ru: 'Разработал' } satisfies L,
-    replyTo: { en: 'Reply to', cs: 'Pište na', ru: 'Пишите на' } satisfies L,
+    replyTo: { en: 'Write to', cs: 'Pište na', ru: 'Пишите на' } satisfies L,
     profiles: { en: 'Profiles', cs: 'Profily', ru: 'Профили' } satisfies L,
   },
   errors: {
@@ -141,9 +141,9 @@ export const CONTACT = {
       ru: 'Укажите адрес, на который я смогу ответить.',
     },
     email_invalid: {
-      en: 'This address looks incomplete. Check the part after @.',
-      cs: 'Adresa vypadá neúplně. Zkontrolujte část za @.',
-      ru: 'Адрес выглядит неполным. Проверьте часть после @.',
+      en: 'This address looks incomplete. Check for an @ and a domain, such as name@example.com.',
+      cs: 'Adresa vypadá neúplně. Zkontrolujte, zda obsahuje @ a doménu, například jmeno@example.com.',
+      ru: 'Адрес выглядит неполным. Проверьте, есть ли в нём @ и домен, например name@example.com.',
     },
     message_short: {
       en: 'Write at least a sentence.',
@@ -162,9 +162,9 @@ export const CONTACT = {
     },
   } satisfies Record<ContactErrorCode, L>,
   rateLimited: {
-    en: 'Too many messages from this address. Try again in {minutes} min, or write to {email}.',
-    cs: 'Z této adresy přišlo příliš mnoho zpráv. Zkuste to znovu za {minutes} min, nebo napište na {email}.',
-    ru: 'С этого адреса пришло слишком много сообщений. Попробуйте снова через {minutes} мин. или напишите на {email}.',
+    en: 'Too many messages right now. Try again in {minutes} min, or write to {email}.',
+    cs: 'Právě teď přišlo příliš mnoho zpráv. Zkuste to znovu za {minutes} min, nebo napište na {email}.',
+    ru: 'Сейчас пришло слишком много сообщений. Попробуйте снова через {minutes} мин. или напишите на {email}.',
   } satisfies L,
   failed: {
     en: 'The message was not sent. Write to {email} instead.',
@@ -187,6 +187,12 @@ export const CONTACT = {
       en: 'Vyacheslav Voloshyn, fullstack developer in Prague. Write to me about a website or web app, online booking, live data, or a project on this site.',
       cs: 'Vyacheslav Voloshyn, fullstack vývojář v Praze. Napište mi o webu nebo webové aplikaci, online rezervacích, živých datech nebo o projektu z tohoto webu.',
       ru: 'Вячеслав Волошин, fullstack-разработчик в Праге. Напишите мне о сайте или веб-приложении, онлайн-записи, онлайн-данных или о проекте с этого сайта.',
+    } satisfies L,
+    /** Alt text of the Open Graph card. */
+    ogAlt: {
+      en: 'Sheet A-03: Contact, write to me',
+      cs: 'Výkres A-03: Kontakt, napište mi',
+      ru: 'Лист A-03: Контакты, напишите мне',
     } satisfies L,
   },
 };

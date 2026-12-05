@@ -43,13 +43,13 @@ export const connectLocal: Sheet = {
     alt: {
       en: 'Connect Local dashboard with a printer card, a live camera and an empty temperature chart; printer name blurred',
       cs: 'Nástěnka Connect Local s kartou tiskárny, živou kamerou a prázdným grafem teplot; název tiskárny je rozmazaný',
-      ru: 'Дашборд Connect Local: карточка принтера, живая камера и пустой график температур; название принтера размыто',
+      ru: 'Дашборд Connect Local: карточка принтера, камера в реальном времени и пустой график температур; название принтера размыто',
     },
   },
   lede: {
     en: 'Prusa Connect on your own network: a server you run yourself, with dashboards, a live camera, printer state and temperatures, and extensions for printer logs, materials, parts and a print queue.',
     cs: 'Prusa Connect ve vaší vlastní síti: server, který si spustíte sami, s nástěnkami, živou kamerou, stavem a teplotami tiskáren a rozšířeními pro logy tiskáren, materiály, díly a tiskovou frontu.',
-    ru: 'Prusa Connect в вашей сети: сервер, который вы запускаете сами. В нём дашборды, живая камера, статус и температуры принтеров, а расширения добавляют логи принтеров, материалы, детали и очередь печати.',
+    ru: 'Prusa Connect в вашей сети: сервер, который вы запускаете сами. В нём дашборды, камера в реальном времени, статус и температуры принтеров, а расширения добавляют логи принтеров, материалы, детали и очередь печати.',
   },
   features: {
     en: [
@@ -61,7 +61,7 @@ export const connectLocal: Sheet = {
       'Extensions from a marketplace, such as printer logs, materials, parts and a print queue, and an SDK for writing your own.',
     ],
     cs: [
-      'Jeden soubor pro Linux, Windows, macOS nebo Raspberry Pi. Tiskárny se k němu připojují přes vaši vlastní síť bez cloudu a účty, historie tisku i tiskové soubory zůstávají na tomto počítači.',
+      'Jeden soubor pro Linux, Windows, macOS nebo Raspberry Pi. Tiskárny se k němu připojují přes vaši vlastní síť bez cloudu. Účty, historie tisku i tiskové soubory zůstávají na počítači, kde server běží.',
       'Nástěnky z karet pro tiskárny, tisky, kamery, grafy teplot a poznámky. Rozmístíte je na mřížce, sdílíte je s celou organizací a jednu pustíte na nástěnnou obrazovku.',
       'Tisk z prohlížeče: pošlete G-code do tiskárny, spustíte ho a tisk pak pozastavíte, obnovíte nebo zastavíte.',
       'Účty a oprávnění: lidé se přihlašují heslem nebo přes poskytovatele OpenID Connect a dostanou jen ty tiskárny a akce, které jim přidělíte.',
@@ -69,10 +69,10 @@ export const connectLocal: Sheet = {
       'Rozšíření z marketplace, třeba logy tiskáren, materiály, díly a tisková fronta, a SDK pro psaní vlastních.',
     ],
     ru: [
-      'Один файл для Linux, Windows, macOS или Raspberry Pi. Принтеры подключаются к нему по вашей собственной сети без облака, а учётные записи, история печати и файлы остаются на этом компьютере.',
-      'Дашборды из карточек: принтеры, печать, камеры, графики температур и заметки. Карточки расставляются по сетке, дашбордом можно поделиться с организацией и вывести его на настенный экран.',
-      'Печать из браузера: G-code отправляется на принтер и запускается, а печать можно поставить на паузу, продолжить или остановить.',
-      'Учётные записи и права: вход по паролю или через провайдера OpenID Connect, и каждый получает только те принтеры и действия, которые ему выдали.',
+      'Один файл для Linux, Windows, macOS или Raspberry Pi. Принтеры подключаются к нему по вашей локальной сети, без облака, а учётные записи, история печати и файлы остаются на этом компьютере.',
+      'Дашборды из карточек: принтеры, печать, камеры, графики температур и заметки. Вы расставляете карточки по сетке, делитесь дашбордом с организацией и выводите его на настенный экран.',
+      'Печать из браузера: вы отправляете G-code на принтер, запускаете печать, ставите её на паузу, продолжаете или останавливаете.',
+      'Учётные записи и права: люди входят по паролю или через провайдера OpenID Connect и получают только те принтеры и действия, которые вы им выдали.',
       'REST API, server-sent events, MQTT и вебхуки отдают другим программам те же данные, что показывает веб-приложение.',
       'Расширения из маркетплейса, например логи принтеров, материалы, детали и очередь печати, и SDK, чтобы написать своё.',
     ],
@@ -85,7 +85,7 @@ export const connectLocal: Sheet = {
     ],
     cs: [
       'Rozšíření může běžet jako samostatný program. Server ho spustí, hlídá a po pádu restartuje. Rozšíření přidává vlastní stránky a API routy, vede si vlastní záznamy a publikuje události.',
-      'Rozšíření pro logy tiskáren, materiály, díly a tiskovou frontu mají každé část v Go na serveru a část ve Svelte v prohlížeči. Stavějí na SDK ze stejného repozitáře.',
+      'Každé z rozšíření pro logy tiskáren, materiály, díly a tiskovou frontu má část v Go na serveru a část ve Svelte v prohlížeči. Stavějí na SDK ze stejného repozitáře.',
       'Simulátor tiskárny mluví stejným WebSocket protokolem jako firmware tiskárny, takže se na serveru dá pracovat bez hardwaru. Zátěžový test pouští proti jednomu serveru 400 simulovaných tiskáren.',
     ],
     ru: [
@@ -105,8 +105,8 @@ export const connectLocal: Sheet = {
     cs: [
       'Práce v týmu Prusa Connect v Prusa Research, od nápadu po implementaci.',
       'Veřejná beta: vydání jsou předběžné verze 0.x.',
-      'Server v Go s chi, WebSocket, MQTT a metrikami pro Prometheus; vychází jako jeden binární soubor nebo jako Docker image.',
-      'Webová aplikace ve Svelte 5 s Vite, Tailwind 4 a Storybookem; testy běží ve Vitestu, v reálném prohlížeči přes Playwright.',
+      'Server v Go s chi, WebSocketem, MQTT a metrikami pro Prometheus; vychází jako jeden binární soubor nebo jako Docker image.',
+      'Webová aplikace ve Svelte 5 s Vitem, Tailwindem 4 a Storybookem; testy běží ve Vitestu, v reálném prohlížeči přes Playwright.',
       'Snímky z domácí instalace; název tiskárny a název hostitele jsou rozmazané.',
     ],
     ru: [
@@ -151,7 +151,7 @@ export const connectLocal: Sheet = {
         does: {
           en: 'State, current job and progress for each printer.',
           cs: 'Stav, aktuální úloha a průběh u každé tiskárny.',
-          ru: 'Статус, текущее задание и прогресс каждого принтера.',
+          ru: 'Статус каждого принтера, текущее задание и ход печати.',
         },
       },
       {
@@ -159,7 +159,7 @@ export const connectLocal: Sheet = {
         y: 32,
         dx: -9,
         dy: 14,
-        name: { en: 'Live camera', cs: 'Živá kamera', ru: 'Живая камера' },
+        name: { en: 'Live camera', cs: 'Živá kamera', ru: 'Камера в реальном времени' },
         does: {
           en: 'The camera stream from the printer.',
           cs: 'Přenos z kamery u tiskárny.',
@@ -199,19 +199,19 @@ export const connectLocal: Sheet = {
   },
   meta: {
     title: {
-      en: 'Connect Local: Prusa Connect on site',
+      en: 'Connect Local: Prusa Connect on your own server',
       cs: 'Connect Local: Prusa Connect lokálně',
       ru: 'Connect Local: локальная версия Prusa Connect',
     },
     description: {
       en: 'Connect Local, Prusa Connect on your own server: dashboards with a live camera, printing from the browser, an API and extensions. Fullstack work at Prusa Research.',
       cs: 'Connect Local, Prusa Connect na vlastním serveru: nástěnky s živou kamerou, tisk z prohlížeče, API a rozšíření. Fullstack vývoj v Prusa Research.',
-      ru: 'Connect Local запускает Prusa Connect в вашей сети: дашборды с живой камерой, печать из браузера, API и расширения. Fullstack в Prusa Research.',
+      ru: 'Connect Local запускает Prusa Connect в вашей сети: дашборды с камерой в реальном времени, печать из браузера, API и расширения. Fullstack в Prusa Research.',
     },
     ogAlt: {
-      en: 'Connect Local dashboard with a printer card and a live camera',
-      cs: 'Nástěnka Connect Local s kartou tiskárny a živou kamerou',
-      ru: 'Дашборд Connect Local с карточкой принтера и живой камерой',
+      en: 'Sheet A-01.6: Connect Local, self-hosted',
+      cs: 'Výkres A-01.6: Connect Local, na vlastním serveru',
+      ru: 'Лист A-01.6: Connect Local, на собственном сервере',
     },
   },
   updatedAt: '2026-12-04',

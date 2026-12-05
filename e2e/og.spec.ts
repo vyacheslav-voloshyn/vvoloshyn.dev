@@ -31,7 +31,7 @@ for (const { path, locale, slug } of CASES) {
     expect(png.readUInt32BE(20)).toBe(630);
     const alt =
       slug === 'contact'
-        ? CONTACT.meta.title[locale]
+        ? CONTACT.meta.ogAlt[locale]
         : slug
           ? getSheet(slug).meta.ogAlt[locale]
           : HOME.meta.title[locale];

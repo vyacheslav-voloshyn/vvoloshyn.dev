@@ -32,7 +32,7 @@ export const HOME = {
   /** Title block beside the hero; the values (09, 2026-12, 1 : 1) come from data. */
   titleBlock: {
     title: { en: 'Drawing register', cs: 'Seznam výkresů', ru: 'Реестр чертежей' } satisfies L,
-    sheets: { en: 'SHEETS', cs: 'VÝKRESŮ', ru: 'ЛИСТОВ' } satisfies L,
+    sheets: { en: 'SHEETS', cs: 'VÝKRESY', ru: 'ЛИСТЫ' } satisfies L,
     rev: { en: 'REV', cs: 'REVIZE', ru: 'РЕВ.' } satisfies L,
     scale: { en: 'SCALE', cs: 'MĚŘÍTKO', ru: 'МАСШТАБ' } satisfies L,
     drawn: { en: 'DRAWN', cs: 'KRESLIL', ru: 'РАЗРАБ.' } satisfies L,
@@ -53,7 +53,7 @@ export const HOME = {
     heading: SHELL.path,
     line: {
       en: 'Drawn to scale in months.',
-      cs: 'Nakresleno v měřítku po měsících.',
+      cs: 'Nakresleno v měřítku, jednotkou je měsíc.',
       ru: 'Начерчено в масштабе по месяцам.',
     } satisfies L,
     /** End of the open entry's `from → to`. */
@@ -66,9 +66,9 @@ export const HOME = {
       ru: 'Вячеслав Волошин, fullstack-разработчик в Праге',
     } satisfies L,
     description: {
-      en: 'Fullstack developer in Prague. A booking system and a clinic site taken from idea to production, fullstack work on Prusa Connect, live election and sport graphics.',
-      cs: 'Fullstack vývojář v Praze. Projekty od dat a nápadu až do provozu: rezervační systém, web kliniky, Prusa Connect, živé grafiky voleb a sportu.',
-      ru: 'Fullstack-разработчик в Праге. Проекты от данных и идеи до продакшена: онлайн-запись, сайт клиники, Prusa Connect, live-графика выборов и спорта.',
+      en: 'Fullstack developer in Prague. A booking system and a clinic site taken from idea to production, work on Prusa Connect, live election and sport graphics.',
+      cs: 'Fullstack vývojář v Praze. Rezervační systém a web kliniky od nápadu až do provozu, fullstack vývoj na Prusa Connect, živá grafika k volbám a sportu.',
+      ru: 'Fullstack-разработчик в Праге. Онлайн-запись и сайт клиники от идеи до продакшена, fullstack-разработка в Prusa Connect, live-графика выборов и спорта.',
     } satisfies L,
   },
 };

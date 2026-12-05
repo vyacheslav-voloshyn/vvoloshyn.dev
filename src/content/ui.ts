@@ -36,18 +36,18 @@ export const SHELL = {
   linkedin: { en: 'LinkedIn', cs: 'LinkedIn', ru: 'LinkedIn' } satisfies L,
   motion: {
     en: 'Reduce motion is on in your system, so the drawings are shown finished: no revisions, no layers pulling apart.',
-    cs: 'V systému je zapnuté omezení pohybu, takže jsou výkresy hned hotové: bez revizí a bez rozevírání vrstev.',
-    ru: 'В системе включено «Уменьшение движения», поэтому чертёж показан сразу готовым: без ревизий, без раздвигания слоёв.',
+    cs: 'V systému je zapnuté omezení pohybu, takže se výkresy zobrazí rovnou hotové: bez revizí a bez rozevírání vrstev.',
+    ru: 'В системе включено «Уменьшение движения», поэтому чертежи показаны сразу готовыми: без ревизий и без раздвигания слоёв.',
   } satisfies L,
   motionLabel: {
     en: 'Motion setting',
     cs: 'Nastavení pohybu',
-    ru: 'Настройка движения',
+    ru: 'Настройка анимации',
   } satisfies L,
   motionForce: {
     en: 'Show motion anyway',
     cs: 'Přesto zobrazit pohyb',
-    ru: 'Всё равно показать движение',
+    ru: 'Всё равно показать анимацию',
   } satisfies L,
 };
 
@@ -121,9 +121,9 @@ export const UI = {
       heading: { en: 'Exploded view', cs: 'Rozložený pohled', ru: 'Разнесённый вид' } satisfies L,
       crumb: { en: 'exploded', cs: 'rozložený pohled', ru: 'разнесённый вид' } satisfies L,
       description: {
-        en: '{title}, taken apart: from where the data lives to where it runs. Scroll to pull the layers apart.',
-        cs: '{title} po vrstvách: od místa, kde leží data, až po provoz. Posouváním stránky vrstvy rozevřete.',
-        ru: '{title} по слоям: от места, где лежат данные, до продакшена. Прокрутите страницу, чтобы раздвинуть слои.',
+        en: '{title}, taken apart: from where the data lives to where it runs.',
+        cs: '{title} po vrstvách: od místa, kde leží data, až po provoz.',
+        ru: '{title} по слоям: от места, где лежат данные, до продакшена.',
       } satisfies L,
     },
     elevations: {
@@ -132,7 +132,7 @@ export const UI = {
       description: {
         en: 'The same page at desktop and phone width, drawn to one scale. Move over view A to place detail C.',
         cs: 'Jedna stránka na počítači a na telefonu, nakreslená v jednom měřítku. Pohybem nad pohledem A umístíte detail C.',
-        ru: 'Одна страница на десктопе и на телефоне, начерченная в одном масштабе. Ведите курсором по виду A, чтобы выбрать выносной элемент C.',
+        ru: 'Одна и та же страница на десктопе и на телефоне, начерченная в одном масштабе. Ведите курсором по виду A, чтобы переместить выносной элемент C.',
       } satisfies L,
     },
     assembly: {
@@ -177,7 +177,7 @@ export const UI = {
     focus: {
       en: 'View A. Arrow keys move detail C.',
       cs: 'Pohled A. Šipkami posunete detail C.',
-      ru: 'Вид A. Стрелки двигают выносной элемент C.',
+      ru: 'Вид A. Стрелками можно двигать выносной элемент C.',
     } satisfies L,
   },
   pager: {

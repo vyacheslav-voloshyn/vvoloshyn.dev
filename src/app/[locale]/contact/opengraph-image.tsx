@@ -18,7 +18,7 @@ export async function generateImageMetadata({ params }: { params: Promise<Params
   const { locale } = await params;
   if (locale === undefined) return [{ id: 'og', alt: '', size: OG_SIZE, contentType }];
   if (!isLocale(locale)) return [];
-  return [{ id: 'og', alt: CONTACT.meta.title[locale], size: OG_SIZE, contentType }];
+  return [{ id: 'og', alt: CONTACT.meta.ogAlt[locale], size: OG_SIZE, contentType }];
 }
 
 export default async function Image({ params }: { params: Promise<Params> }) {

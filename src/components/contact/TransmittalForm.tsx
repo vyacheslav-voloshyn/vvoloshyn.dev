@@ -187,7 +187,9 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
           .replace('{email}', SITE.email)
       : state.status === 'failed'
         ? CONTACT.failed[locale].replace('{email}', SITE.email)
-        : f.hint[locale];
+        : hydrated
+          ? f.hint[locale]
+          : '';
 
   const fieldError = (field: ContactField) => {
     const code = errors[field];

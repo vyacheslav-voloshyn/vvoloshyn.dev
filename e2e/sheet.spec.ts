@@ -363,7 +363,8 @@ test.describe('elevations', () => {
               return { measured: Number(await boxes.nth(i).getAttribute('data-w')) / w, text };
             })
           );
-          const shown = (m: { text: string | null }) => parseFloat(m.text!.split('1 : ')[1]);
+          const shown = (m: { text: string | null }) =>
+            parseFloat(m.text!.split('1 : ')[1].replace(',', '.'));
           return (
             Math.abs(a.measured - b.measured) <= 0.1 &&
             Math.abs(shown(a) - a.measured) <= 0.05 &&

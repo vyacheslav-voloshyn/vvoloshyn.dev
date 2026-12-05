@@ -27,7 +27,7 @@ export const prusaConnect: Sheet = {
     height: 750,
     alt: {
       en: 'Printer list in Prusa Connect: state, printer type, material, nozzle and firmware of each printer, with printer names blurred',
-      cs: 'Seznam tiskáren v Prusa Connect: stav, typ tiskárny, materiál, tryska a firmware každé tiskárny, názvy tiskáren jsou rozmazané',
+      cs: 'Seznam tiskáren v Prusa Connect: stav, typ tiskárny, materiál, tryska a firmware každé tiskárny, s rozmazanými názvy tiskáren',
       ru: 'Список принтеров в Prusa Connect: статус, модель, материал, сопло и прошивка каждого принтера, названия принтеров размыты',
     },
   },
@@ -55,11 +55,11 @@ export const prusaConnect: Sheet = {
     ],
     ru: [
       'Список всех принтеров со статусом каждого, фильтры по статусу и группе принтеров, сортировка по статусу, названию, модели или расположению.',
-      'Удалённая печать: G-code загружается перетаскиванием или прямо из PrusaSlicer и запускается на принтере.',
+      'Удалённая печать: вы загружаете G-code перетаскиванием или прямо из PrusaSlicer и запускаете его на принтере.',
       'Файловый менеджер облачного хранилища, общего для всех принтеров команды.',
       'Команды с правами доступа для каждого участника: школьный класс видит статус принтеров, но не управляет ими.',
       'Снимки с камеры на странице принтера, чтобы видеть, как идёт печать.',
-      'Материал, заправленный в каждый принтер, в списке рядом с соплом и версией прошивки.',
+      'Материал, заправленный в каждый принтер, виден в списке рядом с соплом и версией прошивки.',
     ],
   },
   technicalNote: {
@@ -79,15 +79,15 @@ export const prusaConnect: Sheet = {
   notes: {
     en: [
       'Work inside the Prusa Connect team at Prusa Research, from idea to implementation.',
-      'Printer and user names are blurred on these screens.',
+      'Printer and user names are blurred on this screen.',
     ],
     cs: [
       'Práce v týmu Prusa Connect v Prusa Research, od nápadu po implementaci.',
-      'Názvy tiskáren a jména uživatelů jsou na snímcích rozmazané.',
+      'Názvy tiskáren a jména uživatelů jsou na snímku rozmazané.',
     ],
     ru: [
       'Работа в команде Prusa Connect в Prusa Research, от идеи до реализации.',
-      'Названия принтеров и имена пользователей на скриншотах размыты.',
+      'Названия принтеров и имена пользователей на скриншоте размыты.',
     ],
   },
   layout: {
@@ -145,9 +145,9 @@ export const prusaConnect: Sheet = {
       ru: 'Prusa Connect, облачный сервис для 3D-принтеров Prusa: статус принтеров в реальном времени, файлы, материалы и удалённая печать. Fullstack в Prusa Research.',
     },
     ogAlt: {
-      en: 'Printer list in Prusa Connect with the state and material of each printer',
-      cs: 'Seznam tiskáren v Prusa Connect se stavem a materiálem každé tiskárny',
-      ru: 'Список принтеров в Prusa Connect со статусом и материалом каждого принтера',
+      en: 'Sheet A-01.4: Prusa Connect, printer cloud',
+      cs: 'Výkres A-01.4: Prusa Connect, cloud pro tiskárny',
+      ru: 'Лист A-01.4: Prusa Connect, облако для принтеров',
     },
   },
   updatedAt: '2026-12-04',

@@ -17,7 +17,7 @@ const LINES = [
   {
     lang: 'cs',
     href: '/cs',
-    text: 'Tento list v seznamu výkresů není.',
+    text: 'Tento výkres v seznamu není.',
     link: 'Otevřít seznam výkresů',
   },
   {

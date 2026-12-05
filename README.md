@@ -1,6 +1,6 @@
 # vvoloshyn.dev
 
-The personal site of Vyacheslav Voloshyn, a software engineer. It presents selected work as a set of technical drawings, in English, Czech and Russian.
+The personal site of Vyacheslav Voloshyn, a fullstack developer in Prague. It presents selected work as a set of technical drawings, in English, Czech and Russian.
 
 ## Stack
 
@@ -38,7 +38,7 @@ English is served at the root, Czech and Russian under `/cs` and `/ru`. The rout
 
 ## Content
 
-All copy and project data live in `src/content`.
+Copy and project data live in `src/content`. The 404 lines are in `src/app/global-not-found.tsx`, the wireframe labels in `src/components/sheet/drawing.ts` and the month abbreviation in `src/i18n/format.ts`.
 
 ## Environment variables
 
@@ -53,7 +53,7 @@ The form is `src/components/contact`, shown as section A-03 on home and as the `
 
 Each message goes to `ADMIN_EMAIL` as one plain-text mail with the visitor's address in `Reply-To`. The visitor gets no copy. The mail transport is created on first send, so the build needs none of the mail variables; a send with one missing fails and the form shows its error state.
 
-The rate limit is a sliding window in the memory of each function instance. It needs no service. It resets on a cold start and is not shared between concurrent instances or regions. A request sent straight to the `*.vercel.app` host can forge `cf-connecting-ip`; the global limiter bounds that. It stops repeated submissions and simple floods, not a distributed one.
+The rate limit is a sliding window in the memory of each function instance. It needs no service. It resets on a cold start and is not shared between concurrent instances or regions. A request sent straight to the `*.vercel.app` host can forge `cf-connecting-ip`; the global limiter bounds that. It stops repeated submissions and simple floods. A distributed flood can still use up the global limit of 30 per hour.
 
 Each address may send 3 messages per 10 minutes, and the instance accepts 30 per hour in total.
 

@@ -37,7 +37,7 @@ export const pujdu: Sheet = {
   },
   lede: {
     en: "Pujdu.cz was an Economia web app for coordinating meetings and people's availability. You picked the kind of meeting, gave it a name, a description and a place, then marked the time on an hourly calendar.",
-    cs: 'Pujdu.cz byla webová aplikace vydavatelství Economia pro plánování schůzek a sladění toho, kdy kdo může. Uživatel vybral typ akce, napsal název, popis a místo a čas označil v kalendáři po hodinách.',
+    cs: 'Pujdu.cz byla webová aplikace vydavatelství Economia pro plánování schůzek a sladění toho, kdy kdo může. Uživatel vybral typ akce, napsal název, popis a místo a potom v kalendáři po hodinách označil čas.',
     ru: 'Pujdu.cz был веб-приложением издательства Economia для планирования встреч и согласования свободного времени участников. Пользователь выбирал формат встречи, писал название, описание и место, а время отмечал в почасовом календаре.',
   },
   features: {
@@ -54,7 +54,7 @@ export const pujdu: Sheet = {
       'Předvolby času, třeba půl dne nebo do zavíračky.',
     ],
     ru: [
-      'Форматы на выбор: паб, встреча, спорт, культура или вечеринка.',
+      'Форматы встреч на выбор: паб, посиделки, спорт, культура или вечеринка.',
       'Карточка встречи с названием, коротким описанием и местом.',
       'Выбор месяца, почасовая шкала и кнопка «Сегодня».',
       'Готовые варианты времени, например полдня или до закрытия.',
@@ -116,9 +116,9 @@ export const pujdu: Sheet = {
       ru: 'Pujdu.cz, веб-приложение издательства Economia для планирования встреч и согласования времени. React и TypeScript; домен теперь ведёт на centrum.cz.',
     },
     ogAlt: {
-      en: 'Pujdu.cz meeting card and hourly calendar',
-      cs: 'Karta schůzky a kalendář na Pujdu.cz',
-      ru: 'Карточка встречи и календарь Pujdu.cz',
+      en: 'Sheet A-01.7: Pujdu.cz, scheduling',
+      cs: 'Výkres A-01.7: Pujdu.cz, plánování schůzek',
+      ru: 'Лист A-01.7: Pujdu.cz, планирование встреч',
     },
   },
   updatedAt: '2026-12-04',

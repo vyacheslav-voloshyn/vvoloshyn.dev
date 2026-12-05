@@ -206,8 +206,8 @@ test.describe('exploded view', () => {
   const readK = (page: Page) =>
     scene(page).evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--k')));
   /** Scrolls to where the scene progress is 0 (the section top just under the header) or 1 (its bottom at the viewport bottom). */
-  const scrollSection = (page: Page, edge: 'start' | 'end') =>
-    section(page).evaluate((el, at) => {
+  const scrollSection = (page: Page, edge: 'start' | 'end', locale: Locale = 'en') =>
+    section(page, locale).evaluate((el, at) => {
       const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'));
       const rect = el.getBoundingClientRect();
       const y = rect.top + scrollY;
@@ -241,6 +241,30 @@ test.describe('exploded view', () => {
       box: el.getBoundingClientRect().bottom,
     }));
     expect(inner).toBeLessThanOrEqual(box + 1);
+  });
+
+  test('nothing in the section is clipped on a mid-size screen with long text', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'sets its own viewport');
+    await page.setViewportSize({ width: 800, height: 640 });
+    await page.goto(path(EXPLODED.slug, 'ru'));
+    const region = section(page, 'ru');
+    await expect(region).toHaveAttribute('data-diagram', '');
+    await scrollSection(page, 'start', 'ru');
+    // A scroll scene that cannot hold its text must give way to the resting diagram.
+    await expect
+      .poll(async () =>
+        region.evaluate((el) => {
+          if (!el.hasAttribute('data-scroll')) return true;
+          const box = el.firstElementChild!.getBoundingClientRect();
+          return [...el.querySelectorAll('[data-l], #notes ~ ol > li')].every((item) => {
+            const r = item.getBoundingClientRect();
+            return r.top >= box.top && r.bottom <= box.bottom;
+          });
+        })
+      )
+      .toBe(true);
   });
 
   test('a short wide screen keeps the resting diagram', async ({ page }, info) => {

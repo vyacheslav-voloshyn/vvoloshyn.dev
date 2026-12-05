@@ -1,7 +1,14 @@
 'use client';
 
 import { frame, useMotionValueEvent, useScroll } from 'motion/react';
-import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 
 import { useStill } from '@/components/shell/MotionProvider';
 
@@ -16,6 +23,8 @@ const LABEL_STEP = 92;
 const LABEL_GAP = 12;
 /** Clear space kept between the last label and the bottom of the scene, in px. */
 const EDGE = 8;
+/** Top offset of the head in the diagram arrangement, in px (Exploded.module.css). */
+const HEAD_TOP = 28;
 const NARROW = 760;
 
 /** The scroll scene needs room for the label column: phones always, wide screens when tall enough. Keep in step with Exploded.module.css. */
@@ -53,9 +62,12 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
     () => matchMedia(SCENE_QUERY).matches,
     () => false
   );
-  const scrolling = hydrated && !still && roomy;
+  const [fits, setFits] = useState(true);
+  const scrolling = hydrated && !still && roomy && fits;
   const root = useRef<HTMLElement>(null);
   const pending = useRef(0);
+  // Set on mount and on resize: the fit is decided then, never per frame.
+  const check = useRef(true);
   const { scrollY } = useScroll();
 
   const layout = useCallback(() => {
@@ -109,8 +121,22 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
       maxBottom = Math.max(maxBottom, pr.bottom - box.top);
       minLeft = Math.min(minLeft, pr.left - box.left);
     }
-    // Long labels push the last one past the scene; slide the whole column up instead of clipping it.
     const last = anchors[anchors.length - 1];
+    if (check.current) {
+      check.current = false;
+      const head = el.querySelector<HTMLElement>('[data-xv="head"]');
+      const hdr =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0;
+      const avail = innerHeight - hdr;
+      const first = anchors[0];
+      const column =
+        last.ly +
+        (last.label?.offsetHeight ?? 0) / 2 -
+        (first.ly - (first.label?.offsetHeight ?? 0) / 2);
+      // The scroll scene's inner is the viewport less the header; it clips what does not fit.
+      setFits(column + 2 * EDGE <= avail && (head?.offsetHeight ?? 0) + HEAD_TOP + EDGE <= avail);
+    }
+    // Long labels push the last one past the scene; slide the whole column up instead of clipping it.
     const lastHeight = last.label?.offsetHeight ?? 0;
     const lift = Math.max(0, last.ly + lastHeight / 2 - (box.height - EDGE));
     const lx = 75 * u;
@@ -142,8 +168,12 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
   useEffect(() => {
     const inner = root.current?.querySelector(`.${styles.in}`);
     if (!inner) return;
+    check.current = true;
     queue();
-    const observer = new ResizeObserver(queue);
+    const observer = new ResizeObserver(() => {
+      check.current = true;
+      queue();
+    });
     observer.observe(inner);
     return () => {
       observer.disconnect();

@@ -39,7 +39,7 @@ export function ExplodedView({
   );
   return (
     <ExplodedScene gapLabel={UI.gap[locale]}>
-      <div className={styles.head}>
+      <div className={styles.head} data-xv="head">
         <h2 id="layout" className="disp">
           {UI.layouts.exploded.heading[locale]}
         </h2>

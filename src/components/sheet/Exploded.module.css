@@ -180,7 +180,7 @@
 
 @media (min-width: 761px) {
   .xv[data-diagram] .in {
-    height: max(640px, 70vw);
+    height: max(680px, 70vw);
     padding-bottom: 0;
   }
   .xv[data-diagram] .head {

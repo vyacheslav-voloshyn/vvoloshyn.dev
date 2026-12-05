@@ -32,8 +32,14 @@ export async function submitContact(
   try {
     await deps.send(parsed.value);
   } catch (error) {
-    // Only the error type and text: the message body and the address stay out of the log.
-    console.error('contact send failed', error instanceof Error ? error.message : 'unknown error');
+    // The message is left out: Nodemailer appends the SMTP reply, which can quote
+    // the envelope addresses. The body and the visitor address stay out too.
+    const e = error as { name?: unknown; code?: unknown; responseCode?: unknown };
+    console.error('contact send failed', {
+      name: e?.name,
+      code: e?.code,
+      responseCode: e?.responseCode,
+    });
     return { status: 'failed' };
   }
   return { status: 'sent', ref: parsed.value.ref };

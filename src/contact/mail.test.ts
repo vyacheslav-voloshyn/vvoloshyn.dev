@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildMail, sendContactMail } from './mail';
 import type { ContactMessage } from './schema';
 
@@ -69,6 +69,9 @@ describe('sendContactMail', () => {
   it('resolves without connecting in dry-run mode', async () => {
     process.env.CONTACT_DRY_RUN = '1';
     delete process.env.GMAIL_USER;
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
     await expect(sendContactMail(base)).resolves.toBeUndefined();
+    expect(info).toHaveBeenCalledWith(expect.stringContaining(buildMail(base, env).subject));
+    info.mockRestore();
   });
 });

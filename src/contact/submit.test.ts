@@ -29,7 +29,12 @@ describe('submitContact', () => {
     const { d, send } = deps();
     const r = await submitContact({ ...valid, company_website: 'http://spam.example' }, d);
     expect(r.status).toBe('sent');
+    expect(r.status === 'sent' && r.ref).toMatch(/^TR-\d{4}-\d{2}-\d{4}$/);
     expect(send).not.toHaveBeenCalled();
+    for (let i = 0; i < 3; i++) {
+      await submitContact({ ...valid, company_website: 'x' }, d);
+    }
+    for (let i = 0; i < 3; i++) expect((await submitContact(valid, d)).status).toBe('sent');
   });
 
   it('invalid input returns field errors and leaves the limit untouched', async () => {
@@ -59,15 +64,21 @@ describe('submitContact', () => {
     expect((await submitContact(valid, { ...d, ip: '198.51.100.1' })).status).toBe('rate_limited');
   });
 
-  it('a send failure returns failed', async () => {
+  it('a send failure returns failed and logs no address or body', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { d } = deps({
       send: async () => {
-        throw new Error('smtp down');
+        throw Object.assign(new Error('550 rejected <admin@secret.example>'), {
+          code: 'EENVELOPE',
+        });
       },
     });
     expect(await submitContact(valid, d)).toEqual({ status: 'failed' });
-    expect(JSON.stringify(error.mock.calls)).not.toContain('ada@example.com');
+    const logged = JSON.stringify(error.mock.calls);
+    expect(logged).toContain('EENVELOPE');
+    expect(logged).not.toContain('admin@secret.example');
+    expect(logged).not.toContain(valid.email);
+    expect(logged).not.toContain(valid.message);
     error.mockRestore();
   });
 

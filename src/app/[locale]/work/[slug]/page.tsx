@@ -25,7 +25,7 @@ export default async function SheetPage({ params }: PageProps<'/[locale]/work/[s
       <Features sheet={sheet} locale={locale} />
       <LayoutSection sheet={sheet} locale={locale} />
       <TechnicalNote sheet={sheet} locale={locale} />
-      {sheet.layout.kind === 'exploded' ? null : <Notes sheet={sheet} locale={locale} />}
+      {sheet.layout.kind === 'assembly' ? <Notes sheet={sheet} locale={locale} /> : null}
       <p className="mono mt-[clamp(40px,6vw,72px)] mb-0 text-[12px]/none">
         <Link href={`${localePath(locale)}#path`} className="inline-block py-1.5">
           <ArrowText text={UI.toPath[locale]} />

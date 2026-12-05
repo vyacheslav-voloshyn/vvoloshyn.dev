@@ -4,22 +4,24 @@ import type { Img, Part, Sheet } from '@/content/types';
 import { UI } from '@/content/ui';
 import type { Locale } from '@/i18n/locales';
 
+import { Elevations } from './Elevations';
 import { ExplodedView } from './ExplodedView';
 
 type Layout = Sheet['layout'];
 
-/** Plain, finished forms of the elevations and assembly layouts, which the interactive drawings replace. The exploded view is its own component. */
+/** The plain, finished form of the assembly layout, which the interactive drawing replaces. The exploded view and the elevations are their own components. */
 export function LayoutSection({ sheet, locale }: { sheet: Sheet; locale: Locale }) {
   const { layout } = sheet;
   if (layout.kind === 'exploded')
     return <ExplodedView sheet={sheet} layout={layout} locale={locale} />;
+  if (layout.kind === 'elevations')
+    return <Elevations sheet={sheet} layout={layout} locale={locale} />;
   return (
     <section aria-labelledby="layout" className="mt-[clamp(40px,6vw,72px)]">
       <h2 id="layout" className="disp mb-5 text-[clamp(2rem,4.5vw,3.2rem)]">
         {UI.layouts[layout.kind].heading[locale]}
       </h2>
-      {layout.kind === 'elevations' ? <ElevationsList layout={layout} locale={locale} /> : null}
-      {layout.kind === 'assembly' ? <AssemblyTable layout={layout} locale={locale} /> : null}
+      <AssemblyTable layout={layout} locale={locale} />
     </section>
   );
 }
@@ -39,21 +41,6 @@ function Shot({ img, caption, locale }: { img: Img; caption?: string; locale: Lo
         <figcaption className="mono text-ink-2 text-[11.5px]/[1.4]">{caption}</figcaption>
       ) : null}
     </figure>
-  );
-}
-
-function ElevationsList({
-  layout,
-  locale,
-}: {
-  layout: Extract<Layout, { kind: 'elevations' }>;
-  locale: Locale;
-}) {
-  return (
-    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start gap-6 max-[760px]:grid-cols-1">
-      <Shot img={layout.desktop} caption={UI.views.a[locale]} locale={locale} />
-      <Shot img={layout.phone} caption={UI.views.b[locale]} locale={locale} />
-    </div>
   );
 }
 

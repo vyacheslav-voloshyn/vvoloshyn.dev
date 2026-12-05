@@ -320,3 +320,72 @@ test.describe('exploded view', () => {
     }
   });
 });
+
+test.describe('elevations', () => {
+  const SLUG = 'pulmonology';
+  const viewA = (page: Page) => page.getByRole('group', { name: UI.views.focus.en });
+  const marker = (page: Page) => page.locator('[data-ev="marker"]');
+  const loupe = (page: Page) => page.locator('[data-ev="loupe"]');
+  const markerLeft = async (page: Page) => (await marker(page).boundingBox())!.x;
+
+  test('both captions carry the same scale', async ({ page }, info) => {
+    test.skip(
+      info.project.name !== 'desktop',
+      'the phone box has a 150 px floor on narrow screens'
+    );
+    await page.goto(path(SLUG));
+    const scales = page.locator('[data-ev="scale"]');
+    await expect(scales).toHaveCount(2);
+    await expect(scales.first()).toHaveText(/^1 : \d+\.\d$/);
+    const read = async () =>
+      (await scales.allTextContents()).map((t) => parseFloat(t.replace('1 : ', '')));
+    await expect
+      .poll(async () => {
+        const [a, b] = await read();
+        return Math.abs(a - b);
+      })
+      .toBeLessThanOrEqual(0.1);
+  });
+
+  test('the pointer over view A moves the loupe', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto(path(SLUG));
+    await viewA(page).scrollIntoViewIfNeeded();
+    const position = () => loupe(page).evaluate((el) => getComputedStyle(el).backgroundPosition);
+    const before = await position();
+    await viewA(page).hover({ position: { x: 60, y: 60 } });
+    const left = await position();
+    await viewA(page).hover({ position: { x: 400, y: 300 } });
+    const right = await position();
+    expect(left).not.toBe(before);
+    expect(right).not.toBe(left);
+  });
+
+  test('the arrow keys move the marker', async ({ page }) => {
+    await page.goto(path(SLUG));
+    await viewA(page).focus();
+    const before = await markerLeft(page);
+    await page.keyboard.press('ArrowRight');
+    expect(await markerLeft(page)).toBeGreaterThan(before);
+  });
+
+  test('a tap moves the marker and the page still scrolls over it', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'touch only');
+    await page.goto(path(SLUG));
+    await viewA(page).scrollIntoViewIfNeeded();
+    const box = (await viewA(page).boundingBox())!;
+    const before = await markerLeft(page);
+    await page.touchscreen.tap(box.x + box.width * 0.15, box.y + box.height * 0.5);
+    await expect.poll(() => markerLeft(page)).toBeLessThan(before - 10);
+    expect(await viewA(page).evaluate((el) => getComputedStyle(el).touchAction)).toBe('auto');
+    const cdp = await page.context().newCDPSession(page);
+    const scrollBefore = await page.evaluate(() => scrollY);
+    await cdp.send('Input.synthesizeScrollGesture', {
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2,
+      yDistance: -150,
+      gestureSourceType: 'touch',
+    });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(scrollBefore + 50);
+  });
+});

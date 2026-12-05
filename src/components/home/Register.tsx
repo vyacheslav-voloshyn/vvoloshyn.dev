@@ -34,6 +34,7 @@ export function Register({ locale }: { locale: Locale }) {
       </div>
       <ol
         id="work"
+        role="list"
         className="border-ink [container-type:inline-size] m-0 list-none border-t-[1.5px] p-0"
       >
         {SHEETS.map((sheet, i) => {

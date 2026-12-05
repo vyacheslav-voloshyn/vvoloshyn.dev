@@ -1,12 +1,12 @@
 import Image from 'next/image';
 
+import { SectionHead } from '@/components/shell/SectionHead';
 import type { Sheet } from '@/content/types';
 import { UI } from '@/content/ui';
 import type { Locale } from '@/i18n/locales';
 
 import styles from './Assembly.module.css';
 import { Notes } from './Notes';
-import { SectionHead } from './SectionHead';
 
 type AssemblyLayout = Extract<Sheet['layout'], { kind: 'assembly' }>;
 
@@ -35,7 +35,11 @@ export function Assembly({
   );
   return (
     <section aria-labelledby="layout" className={styles.as}>
-      <SectionHead title={UI.layouts.assembly.heading[locale]} description={description} />
+      <SectionHead
+        id="layout"
+        title={UI.layouts.assembly.heading[locale]}
+        description={description}
+      />
       <div className={styles.grid}>
         <figure className={styles.fig}>
           <div className={styles.box} style={{ aspectRatio: `${image.width} / ${image.height}` }}>

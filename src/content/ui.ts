@@ -1,4 +1,5 @@
-import type { L } from '@/i18n/locales';
+import type { Forms } from '@/i18n/format';
+import type { L, Locale } from '@/i18n/locales';
 import type { LayerKey } from './types';
 
 /** Theme button: the visible words name the two materials, the label names the action. */
@@ -72,6 +73,14 @@ export const UI = {
     live: { en: 'Live', cs: 'Web', ru: 'Онлайн' } satisfies L,
     revisions: { en: 'Revisions', cs: 'Revize', ru: 'Ревизии' } satisfies L,
   },
+  /** Between the two dates of a Path entry, read aloud in place of the arrow. */
+  to: { en: 'to', cs: 'až', ru: 'по' } satisfies L,
+  /** Month count for assistive technology, by plural category. */
+  months: {
+    en: { one: 'month', other: 'months' },
+    cs: { one: 'měsíc', few: 'měsíce', many: 'měsíce', other: 'měsíců' },
+    ru: { one: 'месяц', few: 'месяца', many: 'месяцев', other: 'месяца' },
+  } satisfies Record<Locale, Forms>,
   /** End of an open period, and of the open Path entry. */
   now: { en: 'now', cs: 'dnes', ru: 'сейчас' } satisfies L,
   /** Revision chips in the title block. */

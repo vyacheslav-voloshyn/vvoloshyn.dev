@@ -48,6 +48,7 @@
 }
 
 .co {
+  margin: 0;
   font: 850 clamp(1.6rem, 3vw, 2.5rem) / 0.9 var(--font-display);
   text-transform: uppercase;
   overflow-wrap: anywhere;
@@ -109,8 +110,9 @@
   background: var(--ink-2);
 }
 
-/* Drawn as the section scrolls in. Without support, and under reduced motion
-   (the global rule drops the animation), the line is already drawn. */
+/* Each line is drawn on its own view() timeline as its entry scrolls in. Without
+   support, and under reduced motion (the global rule drops the animation), the
+   line is already drawn. */
 @supports (animation-timeline: view()) {
   .dim::before {
     animation: draw linear both;
@@ -134,7 +136,7 @@
   }
   .dim {
     justify-content: flex-start;
-    width: calc(var(--m) / 39 * 100%);
+    width: calc(var(--m) / var(--max) * 100%);
     min-width: 72px;
     margin: 0 0 2px;
   }

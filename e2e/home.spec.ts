@@ -195,6 +195,21 @@ test.describe('the Path', () => {
     });
   });
 
+  test.describe('no motion preference', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    test('a dimension line is not yet drawn while its section is below the fold', async ({
+      page,
+    }) => {
+      await page.goto('/');
+      const transform = await page
+        .locator('#path [data-dim]')
+        .first()
+        .evaluate((el) => getComputedStyle(el, '::before').transform);
+      expect(transform).not.toBe('none');
+    });
+  });
+
   test.describe('reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 

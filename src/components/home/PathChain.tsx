@@ -1,14 +1,15 @@
 import Link from 'next/link';
 
+import { SectionHead } from '@/components/shell/SectionHead';
 import { HOME } from '@/content/home';
 import { monthsBetween, PATH } from '@/content/path';
 import { CONTENT_UPDATED_AT } from '@/content/site';
-import { formatMonths } from '@/i18n/format';
+import { UI } from '@/content/ui';
+import { formatMonths, plural } from '@/i18n/format';
 import { localePath, type Locale } from '@/i18n/locales';
 
 import styles from './PathChain.module.css';
 
-const SECTION_NO = 'A-02';
 /** The open entry runs to the month of the last content update, so the server output is stable. */
 const BUILD_MONTH = CONTENT_UPDATED_AT.slice(0, 7);
 
@@ -27,20 +28,23 @@ export function PathChain({ locale }: { locale: Locale }) {
     <section
       id="path"
       aria-labelledby="path-heading"
-      className="wrap gut scroll-mt-[calc(var(--hdr)+16px)] pt-[clamp(64px,9vw,120px)]"
+      className="wrap gut pt-[clamp(64px,9vw,120px)]"
     >
-      <div className="mb-9 flex flex-wrap items-baseline gap-[18px]">
-        <span className="text-pencil-ink mono text-[13px]/none font-semibold tracking-[.06em]">
-          {SECTION_NO}
-        </span>
-        <h2 id="path-heading" className="disp text-[clamp(2.4rem,6vw,4.6rem)]">
-          {path.heading[locale]}
-        </h2>
-        <p className="text-ink-2 m-0 max-w-[58ch] flex-[1_1_100%] text-base">{path.line[locale]}</p>
-      </div>
+      <SectionHead
+        id="path-heading"
+        no="A-02"
+        title={path.heading[locale]}
+        description={path.line[locale]}
+      />
       <ol
+        role="list"
         className={styles.path}
-        style={{ '--cols': months.map((m) => `${m}fr`).join(' ') } as React.CSSProperties}
+        style={
+          {
+            '--cols': months.map((m) => `${m}fr`).join(' '),
+            '--max': Math.max(...months),
+          } as React.CSSProperties
+        }
       >
         {PATH.map((entry, i) => {
           const open = entry.to === null;
@@ -51,14 +55,22 @@ export function PathChain({ locale }: { locale: Locale }) {
               style={{ '--m': months[i] } as React.CSSProperties}
             >
               <span className={styles.dim} data-dim>
-                {formatMonths(locale, months[i])}
-                {open ? ' →' : ''}
+                <span aria-hidden="true">
+                  {formatMonths(locale, months[i])}
+                  {open ? ' →' : ''}
+                </span>
+                <span className="sr-only">
+                  {months[i]} {plural(locale, months[i], UI.months[locale])}
+                </span>
               </span>
-              <span className={styles.co}>{entry.company}</span>
+              <h3 className={styles.co}>{entry.company}</h3>
               <span className={styles.pos}>{entry.position[locale]}</span>
               <p className={styles.line}>{entry.line[locale]}</p>
               <span className={styles.yrs}>
-                {entry.from} → {entry.to ?? path.now[locale]}
+                {entry.from}
+                <span aria-hidden="true"> → </span>
+                <span className="sr-only"> {UI.to[locale]} </span>
+                {entry.to ?? path.now[locale]}
               </span>
               {entry.publications ? (
                 <p className={styles.pubs}>{entry.publications.join(' · ')}</p>

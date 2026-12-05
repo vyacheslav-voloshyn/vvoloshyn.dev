@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { SectionHead } from '@/components/shell/SectionHead';
 import type { Img, Sheet } from '@/content/types';
 import { UI } from '@/content/ui';
 import type { Locale } from '@/i18n/locales';
@@ -7,7 +8,6 @@ import type { Locale } from '@/i18n/locales';
 import styles from './Elevations.module.css';
 import { ElevationsScene } from './ElevationsScene';
 import { Notes } from './Notes';
-import { SectionHead } from './SectionHead';
 
 type ElevationsLayout = Extract<Sheet['layout'], { kind: 'elevations' }>;
 
@@ -101,7 +101,11 @@ export function Elevations({
   );
   return (
     <ElevationsScene detail={layout.detail}>
-      <SectionHead title={UI.layouts.elevations.heading[locale]} description={description} />
+      <SectionHead
+        id="layout"
+        title={UI.layouts.elevations.heading[locale]}
+        description={description}
+      />
       <div className={styles.grid}>
         <View a img={layout.desktop} caption={UI.views.a[locale]} sizes={SIZES_A} locale={locale} />
         <View img={layout.phone} caption={UI.views.b[locale]} sizes={SIZES_B} locale={locale} />

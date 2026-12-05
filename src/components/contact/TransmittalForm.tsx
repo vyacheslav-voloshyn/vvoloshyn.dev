@@ -88,7 +88,7 @@ function errorText(code: ContactErrorCode, locale: Locale): string {
 
 const LABEL = 'lab text-ink-2 leading-none!';
 const FIELD =
-  'text-ink w-full border-0 border-b-[1.5px] border-hair bg-transparent px-0 py-2 text-[16px]/[1.4] transition-colors duration-200 hover:border-ink-2 focus:border-pencil focus:outline-none aria-[invalid=true]:border-pencil';
+  'text-ink w-full border-0 border-b-[1.5px] border-hair bg-transparent px-0 py-2 text-[16px]/[1.4] transition-colors duration-200 hover:border-ink-2 focus:border-pencil aria-[invalid=true]:border-pencil';
 
 export function TransmittalForm({ locale }: { locale: Locale }) {
   const f = CONTACT.form;

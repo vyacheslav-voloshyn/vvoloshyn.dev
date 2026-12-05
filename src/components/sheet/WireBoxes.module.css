@@ -5,6 +5,6 @@
 }
 .boxes text {
   font: 400 2.1px var(--font-mono);
-  fill: var(--ink-2);
+  fill: var(--ink);
   letter-spacing: 0.05px;
 }

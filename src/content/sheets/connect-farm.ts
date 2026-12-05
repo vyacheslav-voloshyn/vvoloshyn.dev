@@ -183,7 +183,7 @@ export const connectFarm: Sheet = {
     ogAlt: {
       en: 'Sheet A-01.5: Connect Farm, print-farm ops',
       cs: 'Výkres A-01.5: Connect Farm, provoz tiskové farmy',
-      ru: 'Лист A-01.5: Connect Farm, управление печатной фермой',
+      ru: 'Лист A-01.5: Connect Farm, управление фермой 3D-печати',
     },
   },
   updatedAt: '2026-12-04',

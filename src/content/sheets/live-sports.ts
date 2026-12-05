@@ -125,8 +125,8 @@ export const liveSports: Sheet = {
     },
     ogAlt: {
       en: 'Sheet A-01.9: Live Sports Stats, real time',
-      cs: 'Výkres A-01.9: Live Sports Stats, v reálném čase',
-      ru: 'Лист A-01.9: Live Sports Stats, в реальном времени',
+      cs: 'Výkres A-01.9: Živé statistiky, v reálném čase',
+      ru: 'Лист A-01.9: Live-статистика, в реальном времени',
     },
   },
   updatedAt: '2026-12-04',

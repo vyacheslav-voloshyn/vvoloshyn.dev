@@ -138,7 +138,7 @@ export const moveCleanMafia: Sheet = {
     },
     description: {
       en: 'Website of a moving and cleaning company in Prague, in three languages: service pages with prices and an online order form that reaches the team in Telegram.',
-      cs: 'Web stěhovací a úklidové firmy v Praze: stránky služeb s cenami, online objednávka, která dorazí týmu do Telegramu, česky, anglicky a ukrajinsky.',
+      cs: 'Web stěhovací a úklidové firmy v Praze, česky, anglicky a ukrajinsky: stránky služeb s cenami a online objednávka, která dorazí týmu do Telegramu.',
       ru: 'Сайт компании по переездам и уборке в Праге на трёх языках: страницы услуг с ценами и онлайн-заказ, который приходит команде в Telegram.',
     },
     ogAlt: {

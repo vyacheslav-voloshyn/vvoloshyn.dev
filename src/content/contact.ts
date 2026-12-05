@@ -164,7 +164,7 @@ export const CONTACT = {
   rateLimited: {
     en: 'Too many messages right now. Try again in {minutes} min, or write to {email}.',
     cs: 'Právě teď přišlo příliš mnoho zpráv. Zkuste to znovu za {minutes} min, nebo napište na {email}.',
-    ru: 'Сейчас пришло слишком много сообщений. Попробуйте снова через {minutes} мин. или напишите на {email}.',
+    ru: 'Слишком много сообщений за короткое время. Попробуйте снова через {minutes} мин. или напишите на {email}.',
   } satisfies L,
   failed: {
     en: 'The message was not sent. Write to {email} instead.',

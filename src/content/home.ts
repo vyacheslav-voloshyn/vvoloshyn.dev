@@ -32,7 +32,7 @@ export const HOME = {
   /** Title block beside the hero; the values (09, 2026-12, 1 : 1) come from data. */
   titleBlock: {
     title: { en: 'Drawing register', cs: 'Seznam výkresů', ru: 'Реестр чертежей' } satisfies L,
-    sheets: { en: 'SHEETS', cs: 'VÝKRESY', ru: 'ЛИСТЫ' } satisfies L,
+    sheets: { en: 'SHEETS', cs: 'VÝKRESY', ru: 'ЛИСТОВ' } satisfies L,
     rev: { en: 'REV', cs: 'REVIZE', ru: 'РЕВ.' } satisfies L,
     scale: { en: 'SCALE', cs: 'MĚŘÍTKO', ru: 'МАСШТАБ' } satisfies L,
     drawn: { en: 'DRAWN', cs: 'KRESLIL', ru: 'РАЗРАБ.' } satisfies L,

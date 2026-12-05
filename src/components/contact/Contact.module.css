@@ -85,14 +85,6 @@
   transition: width 0.2s var(--ease-out);
 }
 
-.submit {
-  cursor: pointer;
-}
-.submit:disabled {
-  cursor: progress;
-  opacity: 0.7;
-}
-
 /* The "Received" stamp over the form. Server HTML never contains it. */
 .stamp {
   position: absolute;

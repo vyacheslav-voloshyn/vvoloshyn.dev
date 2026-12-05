@@ -11,7 +11,7 @@ import type { Locale } from '@/i18n/locales';
  */
 const ADDRESS = `<!--email_off--><a href="mailto:${SITE.email}">${SITE.email}</a><!--/email_off-->`;
 
-const CELL = 'border-hair min-w-0 px-[11px] py-[9px] [overflow-wrap:anywhere]';
+const CELL = 'border-ink min-w-0 border-[.5px] px-2.5 py-[7px] [overflow-wrap:anywhere]';
 
 function Cell({
   label,
@@ -24,7 +24,9 @@ function Cell({
 }) {
   return (
     <div className={`${CELL} ${className}`}>
-      <dt className="lab text-ink-2 mb-[5px] leading-none">{label}</dt>
+      <dt className="text-ink-2 mb-[5px] text-[11px]/none font-normal tracking-[.06em] uppercase">
+        {label}
+      </dt>
       <dd className="m-0">{children}</dd>
     </div>
   );
@@ -33,8 +35,8 @@ function Cell({
 export function ContactTitleBlock({ locale }: { locale: Locale }) {
   const t = CONTACT.titleBlock;
   return (
-    <dl className="border-ink bg-sheet mono m-0 grid grid-cols-2 border-[1.5px] text-[12px]/[1.35] max-[760px]:grid-cols-1">
-      <Cell label={t.drawnBy[locale]} className="group border-r border-b max-[760px]:border-r-0">
+    <dl className="group border-ink bg-sheet mono m-0 grid grid-cols-2 border-[1.5px] text-[11px]/[1.3] max-[760px]:grid-cols-1">
+      <Cell label={t.drawnBy[locale]}>
         <span className="flex items-center gap-3">
           <span className="border-hair bg-sheet block size-[96px] shrink-0 overflow-hidden border">
             <Image
@@ -48,15 +50,15 @@ export function ContactTitleBlock({ locale }: { locale: Locale }) {
           <span>{SITE.name[locale]}</span>
         </span>
       </Cell>
-      <Cell label={t.profiles[locale]} className="border-b">
-        <ul className="m-0 list-none p-0">
+      <Cell label={t.profiles[locale]}>
+        <ul className="m-0 grid list-none gap-1 p-0">
           <li>
-            <a href={SITE.github} target="_blank" rel="noopener">
+            <a href={SITE.github} target="_blank" rel="noopener" className="inline-block py-1">
               GitHub
             </a>
           </li>
           <li>
-            <a href={SITE.linkedin} target="_blank" rel="noopener">
+            <a href={SITE.linkedin} target="_blank" rel="noopener" className="inline-block py-1">
               LinkedIn
             </a>
           </li>

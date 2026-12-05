@@ -6,7 +6,7 @@ import { SHELL } from './ui';
 /**
  * Contact section and `/contact` page copy.
  * Placeholders, filled by the component: `counter` {count} {max}; `errors.name_long`,
- * `errors.link_invalid` and `errors.message_long` {max} (from `LIMITS`); `rateLimited` {minutes}; `failed` {email}.
+ * `errors.link_invalid` and `errors.message_long` {max} (from `LIMITS`); `rateLimited` {minutes} {email}; `failed` {email}.
  */
 export const CONTACT = {
   heading: { en: 'Write to me', cs: 'Napište mi', ru: 'Напишите мне' } satisfies L,
@@ -162,9 +162,9 @@ export const CONTACT = {
     },
   } satisfies Record<ContactErrorCode, L>,
   rateLimited: {
-    en: 'Too many messages from this address. Try again in {minutes} min.',
-    cs: 'Z této adresy přišlo příliš mnoho zpráv. Zkuste to znovu za {minutes} min.',
-    ru: 'С этого адреса пришло слишком много сообщений. Попробуйте снова через {minutes} мин.',
+    en: 'Too many messages from this address. Try again in {minutes} min, or write to {email}.',
+    cs: 'Z této adresy přišlo příliš mnoho zpráv. Zkuste to znovu za {minutes} min, nebo napište na {email}.',
+    ru: 'С этого адреса пришло слишком много сообщений. Попробуйте снова через {minutes} мин. или напишите на {email}.',
   } satisfies L,
   failed: {
     en: 'The message was not sent. Write to {email} instead.',

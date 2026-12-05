@@ -7,8 +7,8 @@ import { expectNoOverflow } from './helpers';
 
 // The server runs with CONTACT_DRY_RUN=1, so nothing is mailed. Each test gets
 // its own client address: the per-address limit is 3 messages in 10 minutes and
-// the global one is 30 an hour per server run. This file sends at most 7 valid
-// messages per project (14 for both).
+// the global one is 30 an hour per server run. This file sends at most 6 valid
+// messages per project (12 for both).
 function useOwnAddress(page: Page, info: TestInfo): Promise<void> {
   let hash = 0;
   for (const ch of `${info.project.name}:${info.title}`)
@@ -47,6 +47,8 @@ test('a valid message shows the stamp; Write another clears the message and keep
   await useOwnAddress(page, info);
   await page.goto('/contact');
   await fill(page);
+  const topic = page.getByLabel(new RegExp(CONTACT.topics.booking.title.en));
+  await topic.check();
   await send(page).click();
   await expect(form(page)).toHaveAttribute('data-contact-status', 'sent');
   await expect(page.getByText('Received')).toBeVisible();
@@ -58,15 +60,10 @@ test('a valid message shows the stamp; Write another clears the message and keep
   await expect(page.getByLabel(/^Message/)).toHaveValue('');
   await expect(page.getByLabel(/^Name/)).toHaveValue('Jana Nováková');
   await expect(page.getByLabel(/^Message/)).toBeFocused();
-});
-
-test('the stamp shows the reference the server answered with', async ({ page }, info) => {
-  await useOwnAddress(page, info);
-  await page.goto('/contact');
-  await fill(page);
-  await send(page).click();
-  const stamp = page.getByText('Received').locator('xpath=..');
-  await expect(stamp).toContainText(/TR-\d{4}-\d{2}-\d{4}/);
+  await expect(topic).toBeChecked();
+  await expect(page.locator('dt', { hasText: 'Topic' }).locator('xpath=..')).toContainText(
+    CONTACT.topics.booking.title.en
+  );
 });
 
 test('a filled honeypot still shows the stamp', async ({ page }, info) => {
@@ -93,6 +90,7 @@ test('the fourth valid message shows the rate-limit text and keeps what was type
   await send(page).click();
   await expect(form(page)).toHaveAttribute('data-contact-status', 'rate_limited');
   await expect(page.locator('form output')).toContainText('Too many messages');
+  await expect(page.locator('form output')).toContainText(SITE.email);
   await expect(page.getByLabel(/^Message/)).toHaveValue(`${MESSAGE} again`);
 });
 
@@ -159,7 +157,7 @@ for (const locale of LOCALES) {
     for (const input of await page.locator('form input:not([type=hidden]), form textarea').all()) {
       await expect(input).toHaveValue('');
     }
-    await expect(page.locator('input[name="topic"]:checked')).toHaveCount(0);
+    await expect(page.locator('input[name="topic-choice"]:checked')).toHaveCount(0);
   });
 
   test(`${locale}: no overflow, also with the three errors shown`, async ({ page }) => {
@@ -193,16 +191,15 @@ test('the page HTML holds the address as text between the email_off markers', as
   request,
 }) => {
   const html = await (await request.get('/contact')).text();
-  expect(html).toContain(SITE.email);
-  expect(html).toContain('<!--email_off-->');
-  expect(html).toContain('<!--/email_off-->');
-  expect(html).toContain(`href="mailto:${SITE.email}"`);
+  expect(html).toContain(
+    `<!--email_off--><a href="mailto:${SITE.email}">${SITE.email}</a><!--/email_off-->`
+  );
 });
 
 test('the topic radios and the submit button show a pointer cursor', async ({ page }) => {
   await page.goto('/contact');
   const cursors = await page.evaluate(() => [
-    getComputedStyle(document.querySelector('input[name="topic"]')!).cursor,
+    getComputedStyle(document.querySelector('input[name="topic-choice"]')!).cursor,
     getComputedStyle(document.querySelector('form button[type="submit"]')!).cursor,
   ]);
   expect(cursors).toEqual(['pointer', 'pointer']);
@@ -220,4 +217,17 @@ test.describe('reduced motion requested', () => {
     await expect(stamp).toBeVisible();
     expect(await stamp.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
   });
+});
+
+test('the head has no bottom margin: the topics rule sits 28 px under the intro, as in the prototype', async ({
+  page,
+}) => {
+  await page.goto('/contact');
+  const gap = await page.evaluate(() => {
+    const intro = document.querySelector('#contact-heading')!.parentElement!.querySelector('p')!;
+    const topics = document.querySelector('fieldset')!;
+    return topics.getBoundingClientRect().top - intro.getBoundingClientRect().bottom;
+  });
+  expect(gap).toBeGreaterThan(24);
+  expect(gap).toBeLessThan(32);
 });

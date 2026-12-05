@@ -19,15 +19,14 @@ export function ContactSection({ locale, headingLevel }: { locale: Locale; headi
       <ContactProvider>
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-start gap-x-16 gap-y-8 max-[760px]:grid-cols-1">
           <div className="grid content-start gap-7">
-            <div className="[&>div]:mb-0">
-              <SectionHead
-                id="contact-heading"
-                no="A-03"
-                title={CONTACT.heading[locale]}
-                description={CONTACT.intro[locale]}
-                level={headingLevel}
-              />
-            </div>
+            <SectionHead
+              id="contact-heading"
+              no="A-03"
+              title={CONTACT.heading[locale]}
+              description={CONTACT.intro[locale]}
+              level={headingLevel}
+              className="mb-0!"
+            />
             {CONTACT_FORM_ENABLED ? <TopicFields locale={locale} /> : null}
             <ContactTitleBlock locale={locale} />
           </div>

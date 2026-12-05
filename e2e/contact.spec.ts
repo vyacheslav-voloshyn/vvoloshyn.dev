@@ -38,6 +38,9 @@ test('an empty submit shows three errors, marks three fields and focuses the nam
   await expect(page.locator('form small[id$="-e"]')).toHaveCount(3);
   await expect(page.locator('form [aria-invalid="true"]')).toHaveCount(3);
   await expect(page.getByLabel(/^Name/)).toBeFocused();
+  await expect(page.getByLabel(/^Name/)).toHaveAccessibleDescription(
+    CONTACT.errors.name_required.en
+  );
   await expect(form(page)).toHaveAttribute('data-contact-status', 'idle');
 });
 

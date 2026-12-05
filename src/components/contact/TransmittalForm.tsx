@@ -1,5 +1,6 @@
 'use client';
 
+import { flushSync } from 'react-dom';
 import {
   createContext,
   useActionState,
@@ -160,10 +161,12 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     const found = check(values());
-    setErrors(found);
     const first = FIELD_ORDER.find((k) => found[k]);
+    if (!first) setErrors(found);
     if (first) {
       e.preventDefault();
+      // Committed before the focus moves, so the field already carries aria-invalid and aria-describedby when it is announced.
+      flushSync(() => setErrors(found));
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
     }
   }
@@ -345,6 +348,11 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
           >
             {pending ? f.sending[locale] : f.submit[locale]}
           </button>
+          <noscript>
+            <p className="mono text-ink-2 m-0 text-[12px]/[1.4]">
+              {CONTACT.failed[locale].replace('{email}', SITE.email)}
+            </p>
+          </noscript>
           <output
             htmlFor="cf-name cf-mail cf-msg"
             className="mono text-ink-2 min-w-0 flex-[1_1_200px] text-[12px]/[1.4]"

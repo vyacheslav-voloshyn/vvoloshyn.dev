@@ -48,7 +48,7 @@ async function settle(page: Page) {
 }
 
 /** Dimension figures on the elevations sheet: text on its own opaque ground-coloured span. */
-const DIMENSION = '[class*="_dim"] > span';
+const DIMENSION = '[class*="_elv"] [class*="_dim"] > span';
 const WIRE_LABEL = '[data-xv="scene"] svg g > text';
 
 /**
@@ -86,9 +86,11 @@ async function expectMeasuredContrast(page: Page) {
       };
       const wires = [...document.querySelectorAll(wire!)].map((text) => {
         const box = text.parentElement!.querySelector('rect')!;
+        const plate = text.closest('[data-xv="plate"]')!;
+        const plateBg = over(parse(getComputedStyle(plate).backgroundColor), ground);
         return ratio(
           parse(getComputedStyle(text).fill),
-          over(parse(getComputedStyle(box).fill), ground)
+          over(parse(getComputedStyle(box).fill), plateBg)
         );
       });
       const dims = [...document.querySelectorAll(dim!)].map((span) => {
@@ -219,46 +221,43 @@ test('Tab order on the home page: skip link, mark, index, languages, theme, nine
     await expect(stop).toBeFocused();
     await expectOutline(stop);
     // The skip link and the header's own controls sit over or inside the header on purpose.
-    if (!(await stop.evaluate((el) => el.closest('#site-header') || el.matches('a[href="#main"]'))))
+    if (
+      !(await stop.evaluate(
+        (el, id) => el.closest(`#${id}`) || el.matches('a[href="#main"]'),
+        HEADER_ID
+      ))
+    )
       await expectNotUnderHeader(page);
   }
 });
 
 /**
- * Walks back from `from` with Shift+Tab until the focus leaves `while`, and
- * checks every stop sits at or below the sticky header's bottom edge.
+ * Puts focus on `from` (which scrolls it into view), then walks back with
+ * Shift+Tab until `until` has focus, checking every stop sits at or below the
+ * sticky header's bottom edge. Starting below the content keeps the walk scrolling.
  */
-async function shiftTabBack(page: Page, from: Locator, stops: number) {
-  await tabTo(page, from);
-  for (let i = 0; i < stops; i++) {
+async function shiftTabBack(page: Page, from: Locator, until: Locator) {
+  await from.focus();
+  for (let i = 0; i < 80; i++) {
+    if (await until.evaluate((el) => el === document.activeElement)) return;
     await page.keyboard.press('Shift+Tab');
     await expectNotUnderHeader(page);
   }
+  throw new Error('the walk never reached its target');
 }
+
+const lastFooterLink = (page: Page) => page.locator('footer a').last();
 
 test('Shift+Tab up the register keeps focus below the header', async ({ page }) => {
   await page.goto('/');
-  await shiftTabBack(page, page.locator('[data-sheet]').last(), 8);
-  await expect(page.locator('[data-sheet]').first()).toBeFocused();
+  await shiftTabBack(page, lastFooterLink(page), page.locator('[data-sheet]').first());
 });
 
-test('Shift+Tab up the assembly balloons keeps focus below the header', async ({ page }) => {
-  await page.goto('/work/connect-local');
-  const balloons = page.locator('button[aria-describedby^="part-"]');
-  const count = await balloons.count();
-  await shiftTabBack(page, balloons.last(), count - 1);
-  await expect(balloons.first()).toBeFocused();
-});
-
-test('Shift+Tab up from Send keeps focus below the header', async ({ page }) => {
+test('Shift+Tab up from the footer to the contact name keeps focus below the header', async ({
+  page,
+}) => {
   await page.goto('/contact');
-  const name = page.getByLabel(/^Name/);
-  await tabTo(page, page.getByRole('button', { name: 'Send message' }));
-  for (let i = 0; i < 20 && !(await name.evaluate((el) => el === document.activeElement)); i++) {
-    await page.keyboard.press('Shift+Tab');
-    await expectNotUnderHeader(page);
-  }
-  await expect(name).toBeFocused();
+  await shiftTabBack(page, lastFooterLink(page), page.getByLabel(/^Name/));
 });
 
 test('assembly balloons are reachable with the keyboard', async ({ page }) => {

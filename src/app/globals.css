@@ -100,7 +100,9 @@
 /* Fallback for Martian Mono: these faces all advance 0.60 em, Martian Mono 0.70 em. */
 @font-face {
   font-family: 'VV Mono Fallback';
-  src: local('Menlo'), local('DejaVu Sans Mono'), local('Liberation Mono'), local('Courier New');
+  src:
+    local('Menlo'), local('DejaVu Sans Mono'), local('Liberation Mono'), local('Droid Sans Mono'),
+    local('Courier New');
   size-adjust: 116.7%;
 }
 

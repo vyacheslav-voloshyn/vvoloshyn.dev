@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { SHEETS } from '@/content/sheets';
+import { CONTENT_UPDATED_AT } from '@/content/site';
 
 import sitemap from './sitemap';
 
@@ -16,13 +17,18 @@ describe('sitemap', () => {
     for (const url of urls) {
       expect(url.startsWith('https://vvoloshyn.dev')).toBe(true);
       expect(url).not.toMatch(/\/en(\/|$)/);
-      expect(url).not.toContain('vvoloshyn-dev/');
-      expect(url.endsWith('/vvoloshyn-dev')).toBe(false);
+      expect(url).not.toContain('vvoloshyn-dev');
     }
     expect(new Set(urls).size).toBe(33);
     expect(urls).toContain('https://vvoloshyn.dev');
     expect(urls).toContain('https://vvoloshyn.dev/cs');
     expect(urls).toContain('https://vvoloshyn.dev/ru/work/live-sports');
+  });
+
+  it('dates home and contact from the content revision', () => {
+    const pages = entries.filter((e) => !e.url.includes('/work/'));
+    expect(pages).toHaveLength(6);
+    for (const entry of pages) expect(entry.lastModified).toBe(CONTENT_UPDATED_AT);
   });
 
   it('dates each sheet from its content and adds its hero image', () => {

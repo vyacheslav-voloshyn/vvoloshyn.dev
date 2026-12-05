@@ -32,6 +32,8 @@ pnpm check:private  # privacy check before a push
 
 English is served at the root, Czech and Russian under `/cs` and `/ru`. The routing rules (rewrites and redirects) are in `src/i18n/routing.ts`, loaded by `next.config.ts`. Any URL outside the route set answers 404 with the page in `src/app/global-not-found.tsx`.
 
+`/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest` are generated in `src/app`. The sitemap lists the 33 pages with dates from the content; robots allows search and answer crawlers (Googlebot, Bingbot, SeznamBot, OAI-SearchBot, PerplexityBot, Claude-SearchBot) and disallows training crawlers (GPTBot, CCBot, Google-Extended, ClaudeBot).
+
 `node scripts/smoke.mjs <baseUrl> [--vercel] [--production]` checks status codes, redirects and 404 bodies against a running site.
 
 ## Content

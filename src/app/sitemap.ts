@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next';
 
 import { CONTENT_UPDATED_AT } from '@/content/site';
 import { SHEETS } from '@/content/sheets';
-import { LOCALES, SITE_URL, localePath } from '@/i18n/locales';
+import { LOCALES, SITE_URL, localePath, type Locale } from '@/i18n/locales';
 
 /** Same form Next prints for canonicals: the English home has no trailing slash. */
-const loc = (locale: (typeof LOCALES)[number], path: string) =>
+const loc = (locale: Locale, path: string) =>
   `${SITE_URL}${localePath(locale, path)}`.replace(/\/$/, '');
 
 /** Dates come from content, never from the build time. */

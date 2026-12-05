@@ -21,6 +21,7 @@
   --grid-fine: #14181b09;
   --pencil: #f04a00;
   --pencil-ink: #c43c00;
+  --pencil-on-ink: #f04a00;
   --wf: #14181b17;
   --on-pencil: #ffffff;
   --shadow: 0 1px 2px #14181b14, 0 8px 16px -10px #14181b4d;
@@ -38,6 +39,7 @@
     --grid-fine: #e6eefb09;
     --pencil: #ff6a26;
     --pencil-ink: #ff9a66;
+    --pencil-on-ink: #b83800;
     --wf: #e6eefb1f;
     --on-pencil: #14181b;
     --shadow: 0 1px 2px #00000055, 0 8px 16px -10px #00000099;
@@ -55,6 +57,7 @@
   --grid-fine: #e6eefb09;
   --pencil: #ff6a26;
   --pencil-ink: #ff9a66;
+  --pencil-on-ink: #b83800;
   --wf: #e6eefb1f;
   --on-pencil: #14181b;
   --shadow: 0 1px 2px #00000055, 0 8px 16px -10px #00000099;

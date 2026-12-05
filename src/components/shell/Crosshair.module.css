@@ -79,15 +79,7 @@
   will-change: transform;
 }
 .read b {
-  color: var(--pencil);
+  /* The readout box is ink-coloured: dark in the light theme, light in the cyanotype one, where --pencil is too pale on it. */
+  color: var(--pencil-on-ink);
   font-weight: 600;
-}
-/* The readout is a light box in the cyanotype theme, where --pencil is too pale on it; this orange reaches 5:1 on it. */
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme='light'])) .read b {
-    color: #b83800;
-  }
-}
-:global(:root[data-theme='dark']) .read b {
-  color: #b83800;
 }

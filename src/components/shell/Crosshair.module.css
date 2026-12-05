@@ -9,10 +9,14 @@
   display: block;
 }
 :global(html.xh-on),
-:global(html.xh-on) :not(input, textarea) {
+:global(html.xh-on) *:not(textarea) {
   cursor: none;
 }
-:global(html.xh-on) :is(input, textarea) {
+:global(html.xh-on)
+  :is(
+    textarea,
+    input:not([type='radio'], [type='checkbox'], [type='submit'], [type='button'], [type='reset'])
+  ) {
   cursor: text;
 }
 

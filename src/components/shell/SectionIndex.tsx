@@ -27,7 +27,7 @@ function useSectionInView(enabled: boolean, pathname: string): string | null {
   useEffect(() => {
     if (!enabled) return;
     const header = document.getElementById('site-header');
-    const footer = document.querySelector('footer');
+    const footer = document.getElementById('site-footer');
     const sections = INDEX.flatMap(({ id }) => {
       const el = document.getElementById(id);
       return el ? [{ id, el }] : [];

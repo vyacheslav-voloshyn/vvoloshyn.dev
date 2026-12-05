@@ -127,8 +127,14 @@ test.describe('smooth scroll', () => {
   }, info) => {
     test.skip(info.project.name !== 'desktop', 'a mouse is needed');
     await page.goto('/');
+    await expect(root(page)).toHaveClass(/(^|\s)lenis(\s|$)/);
     await page.mouse.move(700, 450);
-    await page.mouse.wheel(0, 900);
+    await page.mouse.wheel(0, 2400);
+    await expect.poll(() => scrollY(page)).toBeGreaterThan(100);
+    // Still rising across two samples means the scroll is coasting when the click lands.
+    const first = await scrollY(page);
+    await page.waitForTimeout(40);
+    expect(await scrollY(page)).toBeGreaterThan(first);
     await row(page, 3).evaluate((el) => (el as HTMLElement).click());
     await page.waitForURL(`**${localePath('en', `/work/${SHEETS[3].slug}`)}`);
     await page.waitForTimeout(1500);
@@ -246,10 +252,11 @@ test.describe('scroll spy', () => {
     await expect(page.locator('header nav ol a[aria-current]')).toHaveCount(0);
   });
 
-  test('returning to the home page binds the spy again', async ({ page }) => {
-    await openFirstSheet(page);
+  test('arriving from another page binds the spy again', async ({ page }) => {
+    await page.goto(localePath('en', '/contact'));
     await page.locator('header nav ol a', { hasText: 'A-02' }).click();
     await page.waitForURL('**/#path');
+    await page.evaluate(() => document.getElementById('path')!.scrollIntoView());
     await expect(page.locator('header nav ol a[aria-current="location"]')).toContainText('A-02');
   });
 });

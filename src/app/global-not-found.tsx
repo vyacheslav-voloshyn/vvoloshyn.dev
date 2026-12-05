@@ -1,7 +1,11 @@
+import type { Metadata } from 'next';
+
 import { ThemeScript } from '@/components/shell/ThemeScript';
 
 import { FONT_VARIABLES } from './fonts';
 import './globals.css';
+
+export const metadata: Metadata = { title: 'Sheet not found' };
 
 const LINES = [
   {

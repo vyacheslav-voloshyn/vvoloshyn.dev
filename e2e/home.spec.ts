@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { HOME } from '../src/content/home';
+import { PATH } from '../src/content/path';
 import { SHEETS } from '../src/content/sheets';
 import { SITE } from '../src/content/site';
 import { localePath, LOCALES, type Locale } from '../src/i18n/locales';
@@ -142,4 +143,67 @@ test('a hovered row shows the preview sheet with its number and title', async ({
   await expect(sheet).toContainText(SHEETS[3].title.en);
   await page.mouse.move(5, 5);
   await expect(sheet).toBeHidden();
+});
+
+const entries = (page: Page) => page.locator('#path ol > li');
+const SHEET_LINKS = [
+  'elections',
+  'live-sports',
+  'pujdu',
+  'prusa-connect',
+  'connect-farm',
+  'connect-local',
+];
+
+test.describe('the Path', () => {
+  for (const locale of LOCALES) {
+    const prefix = locale === 'en' ? '' : `/${locale}`;
+
+    test(`${locale}: four entries in order, six links to sheets`, async ({ page }) => {
+      await page.goto(localePath(locale));
+      await expect(entries(page)).toHaveCount(4);
+      for (const [i, entry] of PATH.entries()) {
+        await expect(entries(page).nth(i)).toContainText(entry.company);
+      }
+      const hrefs = await page
+        .locator('#path a')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+      expect(hrefs).toEqual(SHEET_LINKS.map((slug) => `${prefix}/work/${slug}`));
+    });
+  }
+
+  test('the first and third tracks are in the ratio 13 : 39', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'the chain is one column on phones');
+    await page.goto('/');
+    const [first, third] = await Promise.all(
+      [0, 2].map((i) =>
+        entries(page)
+          .nth(i)
+          .evaluate((el) => el.getBoundingClientRect().width)
+      )
+    );
+    expect(Math.abs(first / third - 13 / 39) / (13 / 39)).toBeLessThan(0.02);
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('all four entries are visible', async ({ page }) => {
+      await page.goto('/');
+      await expect(entries(page)).toHaveCount(4);
+      for (const entry of await entries(page).all()) await expect(entry).toBeVisible();
+    });
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('the dimension lines have no transform', async ({ page }) => {
+      await page.goto('/');
+      const transforms = await page
+        .locator('#path [data-dim]')
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el, '::before').transform));
+      expect(transforms).toEqual(['none', 'none', 'none', 'none']);
+    });
+  });
 });

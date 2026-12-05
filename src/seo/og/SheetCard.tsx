@@ -21,11 +21,13 @@ type Props = {
   title: string;
   kind: string;
   line: string;
+  /** `none` keeps `line` as written, for an address; the default sets it uppercase. */
+  lineCase?: 'upper' | 'none';
   name: string;
 };
 
 /** Text-only card; flexbox only, the renderer supports no grid. */
-export function SheetCard({ no, title, kind, line, name }: Props) {
+export function SheetCard({ no, title, kind, line, lineCase = 'upper', name }: Props) {
   return (
     <div
       style={{
@@ -86,7 +88,15 @@ export function SheetCard({ no, title, kind, line, name }: Props) {
             }}
           >
             <div style={{ display: 'flex' }}>{kind}</div>
-            <div style={{ display: 'flex', marginTop: 8 }}>{line}</div>
+            <div
+              style={{
+                display: 'flex',
+                marginTop: 8,
+                textTransform: lineCase === 'upper' ? 'uppercase' : 'none',
+              }}
+            >
+              {line}
+            </div>
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

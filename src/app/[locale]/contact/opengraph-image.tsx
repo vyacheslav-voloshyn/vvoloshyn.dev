@@ -26,10 +26,11 @@ export default async function Image({ params }: { params: Promise<Params> }) {
   if (!isLocale(locale)) return new Response('Not Found', { status: 404 });
   return new ImageResponse(
     <SheetCard
-      no="A-01"
+      no="A-03"
       title={CONTACT.meta.title[locale]}
       kind={CONTACT.heading[locale]}
       line={SITE.email}
+      lineCase="none"
       name={SITE.name[locale]}
     />,
     { ...OG_SIZE, fonts: await loadOgFonts() }

@@ -30,7 +30,7 @@ pnpm check:private  # privacy check before a push
 
 ## Routing
 
-English is served at the root, Czech and Russian under `/cs` and `/ru`. The routing rules (rewrites and redirects) are in `src/i18n/routing.ts`, loaded by `next.config.ts`. Any URL outside the route set answers 404 with the page in `src/app/global-not-found.tsx`.
+The locales are `en`, `cs` and `ru`, listed in `src/i18n/locales.ts`. English is served at the root, Czech and Russian under `/cs` and `/ru`. The routing rules (rewrites and redirects) are in `src/i18n/routing.ts`, loaded by `next.config.ts`. Any URL outside the route set answers 404 with the page in `src/app/global-not-found.tsx`.
 
 `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest` are generated in `src/app`. The sitemap lists the 33 pages with dates from the content; robots allows search and answer crawlers (Googlebot, Bingbot, SeznamBot, OAI-SearchBot, PerplexityBot, Claude-SearchBot) and disallows training crawlers (GPTBot, CCBot, Google-Extended, ClaudeBot).
 
@@ -39,6 +39,15 @@ English is served at the root, Czech and Russian under `/cs` and `/ru`. The rout
 ## Content
 
 Copy and project data live in `src/content`. The 404 lines are in `src/app/global-not-found.tsx`, the wireframe labels in `src/components/sheet/drawing.ts` and the month abbreviation in `src/i18n/format.ts`.
+
+Each project is a sheet: one module in `src/content/sheets`, holding its text in all three locales. `validateContent` in `src/content/validate.ts` checks every sheet, and `pnpm test` runs it, so a sheet with a missing locale or a banned phrase fails the tests.
+
+To add a sheet:
+
+1. Add the slug to `SHEET_SLUGS` in `src/content/sheets/index.ts` and create the sheet file next to it.
+2. Put the cleared screenshots in `public/work`. Only images that are cleared for publication go there.
+3. Write the facts behind each sentence into `.private/facts` (local only, see below).
+4. Run `pnpm test`. The sitemap, hreflang set and routes pick the slug up from `SHEET_SLUGS`.
 
 ## Environment variables
 
@@ -57,6 +66,21 @@ The rate limit is a sliding window in the memory of each function instance. It n
 
 Each address may send 3 messages per 10 minutes, and the instance accepts 30 per hour in total.
 
+## Private material
+
+The repository is public. `.private/` (fact ledgers, source notes) and `design/screens/` stay on the owner's machine and are git-ignored. `pnpm check:private` fails if tracked files contain material from them, and `git ls-files .private design/screens` must print nothing. Run the check before every push.
+
 ## Deployment
 
-A push to `main` deploys on Vercel. CI runs the check named `Build and Test` on pushes to `main` and on pull requests into `main`.
+A push to `main` deploys on Vercel. CI runs the check named `Build and Test` on pushes to `main` and on pull requests into `main`. Each pull request gets a preview deployment, and `node scripts/smoke.mjs <preview-url> --vercel` checks it.
+
+Set the three mail variables in the Vercel project for production and preview. Leave `CONTACT_DRY_RUN` unset there.
+
+### Rollback
+
+Either of these restores the previous production deployment:
+
+- Instant rollback: `vercel rollback <deployment-url> --cwd .`, or the Instant Rollback action on the earlier deployment in the Vercel dashboard. It takes effect without a build.
+- Revert the squash commit on `main` with `git revert <sha>` and push. Vercel deploys the revert.
+
+After an instant rollback Vercel stops promoting new pushes to production until you promote a deployment by hand. Revert the bad commit on `main` too, then promote the deployment built from the revert.

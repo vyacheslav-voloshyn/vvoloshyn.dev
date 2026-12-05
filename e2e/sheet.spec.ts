@@ -224,7 +224,7 @@ test.describe('exploded view', () => {
     await expect.poll(() => readK(page)).toBeLessThan(0.1);
     await scrollSection(page, 'end');
     await expect.poll(() => readK(page)).toBeGreaterThan(0.95);
-    await expect(section(page).locator('[data-xv="readout"]')).toHaveText(/LAYER GAP \d+\.\d MM/);
+    await expect(section(page).locator('[data-xv="readout"]')).toHaveText(/LAYER GAP \d+[.,]\d MM/);
   });
 
   test('a phone keeps the sticky inner inside the section and the layers open', async ({
@@ -283,7 +283,9 @@ test.describe('exploded view', () => {
       page,
     }) => {
       await page.goto(path(EXPLODED.slug));
-      await expect(section(page).locator('[data-xv="readout"]')).toHaveText(/LAYER GAP \d+\.\d MM/);
+      await expect(section(page).locator('[data-xv="readout"]')).toHaveText(
+        /LAYER GAP \d+[.,]\d MM/
+      );
       expect(await readK(page)).toBe(1);
       await expect(section(page)).not.toHaveAttribute('data-scroll', '');
       const { height, viewport } = await section(page).evaluate((el) => ({

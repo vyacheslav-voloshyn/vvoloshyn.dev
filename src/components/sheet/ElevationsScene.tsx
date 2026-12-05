@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
-import { clamp01 } from '@/components/shell/measure';
+import { clamp01, oneDecimal } from '@/components/shell/measure';
 
 import styles from './Elevations.module.css';
 
@@ -58,10 +58,7 @@ export function ElevationsScene({
     view.addEventListener('keydown', onKey);
 
     const boxes = [...section.querySelectorAll<HTMLElement>('[data-ev="box"]')];
-    const format = new Intl.NumberFormat(document.documentElement.lang, {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1,
-    });
+    const format = oneDecimal();
     const update = () => {
       for (const box of boxes) {
         const scale = Number(box.dataset.w) / box.getBoundingClientRect().width;

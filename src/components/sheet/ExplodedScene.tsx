@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { clamp01, PX_MM } from '@/components/shell/measure';
+import { clamp01, oneDecimal, PX_MM } from '@/components/shell/measure';
 import { useStill } from '@/components/shell/MotionProvider';
 import { useMediaQuery } from '@/components/shell/useMediaQuery';
 
@@ -83,7 +83,7 @@ export function ExplodedScene({ gapLabel, children }: { gapLabel: string; childr
     const plates = el.querySelectorAll<HTMLElement>('[data-xv="plate"]');
     const gap = plates[1].getBoundingClientRect().top - plates[2].getBoundingClientRect().top;
     const mm = (Math.max(0, gap) * PX_MM) / SIN_TILT;
-    readout.textContent = gapLabel.replace('{mm}', mm.toFixed(1));
+    readout.textContent = gapLabel.replace('{mm}', oneDecimal().format(mm));
 
     if (innerWidth <= NARROW) return;
     const lead = el.querySelector<SVGSVGElement>('[data-xv="lead"]');

@@ -94,7 +94,7 @@ Sources: `design/seo-plan.md` sections 13 and 14.
 ## 7. Contact
 
 - [ ] The launch test message (subject starts with `[vvoloshyn.dev]`, name "Launch check") is in the `ADMIN_EMAIL` inbox.
-- [ ] Rate limit: 3 messages per 10 minutes per address and 30 per hour per server instance. It is in memory and resets on a cold start. Optional later: a Vercel Firewall rate-limit rule.
+- [ ] Rate limit: 3 messages per 10 minutes per address and 30 per hour per server instance. It is in memory and resets on a cold start.
 - [ ] A Vercel Firewall rate-limit rule, or blocking direct `*.vercel.app` access to the form action, would close the forged `cf-connecting-ip` hole: one client posting to the `*.vercel.app` host can use up the global 30 per hour and block the form for an hour.
 - [ ] The honeypot field is named `company_website`. Browser autofill could fill it and drop a real message without a sign. Watch for missing mail.
 - [ ] The form needs JavaScript. Without it a noscript line points to the address.

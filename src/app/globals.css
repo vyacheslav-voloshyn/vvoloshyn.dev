@@ -101,9 +101,14 @@
 @font-face {
   font-family: 'VV Mono Fallback';
   src:
-    local('Menlo'), local('DejaVu Sans Mono'), local('Liberation Mono'), local('Droid Sans Mono'),
+    local('Menlo Regular'), local('Menlo-Regular'), local('Menlo'), local('DejaVu Sans Mono'),
+    local('Liberation Mono'), local('Cousine'), local('Noto Sans Mono'),
+    local('NotoSansMono-Regular'), local('Roboto Mono'), local('Droid Sans Mono'),
     local('Courier New');
   size-adjust: 116.7%;
+  ascent-override: 85.7%;
+  descent-override: 17.1%;
+  line-gap-override: 0%;
 }
 
 @layer base {

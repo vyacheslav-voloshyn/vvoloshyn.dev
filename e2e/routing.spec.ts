@@ -14,6 +14,7 @@ const OK_PATHS = [
 const REDIRECTS: Array<[string, string]> = [
   ['/en', '/'],
   ['/en/contact', '/contact'],
+  ['/en/work', '/'],
   ['/en/work/be-fit-prg', '/work/be-fit-prg'],
   ['/projects', '/#work'],
   ['/experience', '/#path'],

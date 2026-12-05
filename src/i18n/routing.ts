@@ -35,6 +35,7 @@ export function siteRedirects(): Redirect[] {
     },
     { source: `/${DEFAULT_LOCALE}`, destination: '/', permanent: true },
     { source: `/${DEFAULT_LOCALE}/contact`, destination: '/contact', permanent: true },
+    { source: `/${DEFAULT_LOCALE}/work`, destination: '/', permanent: true },
     { source: `/${DEFAULT_LOCALE}/work/:slug`, destination: '/work/:slug', permanent: true },
     { source: '/projects', destination: '/#work', permanent: true },
     { source: '/experience', destination: '/#path', permanent: true },

@@ -1,6 +1,6 @@
 import type { Sheet } from '@/content/types';
 
-export type Box = {
+type Box = {
   kind: 'nav' | 'text' | 'btn' | 'media' | 'row';
   x: number;
   y: number;

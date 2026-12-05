@@ -10,7 +10,7 @@ import { SHEETS, SHEET_SLUGS } from './sheets';
 import type { Img, Sheet } from './types';
 import { SHELL, THEME, UI } from './ui';
 
-export type Issue = { where: string; locale?: Locale; rule: string };
+type Issue = { where: string; locale?: Locale; rule: string };
 
 /** Tools run from the repository root, so the module reads the same under Vitest and Playwright. */
 const PUBLIC_DIR = join(process.cwd(), 'public');
@@ -21,7 +21,7 @@ const EM_DASH = '—';
  * Entries in SELF_OFFER_STEMS match as word-start prefixes so inflections are caught
  * (freelancer, фрилансер, на фрилансе); the rest match as whole phrases.
  */
-export const SELF_OFFER = [
+const SELF_OFFER = [
   'hire me',
   'open to work',
   'freelanc',
@@ -40,7 +40,7 @@ export const SELF_OFFER = [
  * Sheet strings are exempt: one sheet's kind is "Services". The Czech and Russian entries
  * are whole inflected forms, not stems, so "služba", "služební" and "центр" pass.
  */
-export const PAGE_SCOPE_WORDS = [
+const PAGE_SCOPE_WORDS = [
   'services',
   'pricing',
   'služby',

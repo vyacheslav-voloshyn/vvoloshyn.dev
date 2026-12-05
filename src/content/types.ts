@@ -8,11 +8,11 @@ export type LayerKey = (typeof LAYER_KEYS)[number];
 export type Layer = { parts: string | L; does: L };
 /** Percentages, as the prototype's `parts` tuples. */
 export type Part = { x: number; y: number; dx: number; dy: number; name: L; does: L };
-export type SheetLayout =
+type SheetLayout =
   | { kind: 'exploded'; layers: Record<LayerKey, Layer> }
   | { kind: 'elevations'; desktop: Img; phone: Img; detail: readonly [number, number] }
   | { kind: 'assembly'; image: Img; parts: readonly Part[] };
-export type Entity = {
+type Entity = {
   type: 'WebApplication' | 'WebSite' | 'CreativeWork';
   url?: string;
   creator: 'person' | 'prusa' | 'economia';

@@ -158,3 +158,13 @@ test.describe('title morph', () => {
     });
   });
 });
+
+test.describe('scroll spy', () => {
+  test('scrolled to #path the A-02 link is current', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.getElementById('path')!.scrollIntoView());
+    const current = page.locator('header nav ol a[aria-current="location"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toContainText('A-02');
+  });
+});

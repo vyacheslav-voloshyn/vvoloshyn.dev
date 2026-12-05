@@ -64,6 +64,13 @@ const ROWS = [
     production: true,
   },
   { path: '/favicon.ico', status: 200 },
+  {
+    path: '/sitemap.xml',
+    status: 200,
+    contains: '<loc>https://vvoloshyn.dev/ru/work/live-sports</loc>',
+  },
+  { path: '/robots.txt', status: 200, contains: 'OAI-SearchBot' },
+  { path: '/robots.txt', status: 200, contains: 'GPTBot' },
   { path: '/profile.jpg', status: 200 },
   {
     path: 'https://www.vvoloshyn.dev/',

@@ -71,3 +71,31 @@ test('titles and descriptions are unique over all 33 pages', async ({ request })
   expect(titles.size).toBe(33);
   expect(descriptions.size).toBe(33);
 });
+
+test('robots.txt allows search crawlers, blocks GPTBot and carries no Content-Signal', async ({
+  request,
+}) => {
+  const response = await request.get('/robots.txt');
+  expect(response.status()).toBe(200);
+  const text = await response.text();
+  expect(text).toMatch(/User-Agent: GPTBot\n(?:User-Agent: .+\n)*Disallow: \//i);
+  expect(text).toContain('OAI-SearchBot');
+  expect(text).not.toMatch(/content-signal/i);
+});
+
+test('sitemap.xml lists 33 URLs that all answer 200', async ({ request }) => {
+  const response = await request.get('/sitemap.xml');
+  expect(response.status()).toBe(200);
+  const locs = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]!);
+  expect(locs).toHaveLength(33);
+  for (const loc of locs) {
+    const path = new URL(loc).pathname;
+    expect((await request.get(path, { maxRedirects: 0 })).status(), loc).toBe(200);
+  }
+});
+
+test('manifest.webmanifest is served', async ({ request }) => {
+  const response = await request.get('/manifest.webmanifest');
+  expect(response.status()).toBe(200);
+  expect((await response.json()).short_name).toBe('VV');
+});

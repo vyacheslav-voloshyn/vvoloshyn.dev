@@ -45,6 +45,12 @@ All copy and project data live in `src/content`.
 - `ADMIN_EMAIL`: address that receives contact messages
 - `CONTACT_DRY_RUN`: set to `1` to skip sending mail (used by the e2e tests)
 
+## Contact form
+
+The rate limit is a sliding window in the memory of each function instance. It needs no service. It resets on a cold start and is not shared between concurrent instances or regions. A request sent straight to the `*.vercel.app` host can forge `cf-connecting-ip`; the global limiter bounds that. It stops repeated submissions and simple floods, not a distributed one.
+
+Each address may send 3 messages per 10 minutes, and the instance accepts 30 per hour in total.
+
 ## Deployment
 
 A push to `main` deploys on Vercel. CI runs the check named `Build and Test` on pushes to `main` and on pull requests into `main`.

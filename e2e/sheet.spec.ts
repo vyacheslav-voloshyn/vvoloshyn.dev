@@ -328,6 +328,24 @@ test.describe('elevations', () => {
   const loupe = (page: Page) => page.locator('[data-ev="loupe"]');
   const markerLeft = async (page: Page) => (await marker(page).boundingBox())!.x;
 
+  test('each width dimension sits the same distance above its frame at 1440 px', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'sets its own viewport');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path(SLUG));
+    const gaps = await page.locator('figure:has([data-ev="box"])').evaluateAll((figures) =>
+      figures.map((figure) => {
+        const dim = figure.firstElementChild!.getBoundingClientRect();
+        const box = figure.querySelector('[data-ev="box"]')!.getBoundingClientRect();
+        return box.top - dim.bottom;
+      })
+    );
+    expect(gaps).toHaveLength(2);
+    expect(Math.abs(gaps[0] - gaps[1])).toBeLessThan(1);
+    expect(gaps[1]).toBeLessThan(20);
+  });
+
   for (const width of [1440, 800]) {
     test(`both captions carry the measured scale at ${width} px`, async ({ page }, info) => {
       test.skip(info.project.name !== 'desktop', 'sets its own viewport');

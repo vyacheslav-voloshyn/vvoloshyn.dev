@@ -72,6 +72,8 @@
 .hb {
   width: max(calc(var(--wa) * 390 / 1440), var(--bmin));
   margin-right: 0;
+  /* Both dimensions share a row and the boxes bottom-align, so the 844 px phone box ends 56/1440 of view A's width below the 900 px one; the dimension follows its box. */
+  translate: 0 calc(var(--wa) * 56 / 1440);
 }
 .h::before {
   content: '';
@@ -194,6 +196,9 @@
   .grid {
     grid-template-rows: none;
     row-gap: 28px;
+  }
+  .hb {
+    translate: none;
   }
   .elv {
     grid-row: auto;

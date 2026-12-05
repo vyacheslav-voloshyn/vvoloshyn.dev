@@ -444,6 +444,9 @@ test.describe('assembly', () => {
     await balloon(page, 2).hover();
     await expect.poll(() => state(page, 2)).toEqual(['1', '1', '1']);
     expect(await state(page, 1)).toEqual(['0', '0', '0']);
+    await expect
+      .poll(() => leader(page, 2).evaluate((el) => getComputedStyle(el).strokeWidth))
+      .toBe('3px');
     await page.mouse.move(0, 0);
     await expect.poll(() => state(page, 2)).toEqual(['0', '0', '0']);
   });

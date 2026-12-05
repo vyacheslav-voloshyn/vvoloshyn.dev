@@ -69,6 +69,7 @@ export function Assembly({
               <span key={p.name.en}>
                 <i
                   className={styles.dt}
+                  data-n={i + 1}
                   aria-hidden="true"
                   style={{ left: `${p.x}%`, top: `${p.y}%` }}
                 />
@@ -109,7 +110,7 @@ export function Assembly({
               </tbody>
             </table>
           </div>
-          <Notes sheet={sheet} locale={locale} nested />
+          <Notes sheet={sheet} locale={locale} />
         </div>
       </div>
     </section>

@@ -115,7 +115,7 @@ export function Elevations({
           />
           <figcaption>{UI.views.detail[locale]}</figcaption>
         </figure>
-        <Notes sheet={sheet} locale={locale} nested />
+        <Notes sheet={sheet} locale={locale} />
       </div>
     </ElevationsScene>
   );

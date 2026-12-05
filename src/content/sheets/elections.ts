@@ -90,8 +90,8 @@ export const elections: Sheet = {
       {
         x: 66,
         y: 11,
-        dx: -7,
-        dy: 11,
+        dx: 6,
+        dy: 12,
         name: { en: 'Count and turnout', cs: 'Sečteno a účast', ru: 'Подсчёт и явка' },
         does: {
           en: 'Share of votes counted, and turnout.',

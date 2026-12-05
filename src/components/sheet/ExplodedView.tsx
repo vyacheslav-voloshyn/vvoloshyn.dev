@@ -45,7 +45,7 @@ export function ExplodedView({
         </h2>
         <p>{description}</p>
         <span className={styles.gap} data-xv="readout" />
-        <Notes sheet={sheet} locale={locale} nested />
+        <Notes sheet={sheet} locale={locale} />
       </div>
       <div className={styles.scene} data-xv="scene">
         <div className={styles.iso}>

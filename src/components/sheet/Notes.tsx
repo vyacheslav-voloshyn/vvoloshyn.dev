@@ -40,25 +40,13 @@ export function TechnicalNote({ sheet, locale }: { sheet: Sheet; locale: Locale 
   );
 }
 
-/** Numbered, because drawing notes are referenced by number. `nested` sits inside a layout section, under the section's heading. */
-export function Notes({
-  sheet,
-  locale,
-  nested = false,
-}: {
-  sheet: Sheet;
-  locale: Locale;
-  nested?: boolean;
-}) {
-  const Heading = nested ? 'h3' : 'h2';
+/** Numbered, because drawing notes are referenced by number. Sits inside a layout section, under the section's heading. */
+export function Notes({ sheet, locale }: { sheet: Sheet; locale: Locale }) {
   return (
-    <section
-      aria-labelledby="notes"
-      className={`grid gap-2 ${nested ? 'mt-3.5' : 'mt-[clamp(40px,6vw,72px)]'}`}
-    >
-      <Heading id="notes" className="lab">
+    <section aria-labelledby="notes" className="mt-3.5 grid gap-2">
+      <h3 id="notes" className="lab">
         {UI.notes[locale]}
-      </Heading>
+      </h3>
       <ol className="text-ink-2 marker:text-ink m-0 grid list-decimal gap-1.5 pl-[22px] text-[15px] marker:[font:600_11px_var(--font-mono)]">
         {sheet.notes[locale].map((note) => (
           <li key={note}>{note}</li>

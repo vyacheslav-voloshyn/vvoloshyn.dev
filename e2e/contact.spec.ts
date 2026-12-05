@@ -35,7 +35,7 @@ test('an empty submit shows three errors, marks three fields and focuses the nam
   await useOwnAddress(page, info);
   await page.goto('/contact');
   await send(page).click();
-  await expect(page.locator('form [role="alert"]')).toHaveCount(3);
+  await expect(page.locator('form small[id$="-e"]')).toHaveCount(3);
   await expect(page.locator('form [aria-invalid="true"]')).toHaveCount(3);
   await expect(page.getByLabel(/^Name/)).toBeFocused();
   await expect(form(page)).toHaveAttribute('data-contact-status', 'idle');
@@ -55,6 +55,7 @@ test('a valid message shows the stamp; Write another clears the message and keep
   await expect(page.getByText(/^TR-\d{4}-\d{2}-\d{4}$/).last()).toBeVisible();
   const again = page.getByRole('button', { name: 'Write another' });
   await expect(again).toBeFocused();
+  await expect(again).toHaveAccessibleDescription(/Received\s+TR-\d{4}-\d{2}-\d{4}/);
   await again.click();
   await expect(page.getByText('Received')).toBeHidden();
   await expect(page.getByLabel(/^Message/)).toHaveValue('');
@@ -164,7 +165,7 @@ for (const locale of LOCALES) {
     await page.goto(path);
     await expectNoOverflow(page);
     await page.locator('form button[type="submit"]').click();
-    await expect(page.locator('form [role="alert"]')).toHaveCount(3);
+    await expect(page.locator('form small[id$="-e"]')).toHaveCount(3);
     await expectNoOverflow(page);
     await page.setViewportSize({ width: 360, height: 740 });
     await expectNoOverflow(page);

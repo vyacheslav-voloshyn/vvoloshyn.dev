@@ -72,6 +72,17 @@ describe('validateContact', () => {
     expect(errorsOf({ ...base, message: 'a'.repeat(2001) }).message).toBe('message_long');
   });
 
+  it('counts a CRLF or lone CR break as one character', () => {
+    const lf = `${'a\n'.repeat(999)}ab`;
+    expect(lf.length).toBe(2000);
+    expect(validateContact({ ...base, message: lf.replace(/\n/g, '\r\n') }).ok).toBe(true);
+    expect(validateContact({ ...base, message: lf.replace(/\n/g, '\r') }).ok).toBe(true);
+    const over = `${lf}\r\nb`;
+    expect(errorsOf({ ...base, message: over }).message).toBe('message_long');
+    const result = validateContact({ ...base, message: 'one\r\ntwo\rthree' });
+    expect(result.ok && result.value.message).toBe('one\ntwo\nthree');
+  });
+
   it('rejects a javascript: link with link_invalid', () => {
     expect(errorsOf({ ...base, link: 'javascript:alert(1)' }).link).toBe('link_invalid');
     expect(errorsOf({ ...base, link: 'not a url' }).link).toBe('link_invalid');

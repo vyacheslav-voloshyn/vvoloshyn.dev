@@ -31,6 +31,15 @@ const FIELD_ORDER: ContactField[] = ['name', 'email', 'message', 'link'];
 
 const noSubscription = () => () => {};
 
+/** A rejected action (network loss, a gateway timeout) becomes the failed state, so the form keeps what was typed. */
+async function submit(prev: ContactState, formData: FormData): Promise<ContactState> {
+  try {
+    return await submitContactAction(prev, formData);
+  } catch {
+    return { status: 'failed' };
+  }
+}
+
 const TopicContext = createContext<{ topic: TopicId | null; setTopic: (t: TopicId) => void }>({
   topic: null,
   setTopic: () => {},
@@ -82,7 +91,7 @@ const FIELD =
 
 export function TransmittalForm({ locale }: { locale: Locale }) {
   const f = CONTACT.form;
-  const [state, formAction, pending] = useActionState<ContactState, FormData>(submitContactAction, {
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(submit, {
     status: 'idle',
   });
   const formRef = useRef<HTMLFormElement>(null);
@@ -180,7 +189,7 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
   const fieldError = (field: ContactField) => {
     const code = errors[field];
     return code ? (
-      <small id={`cf-${field}-e`} role="alert" className="mono text-pencil-ink text-[12px]/[1.4]">
+      <small id={`cf-${field}-e`} className="mono text-pencil-ink text-[12px]/[1.4]">
         {errorText(code, locale)}
       </small>
     ) : null;
@@ -213,6 +222,7 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
             <input
               ref={nameRef}
               id="cf-name"
+              aria-required="true"
               name="name"
               autoComplete="name"
               value={name}
@@ -229,6 +239,7 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
             </label>
             <input
               id="cf-mail"
+              aria-required="true"
               name="email"
               type="email"
               autoComplete="email"
@@ -248,6 +259,7 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
             <textarea
               ref={messageRef}
               id="cf-msg"
+              aria-required="true"
               name="message"
               rows={5}
               maxLength={LIMITS.messageMax}
@@ -348,10 +360,11 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
             <rect x="3" y="3" width="194" height="74" rx="6" />
             <rect x="9" y="9" width="182" height="62" rx="3" />
           </svg>
-          <b>{CONTACT.stamp.received[locale]}</b>
-          <span>{state.status === 'sent' ? state.ref : null}</span>
+          <b id="cf-stamp-title">{CONTACT.stamp.received[locale]}</b>
+          <span id="cf-stamp-ref">{state.status === 'sent' ? state.ref : null}</span>
           <button
             ref={againRef}
+            aria-describedby="cf-stamp-title cf-stamp-ref"
             type="button"
             onClick={writeAnother}
             className="text-ink mono cursor-pointer border-0 bg-transparent px-3.5 py-[11px] text-[11px]/none font-semibold tracking-[.07em] uppercase shadow-[inset_0_0_0_1px_var(--hair)] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_var(--ink)]"

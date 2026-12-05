@@ -41,7 +41,10 @@ export function buildMail(
 
 function requireEnv(name: 'GMAIL_USER' | 'GMAIL_APP_PASSWORD' | 'ADMIN_EMAIL'): string {
   const v = process.env[name];
-  if (v === undefined || v === '') throw new Error(`${name} is not set`);
+  if (v === undefined || v === '') {
+    // The code tells a missing variable apart from an SMTP failure in the log.
+    throw Object.assign(new Error(`${name} is not set`), { code: 'ENOCONFIG' });
+  }
   return v;
 }
 
@@ -49,13 +52,20 @@ function requireEnv(name: 'GMAIL_USER' | 'GMAIL_APP_PASSWORD' | 'ADMIN_EMAIL'): 
 let transport: Transporter | null = null;
 
 export async function sendContactMail(m: ContactMessage): Promise<void> {
-  if (process.env.CONTACT_DRY_RUN === '1') {
+  // A dry run never applies to production, whatever the variable says.
+  if (process.env.CONTACT_DRY_RUN === '1' && process.env.VERCEL_ENV !== 'production') {
     console.info(`contact dry run: ${buildMail(m, { from: '', to: '' }).subject}`);
     return;
   }
   const user = requireEnv('GMAIL_USER');
   const pass = requireEnv('GMAIL_APP_PASSWORD');
   const to = requireEnv('ADMIN_EMAIL');
-  transport ??= nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
+  transport ??= nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
+  });
   await transport.sendMail(buildMail(m, { from: user, to }));
 }

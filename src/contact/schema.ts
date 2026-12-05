@@ -70,7 +70,8 @@ export function validateContact(
   if (email === '') errors.email = 'email_required';
   else if (email.length > LIMITS.email || !EMAIL.test(email)) errors.email = 'email_invalid';
 
-  const message = text(raw, 'message');
+  // Multipart posts carry textarea line breaks as CRLF; the client counts one character per break.
+  const message = text(raw, 'message').replace(/\r\n?/g, '\n');
   if (message.length < LIMITS.messageMin) errors.message = 'message_short';
   else if (message.length > LIMITS.messageMax) errors.message = 'message_long';
 

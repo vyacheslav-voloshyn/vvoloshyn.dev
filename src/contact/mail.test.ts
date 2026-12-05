@@ -49,11 +49,16 @@ describe('buildMail', () => {
 });
 
 describe('sendContactMail', () => {
-  const saved = { dry: process.env.CONTACT_DRY_RUN, user: process.env.GMAIL_USER };
+  const saved = {
+    dry: process.env.CONTACT_DRY_RUN,
+    user: process.env.GMAIL_USER,
+    vercel: process.env.VERCEL_ENV,
+  };
   afterEach(() => {
     for (const [key, v] of [
       ['CONTACT_DRY_RUN', saved.dry],
       ['GMAIL_USER', saved.user],
+      ['VERCEL_ENV', saved.vercel],
     ] as const) {
       if (v === undefined) delete process.env[key];
       else process.env[key] = v;
@@ -62,6 +67,19 @@ describe('sendContactMail', () => {
 
   it('rejects when GMAIL_USER is missing', async () => {
     delete process.env.CONTACT_DRY_RUN;
+    delete process.env.GMAIL_USER;
+    await expect(sendContactMail(base)).rejects.toThrow('GMAIL_USER');
+  });
+
+  it('tags a missing variable with the code ENOCONFIG', async () => {
+    delete process.env.CONTACT_DRY_RUN;
+    delete process.env.GMAIL_USER;
+    await expect(sendContactMail(base)).rejects.toMatchObject({ code: 'ENOCONFIG' });
+  });
+
+  it('ignores the dry-run flag in production', async () => {
+    process.env.CONTACT_DRY_RUN = '1';
+    process.env.VERCEL_ENV = 'production';
     delete process.env.GMAIL_USER;
     await expect(sendContactMail(base)).rejects.toThrow('GMAIL_USER');
   });

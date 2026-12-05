@@ -82,3 +82,12 @@
   color: var(--pencil);
   font-weight: 600;
 }
+/* The readout is a light box in the cyanotype theme, where --pencil is too pale on it; this orange reaches 5:1 on it. */
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .read b {
+    color: #b83800;
+  }
+}
+:global(:root[data-theme='dark']) .read b {
+  color: #b83800;
+}

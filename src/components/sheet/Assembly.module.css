@@ -61,8 +61,8 @@
   cursor: pointer;
   font: 600 13px/1 var(--font-mono);
   color: color-mix(in srgb, var(--on-pencil) calc(var(--lit) * 100%), var(--ink));
-  background: color-mix(in srgb, var(--pencil) calc(var(--lit) * 100%), var(--sheet));
-  border: 1.5px solid color-mix(in srgb, var(--pencil) calc(var(--lit) * 100%), var(--ink));
+  background: color-mix(in srgb, var(--pencil-ink) calc(var(--lit) * 100%), var(--sheet));
+  border: 1.5px solid color-mix(in srgb, var(--pencil-ink) calc(var(--lit) * 100%), var(--ink));
   box-shadow: var(--shadow);
   scale: calc(1 + var(--lit) * 0.15);
   transition: --lit 0.2s;

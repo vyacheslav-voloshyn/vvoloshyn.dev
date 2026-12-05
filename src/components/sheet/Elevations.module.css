@@ -147,7 +147,7 @@
   top: -6px;
   translate: 50% -50%;
   padding: 4px 6px;
-  background: var(--pencil);
+  background: var(--pencil-ink);
   color: var(--on-pencil);
   font: 600 11px/1 var(--font-mono);
 }

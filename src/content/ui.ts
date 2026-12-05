@@ -73,8 +73,10 @@ export const UI = {
     live: { en: 'Live', cs: 'Web', ru: 'Онлайн' } satisfies L,
     revisions: { en: 'Revisions', cs: 'Revize', ru: 'Ревизии' } satisfies L,
   },
-  /** Between the two dates of a Path entry, read aloud in place of the arrow. */
-  to: { en: 'to', cs: 'až', ru: 'по' } satisfies L,
+  /** A Path date range read aloud in place of the arrow: "from" + start + "to" + end, or "since" + start when open. */
+  from: { en: '', cs: 'od', ru: 'с' } satisfies L,
+  to: { en: 'to', cs: 'do', ru: 'по' } satisfies L,
+  since: { en: 'since', cs: 'od', ru: 'с' } satisfies L,
   /** Month count for assistive technology, by plural category. */
   months: {
     en: { one: 'month', other: 'months' },

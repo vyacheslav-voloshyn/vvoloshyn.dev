@@ -67,10 +67,14 @@ export function PathChain({ locale }: { locale: Locale }) {
               <span className={styles.pos}>{entry.position[locale]}</span>
               <p className={styles.line}>{entry.line[locale]}</p>
               <span className={styles.yrs}>
-                {entry.from}
-                <span aria-hidden="true"> → </span>
-                <span className="sr-only"> {UI.to[locale]} </span>
-                {entry.to ?? path.now[locale]}
+                <span aria-hidden="true">
+                  {entry.from} → {entry.to ?? path.now[locale]}
+                </span>
+                <span className="sr-only">
+                  {open
+                    ? `${UI.since[locale]} ${entry.from}`
+                    : `${UI.from[locale]} ${entry.from} ${UI.to[locale]} ${entry.to}`.trim()}
+                </span>
               </span>
               {entry.publications ? (
                 <p className={styles.pubs}>{entry.publications.join(' · ')}</p>

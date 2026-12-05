@@ -6,7 +6,7 @@ import { SHELL } from './ui';
 /**
  * Contact section and `/contact` page copy.
  * Placeholders, filled by the component: `counter` {count} {max}; `errors.name_long`,
- * `errors.link_invalid` and `errors.message_long` {max} (from `LIMITS`); `rateLimited` {minutes} {email}; `failed` {email}.
+ * `errors.link_invalid` and `errors.message_long` {max} (from `LIMITS`); `rateLimited` {minutes} {email}; `failed` and `noscript` {email}.
  */
 export const CONTACT = {
   heading: { en: 'Write to me', cs: 'Napište mi', ru: 'Напишите мне' } satisfies L,
@@ -170,6 +170,12 @@ export const CONTACT = {
     en: 'The message was not sent. Write to {email} instead.',
     cs: 'Zprávu se nepodařilo odeslat. Napište mi přímo na {email}.',
     ru: 'Сообщение не отправилось. Напишите мне на {email}.',
+  } satisfies L,
+  /** Shown in place of the status line when scripts are off. */
+  noscript: {
+    en: 'The form needs JavaScript. Write to {email}.',
+    cs: 'Formulář potřebuje JavaScript. Napište mi na {email}.',
+    ru: 'Для формы нужен JavaScript. Напишите мне на {email}.',
   } satisfies L,
   stamp: {
     received: { en: 'Received', cs: 'Přijato', ru: 'Получено' } satisfies L,

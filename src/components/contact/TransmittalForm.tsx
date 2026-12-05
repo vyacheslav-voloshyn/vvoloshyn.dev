@@ -350,7 +350,7 @@ export function TransmittalForm({ locale }: { locale: Locale }) {
           </button>
           <noscript>
             <p className="mono text-ink-2 m-0 text-[12px]/[1.4]">
-              {CONTACT.failed[locale].replace('{email}', SITE.email)}
+              {CONTACT.noscript[locale].replace('{email}', SITE.email)}
             </p>
           </noscript>
           <output

@@ -5,12 +5,18 @@ const PATHS = {
 } as const;
 
 /** Mono labels fall back to another font for arrow glyphs, so arrows are drawn. */
-export function Arrow({ direction }: { direction: keyof typeof PATHS }) {
+export function Arrow({
+  direction,
+  small = false,
+}: {
+  direction: keyof typeof PATHS;
+  small?: boolean;
+}) {
   return (
     <svg
       viewBox="0 0 12 12"
       aria-hidden="true"
-      className="inline-block size-[1em] fill-none stroke-current stroke-[1.5] align-[-0.125em] [stroke-linecap:round] [stroke-linejoin:round]"
+      className={`inline-block ${small ? 'size-[.75em]' : 'size-[1em]'} fill-none stroke-current stroke-[1.5] align-[-0.125em] [stroke-linecap:round] [stroke-linejoin:round]`}
     >
       <path d={PATHS[direction]} />
     </svg>

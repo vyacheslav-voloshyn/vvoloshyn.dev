@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { Arrow } from '@/components/sheet/Arrow';
 import { SectionHead } from '@/components/shell/SectionHead';
 import { HOME } from '@/content/home';
 import { monthsBetween, PATH } from '@/content/path';
@@ -57,7 +58,12 @@ export function PathChain({ locale }: { locale: Locale }) {
               <span className={styles.dim} data-dim>
                 <span aria-hidden="true">
                   {formatMonths(locale, months[i])}
-                  {open ? ' →' : ''}
+                  {open ? (
+                    <>
+                      {' '}
+                      <Arrow direction="right" />
+                    </>
+                  ) : null}
                 </span>
                 <span className="sr-only">
                   {months[i]} {plural(locale, months[i], UI.months[locale])}
@@ -68,7 +74,7 @@ export function PathChain({ locale }: { locale: Locale }) {
               <p className={styles.line}>{entry.line[locale]}</p>
               <span className={styles.yrs}>
                 <span aria-hidden="true">
-                  {entry.from} → {entry.to ?? path.now[locale]}
+                  {entry.from} <Arrow direction="right" /> {entry.to ?? path.now[locale]}
                 </span>
                 <span className="sr-only">
                   {open

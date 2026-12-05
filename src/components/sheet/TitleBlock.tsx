@@ -52,7 +52,7 @@ export function TitleBlock({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
       <Cell label={t.live[locale]}>
         {sheet.live ? (
           <a href={sheet.live.href} target="_blank" rel="noopener">
-            {sheet.live.label} <Arrow direction="up-right" />
+            {sheet.live.label} <Arrow direction="up-right" small />
           </a>
         ) : sheet.status.kind === 'superseded' ? (
           sheet.status.note[locale]

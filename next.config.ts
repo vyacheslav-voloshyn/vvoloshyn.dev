@@ -12,6 +12,11 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
+  outputFileTracingIncludes: {
+    '/[locale]/opengraph-image/[__metadata_id__]': ['./src/seo/og/fonts/*.woff'],
+    '/[locale]/contact/opengraph-image/[__metadata_id__]': ['./src/seo/og/fonts/*.woff'],
+    '/[locale]/work/[slug]/opengraph-image/[__metadata_id__]': ['./src/seo/og/fonts/*.woff'],
+  },
   rewrites: async () => siteRewrites(),
   redirects: async () => siteRedirects(),
   headers: async () => [{ source: '/:path*', headers: SECURITY_HEADERS }],

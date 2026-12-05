@@ -63,6 +63,8 @@ const ROWS = [
     contains: 'vyacheslav.voloshyn@gmail.com',
     production: true,
   },
+  { path: '/ru/opengraph-image/og', status: 200 },
+  { path: '/cs/work/pulmonology/opengraph-image/og', status: 200 },
   { path: '/favicon.ico', status: 200 },
   {
     path: '/sitemap.xml',

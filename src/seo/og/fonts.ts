@@ -17,7 +17,10 @@ export type OgFont = {
   style: 'normal';
 };
 
-/** Literal paths, so the build traces these six files and not the whole font packages. */
+/**
+ * Vendored WOFF files with literal paths, which is what file tracing follows into the function
+ * bundle. The font packages are pnpm symlinks and do not reach it.
+ */
 const FILES: readonly {
   name: OgFont['name'];
   weight: OgFont['weight'];
@@ -30,7 +33,7 @@ const FILES: readonly {
       readFile(
         path.join(
           process.cwd(),
-          'node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-900-normal.woff'
+          'src/seo/og/fonts/sofia-sans-extra-condensed-latin-900-normal.woff'
         )
       ),
   },
@@ -41,7 +44,7 @@ const FILES: readonly {
       readFile(
         path.join(
           process.cwd(),
-          'node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-ext-900-normal.woff'
+          'src/seo/og/fonts/sofia-sans-extra-condensed-latin-ext-900-normal.woff'
         )
       ),
   },
@@ -52,7 +55,7 @@ const FILES: readonly {
       readFile(
         path.join(
           process.cwd(),
-          'node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-cyrillic-900-normal.woff'
+          'src/seo/og/fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff'
         )
       ),
   },
@@ -60,34 +63,19 @@ const FILES: readonly {
     name: 'Mono',
     weight: 400,
     read: () =>
-      readFile(
-        path.join(
-          process.cwd(),
-          'node_modules/@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff'
-        )
-      ),
+      readFile(path.join(process.cwd(), 'src/seo/og/fonts/martian-mono-latin-400-normal.woff')),
   },
   {
     name: 'MonoLatinExt',
     weight: 400,
     read: () =>
-      readFile(
-        path.join(
-          process.cwd(),
-          'node_modules/@fontsource/martian-mono/files/martian-mono-latin-ext-400-normal.woff'
-        )
-      ),
+      readFile(path.join(process.cwd(), 'src/seo/og/fonts/martian-mono-latin-ext-400-normal.woff')),
   },
   {
     name: 'MonoCyrillic',
     weight: 400,
     read: () =>
-      readFile(
-        path.join(
-          process.cwd(),
-          'node_modules/@fontsource/martian-mono/files/martian-mono-cyrillic-400-normal.woff'
-        )
-      ),
+      readFile(path.join(process.cwd(), 'src/seo/og/fonts/martian-mono-cyrillic-400-normal.woff')),
   },
 ];
 

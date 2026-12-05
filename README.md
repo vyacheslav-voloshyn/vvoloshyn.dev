@@ -43,9 +43,11 @@ All copy and project data live in `src/content`.
 - `GMAIL_USER`: Gmail account used to send contact messages
 - `GMAIL_APP_PASSWORD`: app password for that account
 - `ADMIN_EMAIL`: address that receives contact messages
-- `CONTACT_DRY_RUN`: set to `1` to skip sending mail (used by the e2e tests)
+- `CONTACT_DRY_RUN`: set to `1` to log the subject and skip sending mail (used by the e2e tests and local work; never set on Vercel)
 
 ## Contact form
+
+Each message goes to `ADMIN_EMAIL` as one plain-text mail with the visitor's address in `Reply-To`. The visitor gets no copy. The mail transport is created on first send, so the build needs none of the mail variables; a send with one missing fails and the form shows its error state.
 
 The rate limit is a sliding window in the memory of each function instance. It needs no service. It resets on a cold start and is not shared between concurrent instances or regions. A request sent straight to the `*.vercel.app` host can forge `cf-connecting-ip`; the global limiter bounds that. It stops repeated submissions and simple floods, not a distributed one.
 

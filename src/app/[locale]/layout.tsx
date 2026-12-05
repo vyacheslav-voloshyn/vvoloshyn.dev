@@ -1,9 +1,11 @@
-import type { Viewport } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { LOCALES, type Locale } from '@/i18n/locales';
+import { SITE } from '@/content/site';
 import { SHELL } from '@/content/ui';
+import { SITE_URL } from '@/i18n/locales';
 import { Crosshair } from '@/components/shell/Crosshair';
 import { Footer } from '@/components/shell/Footer';
 import { Header } from '@/components/shell/Header';
@@ -19,6 +21,14 @@ export const dynamicParams = false;
 
 /** The sticky header sits under the notch, so the page extends into it. */
 export const viewport: Viewport = { viewportFit: 'cover' };
+
+export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { template: `%s | ${SITE.name[locale]}`, default: SITE.name[locale] },
+  };
+}
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));

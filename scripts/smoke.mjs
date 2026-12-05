@@ -29,6 +29,13 @@ const ROWS = [
     { path: `${p}/contact`, status: 200, contains: 'data-contact-status="idle"' },
   ]),
   ...PREFIXES.flatMap((p) => SLUGS.map((slug) => ({ path: `${p}/work/${slug}`, status: 200 }))),
+  {
+    path: '/cs/work/be-fit-prg',
+    status: 200,
+    contains: 'hreflang="x-default"',
+  },
+  { path: '/cs/work/be-fit-prg', status: 200, contains: 'application/ld+json' },
+  { path: '/ru', status: 200, contains: 'lang="ru"' },
   { path: '/en', status: 308, location: '/' },
   { path: '/en/contact', status: 308, location: '/contact' },
   { path: '/en/work/be-fit-prg', status: 308, location: '/work/be-fit-prg' },

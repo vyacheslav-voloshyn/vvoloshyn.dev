@@ -37,12 +37,15 @@ export const text = Sofia_Sans({
   preload: true,
 });
 
+// Martian Mono is monospaced at 0.70 em per character. The generated fallback is
+// a proportional face, so its labels wrap differently from the real ones; the
+// fallback `VV Mono Fallback` (globals.css) is a 0.60 em monospace scaled to 0.70 em.
 export const mono = Martian_Mono({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
   weight: 'variable',
   display: 'swap',
-  adjustFontFallback: true,
-  fallback: ['ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
+  adjustFontFallback: false,
+  fallback: ['VV Mono Fallback', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
   variable: '--font-mono',
   preload: false,
 });

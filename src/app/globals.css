@@ -97,6 +97,13 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Fallback for Martian Mono: these faces all advance 0.60 em, Martian Mono 0.70 em. */
+@font-face {
+  font-family: 'VV Mono Fallback';
+  src: local('Menlo'), local('DejaVu Sans Mono'), local('Liberation Mono'), local('Courier New');
+  size-adjust: 116.7%;
+}
+
 @layer base {
   html {
     scrollbar-color: var(--ink-2) var(--ground);

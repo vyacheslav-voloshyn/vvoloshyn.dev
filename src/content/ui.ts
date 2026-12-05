@@ -154,6 +154,7 @@ export const UI = {
   },
   /** Elevation captions; the component appends the computed scale. */
   views: {
+    scale: { en: 'Scale', cs: 'Měřítko', ru: 'Масштаб' } satisfies L,
     a: { en: 'View A · desktop', cs: 'Pohled A · počítač', ru: 'Вид A · десктоп' } satisfies L,
     b: { en: 'View B · phone', cs: 'Pohled B · telefon', ru: 'Вид B · телефон' } satisfies L,
     detail: {

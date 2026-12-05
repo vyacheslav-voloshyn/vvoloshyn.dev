@@ -48,7 +48,7 @@ export function ElevationsScene({
     };
     const onKey = (e: KeyboardEvent) => {
       const step = ARROWS[e.key];
-      if (!step) return;
+      if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
       e.preventDefault();
       place(at.x + step[0], at.y + step[1]);
     };
@@ -60,8 +60,9 @@ export function ElevationsScene({
     const update = () => {
       for (const box of boxes) {
         const scale = Number(box.dataset.w) / box.getBoundingClientRect().width;
-        const out = box.closest('figure')?.querySelector('[data-ev="scale"]');
-        if (out && Number.isFinite(scale)) out.textContent = `1 : ${scale.toFixed(1)}`;
+        const out = box.closest('figure')?.querySelector<HTMLElement>('[data-ev="scale"]');
+        if (out && Number.isFinite(scale))
+          out.textContent = ` · ${out.dataset.label} 1 : ${scale.toFixed(1)}`;
       }
     };
     update();

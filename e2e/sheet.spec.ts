@@ -328,24 +328,33 @@ test.describe('elevations', () => {
   const loupe = (page: Page) => page.locator('[data-ev="loupe"]');
   const markerLeft = async (page: Page) => (await marker(page).boundingBox())!.x;
 
-  test('both captions carry the same scale', async ({ page }, info) => {
-    test.skip(
-      info.project.name !== 'desktop',
-      'the phone box has a 150 px floor on narrow screens'
-    );
-    await page.goto(path(SLUG));
-    const scales = page.locator('[data-ev="scale"]');
-    await expect(scales).toHaveCount(2);
-    await expect(scales.first()).toHaveText(/^1 : \d+\.\d$/);
-    const read = async () =>
-      (await scales.allTextContents()).map((t) => parseFloat(t.replace('1 : ', '')));
-    await expect
-      .poll(async () => {
-        const [a, b] = await read();
-        return Math.abs(a - b);
-      })
-      .toBeLessThanOrEqual(0.1);
-  });
+  for (const width of [1440, 800]) {
+    test(`both captions carry the measured scale at ${width} px`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'sets its own viewport');
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path(SLUG, width === 800 ? 'cs' : 'en'));
+      const boxes = page.locator('[data-ev="box"]');
+      const scales = page.locator('[data-ev="scale"]');
+      await expect(scales).toHaveCount(2);
+      await expect
+        .poll(async () => {
+          const [a, b] = await Promise.all(
+            [0, 1].map(async (i) => {
+              const w = (await boxes.nth(i).boundingBox())!.width;
+              const text = await scales.nth(i).textContent();
+              return { measured: Number(await boxes.nth(i).getAttribute('data-w')) / w, text };
+            })
+          );
+          const shown = (m: { text: string | null }) => parseFloat(m.text!.split('1 : ')[1]);
+          return (
+            Math.abs(a.measured - b.measured) <= 0.1 &&
+            Math.abs(shown(a) - a.measured) <= 0.05 &&
+            Math.abs(shown(b) - b.measured) <= 0.05
+          );
+        })
+        .toBe(true);
+    });
+  }
 
   test('the pointer over view A moves the loupe', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'a mouse is needed');
@@ -361,12 +370,19 @@ test.describe('elevations', () => {
     expect(right).not.toBe(left);
   });
 
-  test('the arrow keys move the marker', async ({ page }) => {
+  test('the arrow keys move the marker by 2 percent of view A', async ({ page }) => {
     await page.goto(path(SLUG));
     await viewA(page).focus();
-    const before = await markerLeft(page);
+    const width = (await viewA(page).boundingBox())!.width;
+    const marker0 = await marker(page).boundingBox();
     await page.keyboard.press('ArrowRight');
-    expect(await markerLeft(page)).toBeGreaterThan(before);
+    await expect
+      .poll(async () => ((await marker(page).boundingBox())!.x - marker0!.x) / width)
+      .toBeCloseTo(0.02, 2);
+    await page.keyboard.press('ArrowDown');
+    await expect
+      .poll(async () => (await marker(page).boundingBox())!.y - marker0!.y)
+      .toBeGreaterThan(1);
   });
 
   test('a tap moves the marker and the page still scrolls over it', async ({ page }, info) => {

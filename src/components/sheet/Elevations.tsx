@@ -15,9 +15,7 @@ const CONTENT_MAX = 1248;
 /** Dimension column, view B's gutter and the grid gap, as in Elevations.module.css. */
 const CHROME = 120;
 const PHONE_SHARE = 390 / 1440;
-/** View A's width at the widest layout; the captions start from it and ElevationsScene keeps them current. */
 const REST_A = (CONTENT_MAX - CHROME) / (1 + PHONE_SHARE);
-const REST_SCALE = (1440 / REST_A).toFixed(1);
 
 /** The grid is the viewport less 32 px of gutters, at most 1248 px; view A is the grid less CHROME, divided by 1 + 390/1440. Up to 760 px the grid is one column and view B has a 150 px floor. */
 const SIZES_A = `(min-width: 1312px) ${Math.round(REST_A)}px, (min-width: 761px) calc((100vw - 152px) / ${1 + PHONE_SHARE}), calc(100vw - 70px)`;
@@ -39,7 +37,7 @@ function View({
 }) {
   return (
     <figure className={styles.elv}>
-      <div className={`${styles.dim} ${styles.h}`}>
+      <div className={`${styles.dim} ${styles.h} ${a ? '' : styles.hb}`}>
         <span>{img.width}</span>
       </div>
       <div className={styles.vrow}>
@@ -65,7 +63,7 @@ function View({
             className="object-cover object-top"
           />
           {a ? (
-            <i className={styles.mk} data-ev="marker">
+            <i className={styles.mk} data-ev="marker" aria-hidden="true">
               <b>C</b>
             </i>
           ) : null}
@@ -75,7 +73,8 @@ function View({
         </div>
       </div>
       <figcaption>
-        {caption} · <span data-ev="scale">1 : {REST_SCALE}</span>
+        {caption}
+        <span data-ev="scale" data-label={UI.views.scale[locale]} />
       </figcaption>
     </figure>
   );

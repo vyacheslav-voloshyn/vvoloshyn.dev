@@ -40,7 +40,7 @@ export function TechnicalNote({ sheet, locale }: { sheet: Sheet; locale: Locale 
   );
 }
 
-/** Numbered, because drawing notes are referenced by number. `nested` sits inside a layout's head, under its heading. */
+/** Numbered, because drawing notes are referenced by number. `nested` sits inside a layout section, under the section's heading. */
 export function Notes({
   sheet,
   locale,

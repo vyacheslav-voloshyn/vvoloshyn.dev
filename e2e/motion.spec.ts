@@ -46,6 +46,8 @@ test.describe('crosshair', () => {
   }, info) => {
     test.skip(info.project.name !== 'desktop', 'a mouse is needed');
     await page.goto('/');
+    // The crosshair renders only after hydration and listens from then on; a move before that is lost.
+    await expect(page.locator('[data-xh]')).toBeAttached();
     await page.mouse.move(400, 300);
     await expect(root(page)).toHaveClass(/(^|\s)xh-on(\s|$)/);
     await expect(readout(page)).toHaveText(/X \d{3}\.\d · Y \d{3}\.\d MM/);
@@ -86,14 +88,22 @@ test.describe('smooth scroll', () => {
     test.skip(info.project.name !== 'desktop', 'a mouse is needed');
     await page.goto('/');
     await page.locator('header nav ol a', { hasText: 'A-02' }).click();
+    // The section top lands at scroll-padding-top, or the page ends first and the scroll stops at its maximum.
     await expect
       .poll(async () => {
-        const { top, bottom } = await page.evaluate(() => ({
-          top: document.getElementById('path')!.getBoundingClientRect().top,
-          bottom: document.getElementById('site-header')!.getBoundingClientRect().bottom,
-        }));
-        const gap = top - bottom;
-        return gap >= 0 && gap <= 80;
+        const m = await page.evaluate(() => {
+          const top = document.getElementById('path')!.getBoundingClientRect().top;
+          const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+          return {
+            top,
+            padding,
+            y: window.scrollY,
+            max: document.documentElement.scrollHeight - innerHeight,
+            bottom: document.getElementById('site-header')!.getBoundingClientRect().bottom,
+          };
+        });
+        const target = Math.min(m.max, m.y + m.top - m.padding);
+        return m.top >= m.bottom && Math.abs(m.y - target) <= 2;
       })
       .toBe(true);
   });

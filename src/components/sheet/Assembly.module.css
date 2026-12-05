@@ -96,6 +96,19 @@
   --lit: 1;
 }
 
+/* A tap lights a balloon through focus: some engines drop the hover a tap sets as soon as the page repaints. */
+@media (hover: none) {
+  .as:has(.bl[data-n='1']:focus) :is(.bl, .ln, .row)[data-n='1'],
+  .as:has(.bl[data-n='2']:focus) :is(.bl, .ln, .row)[data-n='2'],
+  .as:has(.bl[data-n='3']:focus) :is(.bl, .ln, .row)[data-n='3'],
+  .as:has(.bl[data-n='4']:focus) :is(.bl, .ln, .row)[data-n='4'],
+  .as:has(.bl[data-n='5']:focus) :is(.bl, .ln, .row)[data-n='5'],
+  .as:has(.bl[data-n='6']:focus) :is(.bl, .ln, .row)[data-n='6'],
+  .as:has(.bl[data-n='7']:focus) :is(.bl, .ln, .row)[data-n='7'] {
+    --lit: 1;
+  }
+}
+
 .side {
   display: grid;
   gap: 28px;

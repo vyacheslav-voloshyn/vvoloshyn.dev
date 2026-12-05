@@ -396,12 +396,18 @@ test.describe('elevations', () => {
     expect(await viewA(page).evaluate((el) => getComputedStyle(el).touchAction)).toBe('auto');
     const cdp = await page.context().newCDPSession(page);
     const scrollBefore = await page.evaluate(() => scrollY);
-    await cdp.send('Input.synthesizeScrollGesture', {
-      x: box.x + box.width / 2,
-      y: box.y + box.height / 2,
-      yDistance: -150,
-      gestureSourceType: 'touch',
-    });
+    // A touch drag sent as raw events: Input.synthesizeScrollGesture does not scroll in Linux headless Chromium.
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let step = 1; step <= 10; step++) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x, y: y - step * 15 }],
+      });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(scrollBefore + 50);
   });
 });

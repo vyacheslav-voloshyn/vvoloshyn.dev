@@ -405,3 +405,88 @@ test.describe('elevations', () => {
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(scrollBefore + 50);
   });
 });
+
+const ASSEMBLY = SHEETS.find((s) => s.slug === 'connect-local')!;
+const PARTS = ASSEMBLY.layout.kind === 'assembly' ? ASSEMBLY.layout.parts : [];
+
+test.describe('assembly', () => {
+  const section = (page: Page, locale: Locale = 'en') =>
+    page.getByRole('region', { name: UI.layouts.assembly.heading[locale] });
+  const balloon = (page: Page, n: number) => section(page).locator(`button[data-n="${n}"]`);
+  const leader = (page: Page, n: number) => section(page).locator(`line[data-n="${n}"]`);
+  const row = (page: Page, n: number) => section(page).locator(`tr[data-n="${n}"]`);
+  const lit = (el: ReturnType<Page['locator']>) =>
+    el.evaluate((node) => getComputedStyle(node).getPropertyValue('--lit').trim());
+  /** The balloon, its leader and its row, as lit flags. */
+  const state = (page: Page, n: number) =>
+    Promise.all([lit(balloon(page, n)), lit(leader(page, n)), lit(row(page, n))]);
+
+  test('the parts table has a row per part and each balloon is named and described', async ({
+    page,
+  }) => {
+    await page.goto(path(ASSEMBLY.slug));
+    await expect(section(page).locator('tbody tr')).toHaveCount(PARTS.length);
+    await expect(section(page).locator('button[data-n]')).toHaveCount(PARTS.length);
+    for (const [i, part] of PARTS.entries()) {
+      const b = balloon(page, i + 1);
+      await expect(b).toHaveAccessibleName(new RegExp(`^${i + 1}\\b.*${part.name.en}`));
+      const id = await b.getAttribute('aria-describedby');
+      expect(await row(page, i + 1).getAttribute('id')).toBe(id);
+    }
+  });
+
+  test('hovering balloon 2 lights it, its leader and row 2; leaving clears them', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto(path(ASSEMBLY.slug));
+    await expect.poll(() => state(page, 2)).toEqual(['0', '0', '0']);
+    await balloon(page, 2).hover();
+    await expect.poll(() => state(page, 2)).toEqual(['1', '1', '1']);
+    expect(await state(page, 1)).toEqual(['0', '0', '0']);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => state(page, 2)).toEqual(['0', '0', '0']);
+  });
+
+  test('hovering row 3 lights balloon 3 and its leader', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto(path(ASSEMBLY.slug));
+    await row(page, 3).hover();
+    await expect.poll(() => state(page, 3)).toEqual(['1', '1', '1']);
+    expect(await state(page, 2)).toEqual(['0', '0', '0']);
+  });
+
+  test('Tab reaches each balloon in turn and focus lights the same three', async ({ page }) => {
+    await page.goto(path(ASSEMBLY.slug));
+    await balloon(page, 1).focus();
+    await page.keyboard.press('Shift+Tab');
+    for (let n = 1; n <= PARTS.length; n++) {
+      await page.keyboard.press('Tab');
+      await expect(balloon(page, n)).toBeFocused();
+      await expect.poll(() => state(page, n)).toEqual(['1', '1', '1']);
+      if (n > 1) expect(await state(page, n - 1)).toEqual(['0', '0', '0']);
+    }
+  });
+
+  test('a tap on a balloon lights it', async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile', 'touch only');
+    await page.goto(path(ASSEMBLY.slug));
+    await balloon(page, 2).scrollIntoViewIfNeeded();
+    await balloon(page, 2).tap();
+    await expect.poll(() => state(page, 2)).toEqual(['1', '1', '1']);
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('the figure, balloons and the parts table are visible', async ({ page }) => {
+      await page.goto(path(ASSEMBLY.slug));
+      await expect(section(page).locator('img').first()).toBeVisible();
+      for (const [i, part] of PARTS.entries()) {
+        await expect(balloon(page, i + 1)).toBeVisible();
+        await expect(row(page, i + 1)).toBeVisible();
+        await expect(row(page, i + 1)).toContainText(part.name.en);
+      }
+    });
+  });
+});

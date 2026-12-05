@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/locales';
 import styles from './Elevations.module.css';
 import { ElevationsScene } from './ElevationsScene';
 import { Notes } from './Notes';
+import { SectionHead } from './SectionHead';
 
 type ElevationsLayout = Extract<Sheet['layout'], { kind: 'elevations' }>;
 
@@ -100,12 +101,7 @@ export function Elevations({
   );
   return (
     <ElevationsScene detail={layout.detail}>
-      <div className={styles.head}>
-        <h2 id="layout" className="disp">
-          {UI.layouts.elevations.heading[locale]}
-        </h2>
-        <p>{description}</p>
-      </div>
+      <SectionHead title={UI.layouts.elevations.heading[locale]} description={description} />
       <div className={styles.grid}>
         <View a img={layout.desktop} caption={UI.views.a[locale]} sizes={SIZES_A} locale={locale} />
         <View img={layout.phone} caption={UI.views.b[locale]} sizes={SIZES_B} locale={locale} />

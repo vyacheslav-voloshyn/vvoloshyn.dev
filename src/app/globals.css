@@ -205,3 +205,25 @@
 @utility face-display {
   font-family: var(--font-display);
 }
+
+/* View transitions: the sheet title morphs between the register row and the
+   sheet H1 (the class comes from <ViewTransition share>); the rest of the page
+   cross-fades. The overlay never takes pointer events. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+::view-transition-group(.sheet-title) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='force']) ::view-transition-group(*),
+  html:not([data-motion='force']) ::view-transition-old(*),
+  html:not([data-motion='force']) ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}

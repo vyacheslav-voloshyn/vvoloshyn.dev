@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -29,9 +30,11 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
           {sheet.no} / A-01.{SHEETS.length} · {UI.layouts[sheet.layout.kind].crumb[locale]}
         </span>
       </nav>
-      <h1 className="disp w-fit max-w-full pt-[22px] pb-[26px] text-[clamp(3rem,10vw,6rem)]">
-        {sheet.title[locale]}
-      </h1>
+      <ViewTransition name={`sheet-title-${sheet.slug}`} share="sheet-title" default="none">
+        <h1 className="disp w-fit max-w-full pt-[22px] pb-[26px] text-[clamp(3rem,10vw,6rem)]">
+          {sheet.title[locale]}
+        </h1>
+      </ViewTransition>
       <RevisionCanvas superseded={superseded !== null} locale={locale}>
         <header className="border-ink mono flex justify-between gap-3 border-b px-3 py-[9px] text-[11px]/none font-semibold tracking-[.05em]">
           <span>

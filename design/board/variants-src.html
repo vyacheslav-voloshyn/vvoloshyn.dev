@@ -1,0 +1,529 @@
+<title>Пересборка vvoloshyn.dev</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@400;600&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column for the brief, full-width frames for the comps. Chrome stays quiet; the comps carry the world. */
+@property --gap { syntax: "<length>"; inherits: true; initial-value: 40px; }
+:root {
+  --bg: #f3f4f2; --surface: #ffffff; --fg: #16191c; --muted: #5c6369; --line: #d6dad8; --accent: #ff4f00;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --film: #eef1f0; --ink: #14181b; --pencil: #ff4f00; --cyan-ground: #123f73; --cyan-line: #e6eefb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #111416; --surface: #181c1f; --fg: #e9ecea; --muted: #9aa3a8; --line: #2b3135; --accent: #ff6a26; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #111416; --surface: #181c1f; --fg: #e9ecea; --muted: #9aa3a8; --line: #2b3135; --accent: #ff6a26; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 64px; }
+.col { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; font-stretch: 70%; line-height: .95; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 750; font-stretch: 78%; line-height: 1.05; }
+h3 { font-size: 1.2rem; font-weight: 700; font-stretch: 88%; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.eyebrow { font: 600 11px/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 62ch; }
+section { display: grid; gap: 24px; }
+.stack { display: grid; gap: 12px; }
+
+.notice { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 14px 18px; border: 2px solid var(--accent); background: var(--surface); }
+.notice p { flex: 1 1 320px; min-width: 0; }
+.btn { font: 600 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; background: var(--fg); color: var(--bg); border: 0; padding: 10px 12px; cursor: pointer; }
+.btn.ghost { background: none; color: var(--fg); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--fg); }
+
+.system { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.system div { background: var(--surface); padding: 16px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.system b { font-family: var(--f-display); font-stretch: 85%; font-size: 1.05rem; }
+.system span { color: var(--muted); font-size: .94rem; }
+.swatches { display: flex; gap: 6px; }
+.swatches i { width: 22px; height: 22px; border: 1px solid var(--line); display: block; }
+
+.variant { display: grid; gap: 18px; padding-top: 26px; border-top: 2px solid var(--fg); }
+.v-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+.v-head .no { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; color: var(--muted); }
+.kicker { font: 600 11px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 8px; background: var(--fg); color: var(--bg); }
+.frame { border: 1px solid var(--line); background: var(--surface); }
+.frame-bar { display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font: 400 11px/1 var(--f-mono); color: var(--muted); }
+.frame-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: block; }
+.frame-bar span { margin-left: 8px; flex: 1; }
+.frame-bar button { font: 600 10px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; background: none; border: 1px solid var(--line); color: var(--fg); padding: 5px 7px; cursor: pointer; }
+.mock { container-type: inline-size; aspect-ratio: 16 / 10; position: relative; overflow: hidden; max-width: 100%; user-select: none; }
+.mock * { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 32px; margin: 0; }
+.fact { display: grid; gap: 2px; min-width: 0; }
+.fact dt { font: 600 11px/1.4 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fact dd { margin: 0; }
+.fact.new { border-left: 3px solid var(--accent); padding-left: 12px; }
+.fact.risk dd { color: var(--muted); }
+
+/* shared comp material */
+.paper { background-color: var(--film); color: var(--ink);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(#14181b14 1px, transparent 1px), linear-gradient(90deg, #14181b14 1px, transparent 1px),
+    linear-gradient(#14181b08 1px, transparent 1px), linear-gradient(90deg, #14181b08 1px, transparent 1px);
+  background-size: 160px 160px, 8cqw 8cqw, 8cqw 8cqw, 1.6cqw 1.6cqw, 1.6cqw 1.6cqw; }
+.mono { font-family: "Martian Mono", monospace; }
+.cnav { position: absolute; top: 2.8cqw; left: 4cqw; right: 4cqw; display: flex; justify-content: space-between; gap: 2cqw; font: 400 max(7px, 1.1cqw)/1 "Martian Mono", monospace; letter-spacing: .04em; z-index: 3; }
+.cnav ol { list-style: none; padding: 0; display: flex; gap: 2.4cqw; }
+.cnav b { color: var(--pencil); font-weight: 600; }
+.cnav li.on { color: var(--pencil); }
+.disp { font-family: "Archivo", sans-serif; font-weight: 850; font-stretch: 62%; text-transform: uppercase; line-height: .84; letter-spacing: -.005em; }
+.tb { position: absolute; display: grid; grid-template-columns: auto auto; border: 1.5px solid var(--ink); font: 400 max(6px, .9cqw)/1.25 "Martian Mono", monospace; background: var(--film); }
+.tb div { padding: .55cqw .85cqw; border: .5px solid var(--ink); }
+.tb .t { grid-column: span 2; font: 800 max(8px, 1.5cqw)/1 "Archivo", sans-serif; font-stretch: 70%; text-transform: uppercase; }
+svg.ov { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ln { stroke: var(--ink); stroke-width: .12; fill: none; vector-effect: non-scaling-stroke; }
+.ln.r { stroke: var(--pencil); }
+.ln.thick { stroke-width: 1.5; }
+.ln.thin { stroke-width: 1; }
+.lb { font: 400 1px "Martian Mono", monospace; fill: var(--ink); letter-spacing: .02px; }
+.lb.r { fill: var(--pencil); font-weight: 600; }
+
+/* entrance choreography: only while .play is set, so the resting state is always the finished drawing */
+.play .draw { stroke-dasharray: 1; animation: draw 1.1s cubic-bezier(.65,0,.35,1) both; }
+.play .fade { animation: fade .45s ease-out both; }
+.play .wipe { animation: wipe .9s cubic-bezier(.7,0,.2,1) both; }
+.play .rise { animation: rise .7s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rise { from { opacity: 0; translate: 0 3cqw; } }
+
+/* ===== V1 film ===== */
+.v1 { cursor: crosshair; }
+.v1 .h { position: absolute; left: 4cqw; top: 16.5cqw; font-size: 11.6cqw; }
+.v1 .h em { font-style: normal; color: var(--pencil); }
+.v1 .sub { position: absolute; left: 4cqw; top: 50.5cqw; font: 400 max(7px, 1.2cqw)/1.5 "Martian Mono", monospace; max-width: 44cqw; }
+.v1 .sheet { position: absolute; left: 54cqw; top: 9cqw; width: 38cqw; background: #fff; border: 1.5px solid var(--ink); box-shadow: .7cqw .7cqw 0 #14181b1f; }
+.v1 .sheet header { display: flex; justify-content: space-between; padding: .7cqw .9cqw; font: 600 max(6px, .9cqw)/1 "Martian Mono", monospace; border-bottom: 1px solid var(--ink); }
+.v1 .sheet img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; filter: grayscale(.35) contrast(1.05); }
+.v1 .sheet footer { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); font: 400 max(6px, .82cqw)/1.3 "Martian Mono", monospace; }
+.v1 .sheet footer div { padding: .6cqw .9cqw; border-right: 1px solid var(--ink); }
+.v1 .sheet footer div:last-child { border: 0; }
+.v1 .tb { right: 4cqw; bottom: 3.2cqw; }
+.xh { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.xh .x, .xh .y { position: absolute; background: var(--pencil); opacity: .85; }
+.xh .x { left: 0; right: 0; height: 1px; top: var(--cy, 50%); }
+.xh .y { top: 0; bottom: 0; width: 1px; left: var(--cx, 50%); }
+.xh .read { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); translate: 1cqw 1cqw; background: var(--pencil); color: #fff; font: 600 max(6px, .9cqw)/1 "Martian Mono", monospace; padding: .5cqw .7cqw; white-space: nowrap; }
+.xh .ring { position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: 2.4cqw; height: 2.4cqw; translate: -50% -50%; border: 1px solid var(--pencil); border-radius: 50%; }
+
+/* ===== V2 cyanotype ===== */
+.v2 { background-color: var(--cyan-ground); color: var(--cyan-line);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(120% 90% at 30% 20%, #1a5394 0%, transparent 60%),
+    linear-gradient(#e6eefb12 1px, transparent 1px), linear-gradient(90deg, #e6eefb12 1px, transparent 1px);
+  background-size: 200px 200px, 100% 100%, 8cqw 8cqw, 8cqw 8cqw; }
+.v2 .cnav b { color: #fff; }
+.v2 svg.word { position: absolute; left: 3cqw; top: 8cqw; width: 94cqw; height: 22cqw; overflow: visible; }
+.v2 svg.word text { font-family: "Archivo", sans-serif; font-weight: 850; font-stretch: 62%; font-size: 21px; letter-spacing: -.1px; fill: #e6eefb; fill-opacity: 0; stroke: #e6eefb; stroke-width: .12; }
+.play .v2 svg.word text, .v2.play svg.word text { stroke-dasharray: 60; animation: v2-ink 2.2s cubic-bezier(.65,0,.35,1) both; }
+@keyframes v2-ink { 0% { stroke-dashoffset: 60; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 0; } }
+.v2 .hatch { position: absolute; left: 3cqw; top: 8cqw; width: 94cqw; height: 22cqw; }
+.v2 .sub { position: absolute; left: 4cqw; top: 32cqw; font: 400 max(7px, 1.2cqw)/1.5 "Martian Mono", monospace; max-width: 50cqw; }
+.v2 .sub b { color: #fff; font-weight: 600; }
+.v2 .strip { position: absolute; left: 4cqw; right: 4cqw; bottom: 4cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
+.v2 figure { margin: 0; display: grid; gap: .8cqw; cursor: pointer; }
+.v2 .print { position: relative; aspect-ratio: 16 / 10; border: 1px solid #e6eefb88; overflow: hidden; background: var(--cyan-ground); }
+.v2 .print img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: grayscale(1) invert(1) contrast(1.6) brightness(.95); mix-blend-mode: screen; opacity: .8; transition: filter 1.1s ease, opacity 1.1s ease; }
+.v2 figure.dev .print img, .v2 figure:hover .print img { filter: none; mix-blend-mode: normal; opacity: 1; }
+.v2 figcaption { display: flex; justify-content: space-between; font: 400 max(6px, .9cqw)/1 "Martian Mono", monospace; }
+.v2 figure.dev figcaption span:last-child, .v2 figure:hover figcaption span:last-child { color: #fff; }
+
+/* ===== V3 exploded ===== */
+.v3 .h { position: absolute; left: 4cqw; top: 13cqw; font-size: 8.4cqw; }
+.v3 .h em { font-style: normal; color: var(--pencil); }
+.v3 .eb { position: absolute; left: 4cqw; top: 9.5cqw; font: 600 max(6px, .95cqw)/1 "Martian Mono", monospace; letter-spacing: .06em; }
+.v3 .tabs { position: absolute; left: 4cqw; top: 42cqw; display: flex; gap: .8cqw; flex-wrap: wrap; max-width: 40cqw; z-index: 3; }
+.v3 .tabs button { font: 600 max(7px, 1cqw)/1 "Martian Mono", monospace; letter-spacing: .03em; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: .8cqw 1.1cqw; cursor: pointer; }
+.v3 .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--film); }
+.v3 .note { position: absolute; left: 4cqw; top: 48.5cqw; font: 400 max(6px, .95cqw)/1.5 "Martian Mono", monospace; max-width: 38cqw; }
+.v3 .scene { position: absolute; left: 44cqw; top: 6cqw; width: 34cqw; height: 54cqw; --gap: 5.2cqw; transition: --gap .8s cubic-bezier(.2,.8,.2,1); }
+.v3 .scene:hover { --gap: 7.4cqw; }
+.play .v3 .scene, .v3.play .scene { animation: explode 1.4s cubic-bezier(.2,.8,.2,1) .3s both; }
+@keyframes explode { from { --gap: .25cqw; } }
+.v3 .iso { position: absolute; left: 4cqw; top: 31cqw; width: 26cqw; height: 17cqw; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-42deg); }
+.v3 .plate { position: absolute; inset: 0; transform: translateZ(calc(var(--i) * var(--gap))); border: 1.5px solid var(--ink); background: #eef1f0e6; }
+.v3 .plate.p0 { background: #eef1f0f0 repeating-linear-gradient(0deg, #14181b30 0 1px, transparent 1px 1.6cqw); }
+.v3 .plate.p1 { background: #eef1f0e6 repeating-linear-gradient(45deg, #14181b2a 0 1px, transparent 1px 1cqw); }
+.v3 .plate.p2 { background:
+    linear-gradient(var(--ink), var(--ink)) 8% 12% / 40% 8% no-repeat,
+    linear-gradient(#14181b40, #14181b40) 8% 30% / 84% 5% no-repeat,
+    linear-gradient(#14181b40, #14181b40) 8% 42% / 70% 5% no-repeat,
+    linear-gradient(transparent, transparent) , #f6f8f7e6; outline: 1px dashed #14181b55; outline-offset: -1.2cqw; }
+.v3 .plate.p3 { background: #fff; border-color: var(--pencil); border-width: 2px; overflow: hidden; }
+.v3 .plate.p3 img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.v3 .labels { position: absolute; inset: 0; pointer-events: none; }
+.v3 .lab { position: absolute; font: 400 max(6px, .92cqw)/1.25 "Martian Mono", monospace; white-space: nowrap; translate: 0 -50%; }
+.v3 .lab b { display: block; font: 800 max(8px, 1.5cqw)/1 "Archivo", sans-serif; font-stretch: 70%; text-transform: uppercase; }
+.v3 .lab.top b { color: var(--pencil); }
+.v3 svg.lead { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.v3 svg.lead path { stroke: var(--ink); stroke-width: 1; fill: none; }
+.v3 svg.lead path.top { stroke: var(--pencil); }
+.v3 svg.lead circle { fill: var(--ink); }
+.v3 svg.lead circle.top { fill: var(--pencil); }
+
+/* ===== V4 register ===== */
+.v4 .head { position: absolute; left: 4cqw; right: 4cqw; top: 2.8cqw; display: flex; justify-content: space-between; font: 400 max(7px, 1.1cqw)/1 "Martian Mono", monospace; letter-spacing: .04em; }
+.v4 .head b { color: var(--pencil); font-weight: 600; }
+.v4 .big { position: absolute; left: 4cqw; top: 7.5cqw; font-size: 6.2cqw; }
+.v4 .big em { font-style: normal; color: var(--pencil); }
+.v4 table { color: var(--ink); position: absolute; left: 4cqw; right: 4cqw; top: 21cqw; width: 92cqw; border-collapse: collapse; }
+.v4 th { font: 600 max(6px, .85cqw)/1 "Martian Mono", monospace; letter-spacing: .06em; text-align: left; padding: 0 0 .8cqw; border-bottom: 1.5px solid var(--ink); text-transform: uppercase; }
+.v4 td { padding: .55cqw 0; border-bottom: 1px solid #14181b40; vertical-align: baseline; font: 400 max(6px, .95cqw)/1 "Martian Mono", monospace; transition: color .2s; }
+.v4 td.t { font: 850 4.1cqw/1 "Archivo", sans-serif; font-stretch: 62%; text-transform: uppercase; }
+.v4 td.n { width: 8cqw; }
+.v4 tr { cursor: pointer; }
+.v4 tr.on td { color: var(--pencil); }
+.v4 tr.on td.t { padding-left: 1.2cqw; }
+.v4 td.t { transition: padding .35s cubic-bezier(.2,.8,.2,1), color .2s; }
+.v4 .pv { position: absolute; left: 0; top: 0; width: 26cqw; background: #fff; border: 1.5px solid var(--ink); box-shadow: .7cqw .7cqw 0 #14181b26; pointer-events: none; z-index: 5; translate: var(--px, 64cqw) var(--py, 18cqw); transition: translate .35s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.v4 .pv header { display: flex; justify-content: space-between; padding: .6cqw .8cqw; font: 600 max(6px, .85cqw)/1 "Martian Mono", monospace; border-bottom: 1px solid var(--ink); }
+.v4 .pv img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.play .v4 tbody tr, .v4.play tbody tr { animation: wipe .7s cubic-bezier(.7,0,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force-motion) .mock *, html:not(.force-motion) .mock { animation: none !important; transition: none !important; }
+}
+
+details { border-top: 1px solid var(--line); padding-top: 14px; }
+summary { cursor: pointer; font-family: var(--f-display); font-weight: 700; font-stretch: 85%; font-size: 1.15rem; }
+details > div { padding-top: 16px; display: grid; gap: 14px; }
+table.plain { border-collapse: collapse; width: 100%; font-size: .94rem; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table.plain th, table.plain td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.plain th { font: 600 11px/1.4 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+ul.clean { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+ul.clean li { padding-left: 18px; position: relative; }
+ul.clean li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--accent); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 40px; }
+.qs { display: grid; gap: 12px; }
+.qs div { display: grid; gap: 4px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); }
+.qs span { color: var(--muted); font-size: .95rem; }
+footer { color: var(--muted); font-size: .9rem; }
+</style>
+
+<div class="wrap">
+
+<header class="stack col">
+  <p class="eyebrow">vvoloshyn.dev · пересборка · направление «Комплект чертежей»</p>
+  <h1>Комплект чертежей: четыре варианта</h1>
+  <p class="lede">Все четыре варианта живут в одном мире: миллиметровка, размерные линии, выноски, штамп и один оранжевый карандаш правки. Различаются они главным экраном и фирменным взаимодействием. Каждый макет живой: анимация запускается, когда макет появляется на экране, а курсором можно водить, наводить и кликать.</p>
+</header>
+
+<div class="notice" id="rm" hidden>
+  <p>В системе включено «Уменьшение движения» (macOS: Универсальный доступ → Дисплей). Из-за этого анимации на странице выключены. Будущий сайт тоже будет уважать эту настройку.</p>
+  <button class="btn" type="button" id="force">Всё равно показать анимацию</button>
+</div>
+
+<section>
+  <p class="eyebrow">Общая система для всех вариантов</p>
+  <div class="system">
+    <div><b>Материал</b><span>Светлая тема как чертёжная плёнка с зерном. Тёмная тема как синька (вариант 2 показывает её в полную силу).</span><span class="swatches"><i style="background:#eef1f0"></i><i style="background:#14181b"></i><i style="background:#ff4f00"></i><i style="background:#123f73"></i></span></div>
+    <div><b>Оранжевый карандаш</b><span>Один акцент с одним смыслом: «сделано и работает». Им выделены продакшн, активный пункт и курсор.</span></div>
+    <div><b>Шрифты</b><span>Archivo в узкой ширине для заголовков на весь экран. Martian Mono для подписей, размеров и штампа.</span></div>
+    <div><b>Навигация как опись листов</b><span>A-01 Work, A-02 Path, A-03 Contact. Каждый проект оформлен листом со штампом: клиент, стек, ссылка на живой сайт.</span></div>
+    <div><b>Движение по логике пера</b><span>Линии чертятся из точки в точку с разгоном и торможением. Нет fade-up на всём подряд.</span></div>
+  </div>
+</section>
+
+<!-- ============ V1 ============ -->
+<article class="variant">
+  <div class="v-head"><h2>Плёнка и визир</h2><span class="kicker">Улучшенный базовый</span></div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>vvoloshyn.dev</span><button type="button" data-replay>Повторить</button></div>
+    <div class="mock paper v1" id="m1">
+      <div class="cnav"><span><b>VV</b> · SHEET 00 / INDEX</span><ol><li class="on">A-01 Work</li><li>A-02 Path</li><li>A-03 Contact</li><li>EN · CS · RU</li></ol></div>
+      <p class="h disp wipe" style="animation-delay:.25s">Builds<br>the whole<br><em>thing.</em></p>
+      <p class="sub fade" style="animation-delay:1.1s">Fullstack developer in Prague. From raw data to the interface to production, since 2019.</p>
+      <div class="sheet rise" style="animation-delay:.7s">
+        <header><span>A-01.1 · be-fit-prg.cz</span><span>REV C</span></header>
+        <img src="IMG_be-fit-prg" alt="be-fit-prg.cz homepage">
+        <footer><div>CLIENT<br>Personal trainer</div><div>STACK<br>TanStack Start</div><div>LANG<br>RU · CS</div></footer>
+      </div>
+      <svg class="ov" viewBox="0 0 100 62.5" aria-hidden="true">
+        <path class="ln thin draw" pathLength="1" style="animation-delay:.1s" d="M4 13 H50 M4 12 V14 M15.5 12.4 V13.6 M27 12.4 V13.6 M38.5 12.4 V13.6 M50 12 V14"/>
+        <text class="lb fade" style="animation-delay:.6s" x="6" y="11.6">DATA</text>
+        <text class="lb fade" style="animation-delay:.7s" x="17.5" y="11.6">IDEA</text>
+        <text class="lb fade" style="animation-delay:.8s" x="29" y="11.6">INTERFACE</text>
+        <text class="lb r fade" style="animation-delay:.9s" x="40.2" y="11.6">PRODUCTION</text>
+        <path class="ln r thin draw" pathLength="1" style="animation-delay:1.3s" d="M62 24 V46 H66"/>
+        <circle class="fade" style="animation-delay:1.3s" cx="62" cy="24" r=".5" fill="#ff4f00"/>
+        <text class="lb r fade" style="animation-delay:1.8s" x="67" y="46.4">FREE-SLOT PICKER</text>
+        <path class="ln thin draw" pathLength="1" style="animation-delay:1.45s" d="M78 28 V50.5 H82"/>
+        <circle class="fade" style="animation-delay:1.45s" cx="78" cy="28" r=".45" fill="#14181b"/>
+        <text class="lb fade" style="animation-delay:1.9s" x="54" y="50.9">TELEGRAM REMINDERS ·</text>
+        <path class="ln thin draw" pathLength="1" style="animation-delay:1.6s" d="M54 39.5 H92 M54 38.8 V40.2 M92 38.8 V40.2"/>
+        <text class="lb fade" style="animation-delay:2s" x="69" y="38.6">380 MM</text>
+      </svg>
+      <div class="tb fade" style="animation-delay:1.6s"><div class="t">Vyacheslav Voloshyn</div><div>Prague</div><div>Rev. 2026-12</div><div>Scale 1:1</div><div>Sheet 00 / 03</div></div>
+      <div class="xh" aria-hidden="true"><i class="x"></i><i class="y"></i><i class="ring"></i><span class="read">X 000.0 · Y 000.0</span></div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div class="fact new"><dt>Что добавил</dt><dd>Настоящий проект на листе, со скриншотом и штампом. Выноски указывают на то, что реально сделано: выбор свободных слотов, напоминания в Telegram.</dd></div>
+    <div class="fact new"><dt>Фирменное взаимодействие</dt><dd>Курсор превращается в визир: красное перекрестие и координаты в миллиметрах. Если мышь не трогать, визир сам «обмеряет» лист от выноски к выноске.</dd></div>
+    <div class="fact new"><dt>Загрузка</dt><dd>Сначала чертится размерная цепочка, потом заголовок выезжает как из плоттера, затем ложится лист и тянутся выноски. Всё укладывается в 2 секунды.</dd></div>
+    <div class="fact risk"><dt>Риск</dt><dd>Визир на телефоне не работает. Там его заменяет автоматический обмер при скролле.</dd></div>
+  </dl>
+</article>
+
+<!-- ============ V2 ============ -->
+<article class="variant">
+  <div class="v-head"><h2>Синька</h2><span class="v-head no">тёмный мир</span></div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>vvoloshyn.dev</span><button type="button" data-replay>Повторить</button></div>
+    <div class="mock v2" id="m2">
+      <div class="cnav"><span><b>VV</b> · CYANOTYPE · SHEET 01</span><ol><li>A-01 Work</li><li>A-02 Path</li><li>A-03 Contact</li></ol></div>
+      <svg class="hatch fade" style="animation-delay:1.6s" viewBox="0 0 94 22" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hp" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V1.2" stroke="#e6eefb" stroke-width=".18" opacity=".55"/></pattern></defs></svg>
+      <svg class="word" viewBox="0 0 94 22" aria-label="Voloshyn"><defs><clipPath id="cw"><text x="0" y="19.5" style="font:850 21px Archivo, sans-serif;font-stretch:62%;letter-spacing:-.1px">VOLOSHYN</text></clipPath></defs><rect width="94" height="22" fill="url(#hp)" clip-path="url(#cw)" class="fade" style="animation-delay:1.7s"/><text x="0" y="19.5">VOLOSHYN</text></svg>
+      <p class="sub fade" style="animation-delay:1.2s"><b>Vyacheslav.</b> Fullstack developer, Prague. Draws it, builds it, ships it. Hover a print to develop it.</p>
+      <div class="strip">
+        <figure class="rise" style="animation-delay:1s"><div class="print"><img src="IMG_pulmonology" alt="Pulmonology.cz"></div><figcaption><span>A-01.2</span><span>PULMONOLOGY.CZ</span></figcaption></figure>
+        <figure class="rise" style="animation-delay:1.15s"><div class="print"><img src="IMG_pujdu" alt="Pujdu.cz"></div><figcaption><span>A-01.4</span><span>PUJDU.CZ</span></figcaption></figure>
+        <figure class="rise" style="animation-delay:1.3s"><div class="print"><img src="IMG_elections" alt="Election results infographics"></div><figcaption><span>A-01.6</span><span>ELECTIONS 2021</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div class="fact"><dt>Мир</dt><dd>Цианотипия: берлинская лазурь, белые линии, бумажное зерно. Это тёмная тема всего сайта, но её можно сделать и главной.</dd></div>
+    <div class="fact new"><dt>Фирменное взаимодействие</dt><dd>Проекты лежат как синие отпечатки. При наведении отпечаток «проявляется» в настоящий цветной скриншот. Без мыши проявляются по очереди.</dd></div>
+    <div class="fact"><dt>Загрузка</dt><dd>Фамилия обводится контуром, как тушью по кальке, затем заполняется штриховкой.</dd></div>
+    <div class="fact risk"><dt>Риск</dt><dd>Синий фон легко превращается в костюм «blueprint». Держится на зерне, точной штриховке и том, что отпечатки несут настоящие проекты.</dd></div>
+  </dl>
+</article>
+
+<!-- ============ V3 ============ -->
+<article class="variant">
+  <div class="v-head"><h2>Разнесённый вид</h2><span class="v-head no">вся цепочка в одном чертеже</span></div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>vvoloshyn.dev</span><button type="button" data-replay>Повторить</button></div>
+    <div class="mock paper v3" id="m3">
+      <div class="cnav"><span><b>VV</b> · SHEET 02 / EXPLODED VIEW</span><ol><li class="on">A-01 Work</li><li>A-02 Path</li><li>A-03 Contact</li></ol></div>
+      <p class="eb fade">A-01 · ONE PRODUCT, TAKEN APART</p>
+      <p class="h disp wipe" style="animation-delay:.2s">Every layer.<br>One pair<br>of <em>hands.</em></p>
+      <div class="tabs fade" style="animation-delay:.9s" role="group" aria-label="Project">
+        <button type="button" aria-pressed="true" data-p="befit">be-fit-prg.cz</button>
+        <button type="button" aria-pressed="false" data-p="elections">Elections 2021</button>
+        <button type="button" aria-pressed="false" data-p="pujdu">Pujdu.cz</button>
+      </div>
+      <p class="note fade" style="animation-delay:1.1s">Click a project to swap the drawing. Hover the stack to pull the layers apart.</p>
+      <div class="scene">
+        <div class="iso">
+          <div class="plate p0" style="--i:0"></div>
+          <div class="plate p1" style="--i:1"></div>
+          <div class="plate p2" style="--i:2"></div>
+          <div class="plate p3" style="--i:3"><img id="m3img" src="IMG_be-fit-prg" alt="Project screenshot"></div>
+        </div>
+      </div>
+      <svg class="lead" aria-hidden="true"></svg>
+      <div class="labels">
+        <div class="lab top" data-l="3"><b>Production</b><span></span></div>
+        <div class="lab" data-l="2"><b>Interface</b><span></span></div>
+        <div class="lab" data-l="1"><b>API</b><span></span></div>
+        <div class="lab" data-l="0"><b>Data</b><span></span></div>
+      </div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div class="fact"><dt>Идея</dt><dd>Каждый проект показан как изометрический разнесённый вид: данные, API, интерфейс, продакшн. Это прямое изображение «вся цепочка в одних руках».</dd></div>
+    <div class="fact new"><dt>Фирменное взаимодействие</dt><dd>Слои раздвигаются при наведении и при скролле. Переключение проекта перерисовывает выноски, а стек подписан настоящими технологиями из проекта.</dd></div>
+    <div class="fact"><dt>Где использовать</dt><dd>Как главный экран или как шаблон страницы каждого проекта в разделе Work.</dd></div>
+    <div class="fact risk"><dt>Риск</dt><dd>Технически самый сложный вариант: 3D-трансформации, выноски, считаемые на лету. Для клиента нужен короткий текст, иначе схема читается как абстракция.</dd></div>
+  </dl>
+</article>
+
+<!-- ============ V4 ============ -->
+<article class="variant">
+  <div class="v-head"><h2>Реестр листов</h2><span class="v-head no">типографика на первом месте</span></div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>vvoloshyn.dev</span><button type="button" data-replay>Повторить</button></div>
+    <div class="mock paper v4" id="m4">
+      <div class="head"><span><b>VV</b> · DRAWING REGISTER · PRAGUE</span><span>6 SHEETS · REV 2026-12</span></div>
+      <p class="big disp wipe" style="animation-delay:.1s">Vyacheslav Voloshyn <em>/</em> built &amp; shipped</p>
+      <table>
+        <thead><tr><th>No.</th><th>Title</th><th>Kind</th><th>Stack</th></tr></thead>
+        <tbody>
+          <tr data-img="IMG_be-fit-prg" data-no="A-01.1" style="animation-delay:.3s"><td class="n">A-01.1</td><td class="t">be-fit-prg.cz</td><td>Booking</td><td>TanStack Start · Postgres</td></tr>
+          <tr data-img="IMG_pulmonology" data-no="A-01.2" style="animation-delay:.38s"><td class="n">A-01.2</td><td class="t">Pulmonology.cz</td><td>Clinic</td><td>Next.js · i18n</td></tr>
+          <tr data-img="IMG_movecleanmafia" data-no="A-01.3" style="animation-delay:.46s"><td class="n">A-01.3</td><td class="t">MoveCleanMafia.cz</td><td>Services</td><td>Next.js · Firebase</td></tr>
+          <tr data-img="IMG_pujdu" data-no="A-01.4" style="animation-delay:.54s"><td class="n">A-01.4</td><td class="t">Pujdu.cz</td><td>Scheduling</td><td>Next.js · Prisma</td></tr>
+          <tr data-img="IMG_elections" data-no="A-01.6" style="animation-delay:.62s"><td class="n">A-01.6</td><td class="t">Elections 2021</td><td>Live results</td><td>React · Serverless</td></tr>
+          <tr data-img="IMG_sport" data-no="A-01.7" style="animation-delay:.7s"><td class="n">A-01.7</td><td class="t">Live Sports Stats</td><td>Real time</td><td>React · AWS Lambda</td></tr>
+        </tbody>
+      </table>
+      <div class="pv"><header><span class="pv-no">A-01.1</span><span>REV C</span></header><img class="pv-img" src="IMG_be-fit-prg" alt=""></div>
+    </div>
+  </div>
+  <dl class="facts">
+    <div class="fact"><dt>Идея</dt><dd>Главная страница сделана как реестр чертежей: список проектов крупным узким гротеском. Работа говорит сама за себя с первого экрана, без hero и без карточек.</dd></div>
+    <div class="fact new"><dt>Фирменное взаимодействие</dt><dd>При наведении строка уходит в оранжевый, а лист с проектом едет за курсором. Без мыши реестр сам перелистывает проекты.</dd></div>
+    <div class="fact"><dt>Сильная сторона</dt><dd>Самый быстрый путь к работам и самый простой для трёх языков: всё держится на типографике.</dd></div>
+    <div class="fact risk"><dt>Риск</dt><dd>Список с превью при наведении встречается часто. Свежим его делает только язык чертежа: номера листов, ревизии, штамп.</dd></div>
+  </dl>
+</article>
+
+<section>
+  <div class="stack col"><p class="eyebrow">Открытые вопросы</p><h2>Что ещё нужно от вас</h2></div>
+  <div class="qs">
+    <div><b>Какой вариант или какая смесь?</b><span>Например, главная как «Реестр листов», страница проекта как «Разнесённый вид», визир из «Плёнки» на всём сайте, «Синька» как тёмная тема.</span></div>
+    <div><b>Третий язык</b><span>Русский, украинский или оба?</span></div>
+    <div><b>Фото</b><span>Оставляем личное фото? В этом мире оно может лечь на лист со штампом «Author».</span></div>
+    <div><b>Проекты без ссылки</b><span>Cool Credit и Discussions: показывать или только то, что можно открыть?</span></div>
+  </div>
+</section>
+
+<details>
+  <summary>Исследование: инструменты, тренды, клише</summary>
+  <div>
+    <div class="tablewrap"><table class="plain">
+      <thead><tr><th>Инструмент</th><th>Решение</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/pbakaus/impeccable">impeccable</a> — направление, критика, детектор шаблонности</td><td>Главный</td></tr>
+        <tr><td><a href="https://github.com/emilkowalski/skills">emilkowalski/skills</a> — анимация и полировка</td><td>Оставить</td></tr>
+        <tr><td><a href="https://github.com/jakubkrehel/skills">jakubkrehel/skills</a> — доводка типографики, цвета, движения</td><td>Добавить, вызов вручную</td></tr>
+        <tr><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a> — база стилей, палитр, шрифтовых пар</td><td>Добавить, вызов вручную</td></tr>
+        <tr><td><a href="https://github.com/Nutlope/hallmark">hallmark</a>, <a href="https://github.com/Leonxlnx/taste-skill">taste-skill</a>, frontend-design</td><td>Дублируют impeccable</td></tr>
+        <tr><td>scroll-world, diagram-design, archify, frontend-slides, website-cloner</td><td>Не для сайта</td></tr>
+      </tbody>
+    </table></div>
+    <div class="two">
+      <div class="stack"><h3>Стек анимации</h3><ul class="clean"><li>motion для жестов и микровзаимодействий</li><li>GSAP (бесплатный): ScrollTrigger, SplitText</li><li>Lenis для плавного скролла</li><li>CSS scroll-driven animations и View Transitions</li></ul></div>
+      <div class="stack"><h3>Клише, которых избегаем</h3><ul class="clean"><li>Сине-фиолетовый градиент, glassmorphism</li><li>Hero по центру и три карточки</li><li>Бенто с наклоном, fade-up на всём</li><li>shadcn/ui без доработки</li></ul></div>
+    </div>
+    <p>Отложенные направления: «Пражский монтаж» (чешский авангард 1920-х) и «Шелкография в три прогона». Их можно вернуть, если чертежи не сложатся.</p>
+  </div>
+</details>
+
+<footer>Собрано в Claude Code. Отвечайте в чате или комментарием на этой странице.</footer>
+</div>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function still() { return mq.matches && !html.classList.contains('force-motion'); }
+  var rm = document.getElementById('rm');
+  if (mq.matches) rm.hidden = false;
+  document.getElementById('force').addEventListener('click', function () {
+    html.classList.add('force-motion'); rm.hidden = true;
+    document.querySelectorAll('.mock').forEach(play);
+  });
+
+  function play(m) { m.classList.remove('play'); void m.offsetWidth; if (!still()) m.classList.add('play'); }
+  var visible = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { if (!visible.has(e.target)) { visible.add(e.target); play(e.target); } }
+      else { visible.delete(e.target); }
+    });
+  }, { threshold: 0.45 });
+  document.querySelectorAll('.mock').forEach(function (m) { io.observe(m); });
+  document.querySelectorAll('[data-replay]').forEach(function (b) {
+    b.addEventListener('click', function () { play(b.closest('.frame').querySelector('.mock')); });
+  });
+
+  /* V1: crosshair, manual on hover, ambient survey otherwise */
+  var m1 = document.getElementById('m1');
+  var cur = { x: 70, y: 30 }, tgt = { x: 70, y: 30 }, hover = false, idx = 0, wait = 0;
+  var pts = [[62, 24], [78, 28], [50, 13], [4, 13], [92, 39.5], [54, 39.5]];
+  var read = m1.querySelector('.read');
+  function setX(x, y) {
+    m1.style.setProperty('--cx', x + 'cqw'); m1.style.setProperty('--cy', y + 'cqw');
+    read.textContent = 'X ' + (x * 4.2).toFixed(1) + ' · Y ' + (y * 4.2).toFixed(1) + ' MM';
+  }
+  m1.addEventListener('pointermove', function (e) {
+    var r = m1.getBoundingClientRect(); hover = true;
+    tgt.x = (e.clientX - r.left) / r.width * 100; tgt.y = (e.clientY - r.top) / r.width * 100;
+  });
+  m1.addEventListener('pointerleave', function () { hover = false; wait = 0; });
+
+  /* V2: prints develop in turn */
+  var figs = Array.prototype.slice.call(document.querySelectorAll('#m2 figure')), fi = 0, ft = 0;
+  var m2 = document.getElementById('m2'), h2 = false;
+  m2.addEventListener('pointerenter', function () { h2 = true; figs.forEach(function (f) { f.classList.remove('dev'); }); });
+  m2.addEventListener('pointerleave', function () { h2 = false; ft = 0; });
+
+  /* V3: project swap + leaders */
+  var m3 = document.getElementById('m3');
+  var data = {
+    befit: { img: 'IMG_be-fit-prg', l: ['PostgreSQL · Drizzle', 'Server functions', 'React · Tailwind', 'Vercel · Telegram bot'] },
+    elections: { img: 'IMG_elections', l: ['Results feed', 'Serverless', 'React · React Query', 'aktualne.cz · election night'] },
+    pujdu: { img: 'IMG_pujdu', l: ['Prisma', 'Next.js API', 'React Query · zustand', 'pujdu.cz'] }
+  };
+  function setProj(k) {
+    document.getElementById('m3img').src = data[k].img;
+    m3.querySelectorAll('.lab').forEach(function (lab) { lab.querySelector('span').textContent = data[k].l[+lab.dataset.l]; });
+    m3.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === k ? 'true' : 'false'); });
+  }
+  m3.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { setProj(b.dataset.p); }); });
+  setProj('befit');
+  var plates = m3.querySelectorAll('.plate'), labs = m3.querySelectorAll('.lab'), lead = m3.querySelector('svg.lead');
+  function leaders() {
+    var r = m3.getBoundingClientRect(); if (!r.width) return;
+    lead.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+    var u = r.width / 100, out = '';
+    labs.forEach(function (lab) {
+      var i = +lab.dataset.l, pr = plates[i].getBoundingClientRect();
+      var ax = pr.right - r.left - 0.4 * u, ay = pr.top - r.top + pr.height * 0.5;
+      var lx = 81 * u, ly = 14 * u + (3 - i) * 10.5 * u;
+      lab.style.left = (lx + 1.2 * u) + 'px'; lab.style.top = ly + 'px';
+      var cls = i === 3 ? ' class="top"' : '';
+      out += '<path' + cls + ' d="M' + ax + ' ' + ay + ' L' + (lx - 3 * u) + ' ' + ly + ' H' + lx + '"/><circle' + cls + ' cx="' + ax + '" cy="' + ay + '" r="' + (0.45 * u) + '"/>';
+    });
+    lead.innerHTML = out;
+  }
+
+  /* V4: register preview */
+  var m4 = document.getElementById('m4'), rows = Array.prototype.slice.call(m4.querySelectorAll('tbody tr'));
+  var pv = m4.querySelector('.pv'), pvImg = m4.querySelector('.pv-img'), pvNo = m4.querySelector('.pv-no'), h4 = false, ri = 0, rt = 0;
+  function pick(row) {
+    rows.forEach(function (r) { r.classList.toggle('on', r === row); });
+    pvImg.src = row.dataset.img; pvNo.textContent = row.dataset.no + ' · ' + row.querySelector('.t').textContent;
+  }
+  rows.forEach(function (row) { row.addEventListener('pointerenter', function () { pick(row); }); });
+  m4.addEventListener('pointermove', function (e) {
+    var r = m4.getBoundingClientRect(), u = r.width / 100; h4 = true;
+    var x = Math.min(e.clientX - r.left + 2 * u, r.width - 27 * u), y = Math.min(Math.max(e.clientY - r.top - 9 * u, 1 * u), r.height - 19 * u);
+    m4.style.setProperty('--px', x + 'px'); m4.style.setProperty('--py', y + 'px');
+  });
+  m4.addEventListener('pointerleave', function () { h4 = false; rt = 0; m4.style.removeProperty('--px'); m4.style.removeProperty('--py'); });
+  pick(rows[0]);
+
+  var last = performance.now();
+  function tick(now) {
+    var dt = Math.min(now - last, 64); last = now;
+    var moving = !still();
+    if (visible.has(m1)) {
+      if (!hover && moving) {
+        wait -= dt;
+        if (wait <= 0) { var p = pts[idx++ % pts.length]; tgt.x = p[0]; tgt.y = p[1]; wait = 1900; }
+      }
+      var k = moving ? 1 - Math.pow(0.0015, dt / 1000 * (hover ? 6 : 1.6)) : 1;
+      cur.x += (tgt.x - cur.x) * k; cur.y += (tgt.y - cur.y) * k; setX(cur.x, cur.y);
+    }
+    if (visible.has(m2) && !h2 && moving) {
+      ft -= dt; if (ft <= 0) { figs.forEach(function (f, j) { f.classList.toggle('dev', j === fi % figs.length); }); fi++; ft = 2400; }
+    }
+    if (visible.has(m3)) leaders();
+    if (visible.has(m4) && !h4 && moving) {
+      rt -= dt; if (rt <= 0) { pick(rows[ri++ % rows.length]); rt = 1700; }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  setX(cur.x, cur.y); leaders();
+  window.addEventListener('resize', leaders);
+})();
+</script>

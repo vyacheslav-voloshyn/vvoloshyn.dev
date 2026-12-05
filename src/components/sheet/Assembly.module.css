@@ -1,0 +1,164 @@
+/* --lit is the one state: 0 at rest, 1 for the balloon, leader and row of the
+   part under the pointer or keyboard focus. Every lit style is a function of
+   it, so a single transition drives them all. */
+@property --lit {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.as {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 32px 40px;
+  align-items: start;
+}
+
+.fig {
+  margin: 0;
+  min-width: 0;
+}
+.box {
+  position: relative;
+  max-width: 100%;
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+}
+.lead {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ln {
+  stroke: var(--pencil);
+  stroke-width: calc(1.5px + var(--lit) * 1.5px);
+  transition: --lit 0.2s;
+}
+.dt {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--pencil);
+  box-shadow: 0 0 0 2px var(--sheet);
+}
+.bl {
+  position: absolute;
+  translate: -50% -50%;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font: 600 13px/1 var(--font-mono);
+  color: color-mix(in srgb, var(--on-pencil) calc(var(--lit) * 100%), var(--ink));
+  background: color-mix(in srgb, var(--pencil-ink) calc(var(--lit) * 100%), var(--sheet));
+  border: 1.5px solid color-mix(in srgb, var(--pencil-ink) calc(var(--lit) * 100%), var(--ink));
+  box-shadow: var(--shadow);
+  scale: calc(1 + var(--lit) * 0.15);
+  transition: --lit 0.2s;
+}
+.bl:focus-visible {
+  outline: 2px solid var(--pencil);
+  outline-offset: 3px;
+}
+
+.row {
+  cursor: default;
+  transition: --lit 0.2s;
+}
+.row > * {
+  color: color-mix(in srgb, var(--ink) calc(var(--lit) * 100%), var(--ink-2));
+}
+.row > .n,
+.row > .pt {
+  color: color-mix(in srgb, var(--pencil-ink) calc(var(--lit) * 100%), var(--ink));
+}
+
+/* One selector per part number up to the seven validateSheet (content/validate.ts) allows: CSS cannot pair a balloon with its row by number any other way. */
+.as:has(:is(.bl, .dt, .row)[data-n='1']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='1'],
+.as:has(:is(.bl, .dt, .row)[data-n='2']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='2'],
+.as:has(:is(.bl, .dt, .row)[data-n='3']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='3'],
+.as:has(:is(.bl, .dt, .row)[data-n='4']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='4'],
+.as:has(:is(.bl, .dt, .row)[data-n='5']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='5'],
+.as:has(:is(.bl, .dt, .row)[data-n='6']:is(:hover, :focus-visible)) :is(.bl, .ln, .row)[data-n='6'],
+.as:has(:is(.bl, .dt, .row)[data-n='7']:is(:hover, :focus-visible))
+  :is(.bl, .ln, .row)[data-n='7'] {
+  --lit: 1;
+}
+
+/* A tap lights a balloon through focus: some engines drop the hover a tap sets as soon as the page repaints. */
+@media (hover: none) {
+  .as:has(.bl[data-n='1']:focus) :is(.bl, .ln, .row)[data-n='1'],
+  .as:has(.bl[data-n='2']:focus) :is(.bl, .ln, .row)[data-n='2'],
+  .as:has(.bl[data-n='3']:focus) :is(.bl, .ln, .row)[data-n='3'],
+  .as:has(.bl[data-n='4']:focus) :is(.bl, .ln, .row)[data-n='4'],
+  .as:has(.bl[data-n='5']:focus) :is(.bl, .ln, .row)[data-n='5'],
+  .as:has(.bl[data-n='6']:focus) :is(.bl, .ln, .row)[data-n='6'],
+  .as:has(.bl[data-n='7']:focus) :is(.bl, .ln, .row)[data-n='7'] {
+    --lit: 1;
+  }
+}
+
+.side {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+.side > section {
+  margin-top: 0;
+}
+.tw {
+  overflow-x: auto;
+}
+.bom {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.bom thead th {
+  padding: 0 10px 10px 0;
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink-2);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.bom tbody > tr > * {
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+.bom .n {
+  width: 2.5rem;
+  font: 600 12px/1.6 var(--font-mono);
+}
+.bom .pt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .bl {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+}

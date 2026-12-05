@@ -1,0 +1,146 @@
+.path {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cols, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.path > li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  padding: 0 14px 0 10px;
+}
+
+/* The dimension line: a rule with an end tick, drawn across the entry's track. */
+.dim {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 30px;
+  margin: 0 -14px 4px -10px;
+  color: var(--ink-2);
+  font: 400 11px/1 var(--font-mono);
+}
+.dim::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1.5px;
+  background: var(--ink);
+  transform-origin: left;
+}
+.dim::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1.5px;
+  height: 14px;
+  background: var(--ink);
+}
+.path > li:last-child .dim::before {
+  background: linear-gradient(90deg, var(--ink) 70%, transparent);
+}
+
+.co {
+  margin: 0;
+  font: 850 clamp(1.6rem, 3vw, 2.5rem) / 0.9 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.now .co {
+  color: var(--pencil);
+}
+.pos {
+  font-weight: 700;
+}
+.line {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.yrs {
+  color: var(--ink-2);
+  font: 400 11px/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.pubs {
+  margin: 0;
+  color: var(--ink-2);
+  font: 400 11px/1.4 var(--font-mono);
+}
+
+.years {
+  position: relative;
+  height: 26px;
+  margin-top: 28px;
+  border-top: 1px solid var(--hair);
+  color: var(--ink-2);
+  font: 400 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.years span {
+  position: absolute;
+  top: 0;
+  padding-top: 8px;
+  translate: -50% 0;
+}
+.years span::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 1px;
+  height: 6px;
+  background: var(--ink-2);
+}
+
+/* Each line is drawn on its own view() timeline as its entry scrolls in. Without
+   support, and under reduced motion (the global rule drops the animation), the
+   line is already drawn. */
+@supports (animation-timeline: view()) {
+  .dim::before {
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .path {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .path > li {
+    padding: 0;
+  }
+  .dim {
+    justify-content: flex-start;
+    width: calc(var(--m) / var(--max) * 100%);
+    min-width: 72px;
+    margin: 0 0 2px;
+  }
+  .years {
+    display: none;
+  }
+}

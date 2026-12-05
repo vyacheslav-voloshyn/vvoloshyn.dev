@@ -1,14 +1,22 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
+import { CONTENT_UPDATED_AT } from '@/content/site';
+import { SHEETS } from '@/content/sheets';
+import { LOCALES, SITE_URL, localePath, type Locale } from '@/i18n/locales';
+
+/** Same form Next prints for canonicals: the English home has no trailing slash. */
+const loc = (locale: Locale, path: string) =>
+  `${SITE_URL}${localePath(locale, path)}`.replace(/\/$/, '');
+
+/** Dates come from content, never from the build time. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://vvoloshyn.dev';
-
-  const routes = ['', '/experience', '/projects', '/contact'].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
-  }));
-
-  return routes;
+  return LOCALES.flatMap((locale) => [
+    { url: loc(locale, '/'), lastModified: CONTENT_UPDATED_AT },
+    { url: loc(locale, '/contact'), lastModified: CONTENT_UPDATED_AT },
+    ...SHEETS.map((sheet) => ({
+      url: loc(locale, `/work/${sheet.slug}`),
+      lastModified: sheet.updatedAt,
+      images: [`${SITE_URL}${sheet.hero.src}`],
+    })),
+  ]);
 }

@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private material, the repository is public
+/.private/
+/design/screens/
+
+# playwright
+/playwright-report/
+/test-results/
+
+# written by next dev
+/AGENTS.md

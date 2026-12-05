@@ -1,0 +1,248 @@
+/* The resting state is the list arrangement: header, the plates fully apart, then
+   the four labels in a column. [data-diagram] (script is running, wide viewport)
+   places the labels beside the scene with leader lines; [data-scroll] (motion is
+   allowed) makes the section a scroll scene with a sticky inner. */
+.xv {
+  position: relative;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.in {
+  position: relative;
+  container-type: inline-size;
+  overflow-x: clip;
+  padding-bottom: 24px;
+}
+
+.head {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  max-width: 60ch;
+  padding-top: 18px;
+}
+.head h2 {
+  font-size: clamp(2.2rem, 4.6cqw, 4rem);
+}
+.head p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+.gap {
+  display: block;
+  min-height: 11px;
+  font: 400 11px/1 var(--font-mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene {
+  position: relative;
+  width: 34cqw;
+  height: 22cqw;
+  margin: 22cqw auto 0;
+  --k: 1;
+  --gap: calc(0.4cqw + var(--k) * 7.6cqw);
+}
+.iso {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-42deg);
+}
+.pl {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--i) * var(--gap)));
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  overflow: hidden;
+}
+.data {
+  background: var(--sheet)
+    repeating-linear-gradient(0deg, var(--hair) 0 1px, transparent 1px 1.4cqw);
+}
+.api {
+  background: var(--sheet) repeating-linear-gradient(45deg, var(--hair) 0 1px, transparent 1px 1cqw);
+}
+.iface svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.prod {
+  border-color: var(--pencil);
+  border-width: 2px;
+}
+
+.lead {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.lead path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.lead path[data-p] {
+  stroke: var(--pencil);
+}
+.lead circle {
+  fill: var(--ink);
+}
+.lead circle[data-p] {
+  fill: var(--pencil);
+}
+
+.labs {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: min(8cqw, 48px) 0 0;
+  padding: 0;
+}
+.labs li {
+  display: grid;
+  gap: 2px;
+  max-width: 60ch;
+  font: 400 12.5px/1.3 var(--font-mono);
+}
+.labs b {
+  display: block;
+  font: 850 1.35rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+.labs li[data-p] b {
+  color: var(--pencil);
+}
+.part {
+  display: block;
+}
+.does {
+  display: block;
+  margin-top: 3px;
+  font: 400 14px/1.35 var(--font-text);
+  color: var(--ink-2);
+}
+.labs .rolem {
+  color: var(--pencil-ink);
+  font: 600 11px/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.roledim {
+  display: none;
+  position: absolute;
+  width: 22px;
+  border-left: 1.5px solid var(--pencil);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pencil-ink);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+}
+.roledim::before,
+.roledim::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--pencil);
+  translate: 5.75px 0;
+}
+.roledim::before {
+  top: 0;
+}
+.roledim::after {
+  bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .scene {
+    width: 62cqw;
+    height: 40cqw;
+    margin: 32cqw 0 0 18cqw;
+    --gap: calc(0.6cqw + var(--k) * 11cqw);
+  }
+}
+
+@media (min-width: 761px) {
+  .xv[data-diagram] .in {
+    height: max(680px, 70vw);
+    padding-bottom: 0;
+  }
+  .xv[data-diagram] .head {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    z-index: 2;
+    max-width: 25cqw;
+    padding-top: 0;
+  }
+  .xv[data-diagram] .scene {
+    position: absolute;
+    top: 50%;
+    left: 35cqw;
+    margin: 0;
+    translate: 0 -38%;
+  }
+  .xv[data-diagram] .lead {
+    display: block;
+  }
+  .xv[data-diagram] .roledim {
+    display: flex;
+  }
+  .xv[data-diagram] .labs {
+    display: block;
+    margin: 0;
+  }
+  .xv[data-diagram] .labs li {
+    position: absolute;
+    left: 75cqw;
+    max-width: 24cqw;
+    translate: 0 -50%;
+  }
+  .xv[data-diagram] .labs b {
+    font-size: clamp(1.3rem, 2.3cqw, 2rem);
+  }
+  .xv[data-diagram] .labs .rolem {
+    display: none;
+  }
+}
+
+.xv[data-scroll] {
+  height: 250vh;
+}
+.xv[data-scroll] .in {
+  position: sticky;
+  top: var(--hdr);
+  overflow: hidden;
+}
+/* Short wide screens (a phone on its side) keep the resting diagram: the labels need about 500 px. */
+@media (min-width: 761px) and (min-height: 600px) {
+  .xv[data-scroll] .in {
+    height: calc(100vh - var(--hdr));
+  }
+}
+/* The inner can be taller than the screen on a phone; the section grows with it so the sticky range stays inside. */
+@media (max-width: 760px) {
+  .xv[data-scroll] {
+    height: auto;
+    min-height: 200vh;
+  }
+  .xv[data-scroll] .in {
+    min-height: calc(100vh - var(--hdr));
+  }
+}

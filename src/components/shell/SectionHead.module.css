@@ -1,0 +1,22 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: baseline;
+  margin-bottom: 36px;
+}
+.no {
+  color: var(--pencil-ink);
+  font: 600 13px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.head :is(h1, h2) {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+}
+.head p {
+  flex: 1 1 100%;
+  max-width: 58ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+}

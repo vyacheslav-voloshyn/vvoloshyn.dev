@@ -1,0 +1,144 @@
+/* The topic radios: a ring with a dot that scales in. */
+.topics {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.topics legend {
+  padding: 0 0 12px;
+  color: var(--ink-2);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.topics label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+  cursor: pointer;
+}
+.topics input {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  translate: 0 2px;
+  appearance: none;
+  cursor: pointer;
+}
+.topics input::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pencil);
+  scale: 0;
+  transition: scale 0.2s var(--ease-out);
+}
+.topics input:checked::after {
+  scale: 1;
+}
+.topics b {
+  font: 850 clamp(1.3rem, 2.4vw, 1.9rem) / 1 var(--font-display);
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.topics span {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.topics label:hover b,
+.topics input:checked ~ b {
+  color: var(--pencil);
+}
+
+/* The length gauge under the message: a hairline scale with a pencil line that grows. */
+.len {
+  position: relative;
+  height: 9px;
+  margin-top: 4px;
+  border-inline: 1px solid var(--hair);
+}
+.len::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 1px;
+  background: var(--hair);
+}
+.len i {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: var(--w, 0%);
+  height: 1px;
+  background: var(--pencil);
+  transition: width 0.2s var(--ease-out);
+}
+
+.submit {
+  cursor: pointer;
+}
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* The "Received" stamp over the form. Server HTML never contains it. */
+.stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: color-mix(in srgb, var(--sheet) 82%, transparent);
+  backdrop-filter: blur(2px);
+}
+.stamp svg {
+  position: absolute;
+  width: min(420px, 80%);
+  height: auto;
+  rotate: -5deg;
+  pointer-events: none;
+  animation: stampin 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.stamp svg rect {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2.5;
+}
+.stamp b {
+  color: var(--pencil);
+  font: 850 clamp(2.6rem, 6vw, 4.4rem) / 0.9 var(--font-display);
+  text-transform: uppercase;
+  rotate: -5deg;
+  animation: stampin 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.stamp span {
+  max-width: 34ch;
+  color: var(--ink);
+  font: 600 12px/1.4 var(--font-mono);
+  rotate: -5deg;
+}
+.stamp button {
+  position: relative;
+  margin-top: 18px;
+}
+@keyframes stampin {
+  from {
+    scale: 1.5;
+    opacity: 0;
+  }
+}

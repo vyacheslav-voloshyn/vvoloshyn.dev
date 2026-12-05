@@ -47,6 +47,8 @@ All copy and project data live in `src/content`.
 
 ## Contact form
 
+The form is `src/components/contact`, shown as section A-03 on home and as the `/contact` page. With `CONTACT_FORM_ENABLED` false in `src/content/site.ts` the section shows the address and the profiles only. The address is wrapped in Cloudflare's `email_off` comments so email obfuscation cannot rewrite it.
+
 Each message goes to `ADMIN_EMAIL` as one plain-text mail with the visitor's address in `Reply-To`. The visitor gets no copy. The mail transport is created on first send, so the build needs none of the mail variables; a send with one missing fails and the form shows its error state.
 
 The rate limit is a sliding window in the memory of each function instance. It needs no service. It resets on a cold start and is not shared between concurrent instances or regions. A request sent straight to the `*.vercel.app` host can forge `cf-connecting-ip`; the global limiter bounds that. It stops repeated submissions and simple floods, not a distributed one.

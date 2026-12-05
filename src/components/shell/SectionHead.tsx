@@ -6,18 +6,22 @@ export function SectionHead({
   no,
   title,
   description,
+  level = 2,
 }: {
   id: string;
   no?: string;
   title: string;
   description: string;
+  /** The heading rank; the page's one H1 is a section head too. */
+  level?: 1 | 2;
 }) {
+  const Heading = level === 1 ? 'h1' : 'h2';
   return (
     <div className={styles.head}>
       {no ? <span className={styles.no}>{no}</span> : null}
-      <h2 id={id} className="disp">
+      <Heading id={id} className="disp">
         {title}
-      </h2>
+      </Heading>
       <p>{description}</p>
     </div>
   );

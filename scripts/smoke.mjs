@@ -26,7 +26,7 @@ const NOT_FOUND = 'data-page="not-found"';
 const ROWS = [
   ...PREFIXES.flatMap((p) => [
     { path: p || '/', status: 200, contains: `lang="${p.slice(1) || 'en'}"` },
-    { path: `${p}/contact`, status: 200 },
+    { path: `${p}/contact`, status: 200, contains: 'data-contact-status="idle"' },
   ]),
   ...PREFIXES.flatMap((p) => SLUGS.map((slug) => ({ path: `${p}/work/${slug}`, status: 200 }))),
   { path: '/en', status: 308, location: '/' },
@@ -49,6 +49,13 @@ const ROWS = [
     '/work/vvoloshyn-dev',
     '/ru/work/vvoloshyn-dev',
   ].map((path) => ({ path, status: 404, contains: NOT_FOUND })),
+  // The address is SITE.email (src/content/site.ts).
+  {
+    path: '/contact',
+    status: 200,
+    contains: 'vyacheslav.voloshyn@gmail.com',
+    production: true,
+  },
   { path: '/favicon.ico', status: 200 },
   { path: '/profile.jpg', status: 200 },
   {

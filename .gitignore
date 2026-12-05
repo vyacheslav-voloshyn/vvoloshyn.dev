@@ -47,3 +47,6 @@ next-env.d.ts
 # playwright
 /playwright-report/
 /test-results/
+
+# written by next dev
+/AGENTS.md

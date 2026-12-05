@@ -49,6 +49,7 @@ export function SheetFrame({ sheet, locale }: { sheet: Sheet; locale: Locale }) 
             alt={sheet.hero.alt[locale]}
             fill
             preload
+            fetchPriority="high"
             data-layer="shot"
             sizes="(min-width: 1280px) 1246px, calc(100vw - 34px)"
             className="object-cover object-top"

@@ -1,19 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef } from 'react';
 
 import styles from './Crosshair.module.css';
+import { useMediaQuery } from './useMediaQuery';
 
 const FINE_QUERY = '(pointer: fine)';
 const PX_MM = 0.2646;
 const HOT = 'a, button, input, textarea, [data-sheet]';
 const ON = 'xh-on';
-
-function subscribe(onChange: () => void): () => void {
-  const media = matchMedia(FINE_QUERY);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-}
 
 /** Millimetres with one decimal, zero-padded to three integer digits. */
 function mm(px: number): string {
@@ -27,11 +22,7 @@ function mm(px: number): string {
  * transforms from the event handler, not through React state.
  */
 export function Crosshair() {
-  const fine = useSyncExternalStore(
-    subscribe,
-    () => matchMedia(FINE_QUERY).matches,
-    () => false
-  );
+  const fine = useMediaQuery(FINE_QUERY);
   const root = useRef<HTMLDivElement>(null);
   const horizontal = useRef<HTMLSpanElement>(null);
   const vertical = useRef<HTMLSpanElement>(null);

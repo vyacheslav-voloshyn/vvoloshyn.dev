@@ -1,18 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import type Lenis from 'lenis';
 
 import { useStill } from './MotionProvider';
+import { useMediaQuery } from './useMediaQuery';
 
 const SMOOTH_QUERY = '(pointer: fine) and (hover: hover)';
-
-function subscribe(onChange: () => void): () => void {
-  const media = matchMedia(SMOOTH_QUERY);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-}
 
 /**
  * Smooth wheel scrolling for a mouse or trackpad, never for touch and never
@@ -21,11 +16,7 @@ function subscribe(onChange: () => void): () => void {
  * current page scroll smoothly and honour `scroll-padding-top`.
  */
 export function SmoothScroll() {
-  const capable = useSyncExternalStore(
-    subscribe,
-    () => matchMedia(SMOOTH_QUERY).matches,
-    () => false
-  );
+  const capable = useMediaQuery(SMOOTH_QUERY);
   const still = useStill();
   const active = capable && !still;
   const lenis = useRef<Lenis | null>(null);
@@ -39,7 +30,12 @@ export function SmoothScroll() {
     void import('lenis').then(({ default: Lenis }) => {
       if (cancelled) return;
       // `still` already decides whether motion runs, including the banner override.
-      instance = new Lenis({ anchors: true, autoRaf: true, respectReducedMotion: false });
+      instance = new Lenis({
+        anchors: true,
+        autoRaf: true,
+        stopInertiaOnNavigate: true,
+        respectReducedMotion: false,
+      });
       lenis.current = instance;
     });
     return () => {

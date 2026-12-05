@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useSpring, useTransform } from 'motion/react';
 
 import { useStill } from '@/components/shell/MotionProvider';
+import { useMediaQuery } from '@/components/shell/useMediaQuery';
 
 export type Preview = {
   no: string;
@@ -19,22 +20,12 @@ const MARGIN = 16;
 const FOLLOW = { stiffness: 150, damping: 24 };
 const HOVER_QUERY = '(pointer: fine) and (min-width: 900px)';
 
-function subscribe(onChange: () => void): () => void {
-  const media = matchMedia(HOVER_QUERY);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-}
-
 /**
  * A sheet that trails the pointer over the register rows. It exists only for a
  * fine pointer on a wide screen and is decoration: the rows are the links.
  */
 export function RegisterPreview({ previews }: { previews: readonly Preview[] }) {
-  const enabled = useSyncExternalStore(
-    subscribe,
-    () => matchMedia(HOVER_QUERY).matches,
-    () => false
-  );
+  const enabled = useMediaQuery(HOVER_QUERY);
   const still = useStill();
   const stillRef = useRef(still);
   const sheet = useRef<HTMLDivElement>(null);

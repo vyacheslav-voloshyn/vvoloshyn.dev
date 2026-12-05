@@ -13,49 +13,86 @@ const INDEX = [
   { no: 'A-03', id: 'contact', label: SHELL.contact },
 ] as const;
 
-/** Below the sticky header, down to 40 percent of the viewport. A section is current while it overlaps this band. */
+/** The band between the sticky header and 40 percent of the viewport: a section is current while it overlaps it. */
 const BAND_BOTTOM = '-60%';
 
-/** On the home page: the last section, in page order, that overlaps the band under the header. Null above the first. */
-function useSectionInView(enabled: boolean): string | null {
+/**
+ * On the home page: the last section, in page order, that overlaps the band
+ * under the header, and the last section that has content once the footer is fully
+ * in view (a short last section never reaches the band). Null above the first.
+ * The band is rebuilt when the header changes size.
+ */
+function useSectionInView(enabled: boolean, pathname: string): string | null {
   const [current, setCurrent] = useState<string | null>(null);
   useEffect(() => {
     if (!enabled) return;
-    const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'));
+    const header = document.getElementById('site-header');
+    const footer = document.querySelector('footer');
+    const sections = INDEX.flatMap(({ id }) => {
+      const el = document.getElementById(id);
+      return el ? [{ id, el }] : [];
+    });
+    if (!header || sections.length === 0) return;
+
     const inBand = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (isIntersecting) inBand.add(target.id);
-          else inBand.delete(target.id);
-        }
-        setCurrent(INDEX.findLast(({ id }) => inBand.has(id))?.id ?? null);
+    let atEnd = false;
+    const update = () => {
+      const last = sections.findLast(({ el }) => el.offsetHeight > 0);
+      setCurrent(
+        atEnd && last ? last.id : (sections.findLast(({ id }) => inBand.has(id))?.id ?? null)
+      );
+    };
+
+    const end = new IntersectionObserver(
+      ([entry]) => {
+        atEnd = entry.isIntersecting;
+        update();
       },
-      { rootMargin: `-${(hdr || 58) + 16}px 0px ${BAND_BOTTOM} 0px` }
+      { threshold: 0.99 }
     );
-    for (const { id } of INDEX) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    }
+    if (footer) end.observe(footer);
+
+    let band: IntersectionObserver | null = null;
+    const build = () => {
+      band?.disconnect();
+      inBand.clear();
+      band = new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (isIntersecting) inBand.add(target.id);
+            else inBand.delete(target.id);
+          }
+          update();
+        },
+        { rootMargin: `-${header.offsetHeight + 16}px 0px ${BAND_BOTTOM} 0px` }
+      );
+      for (const { el } of sections) band.observe(el);
+    };
+    const resize = new ResizeObserver(build);
+    resize.observe(header);
     return () => {
-      observer.disconnect();
+      resize.disconnect();
+      band?.disconnect();
+      end.disconnect();
       setCurrent(null);
     };
-  }, [enabled]);
+  }, [enabled, pathname]);
   return current;
 }
 
 export function SectionIndex({ locale }: { locale: Locale }) {
   const home = localePath(locale);
-  const onSheet = switchLocalePath(usePathname(), 'en').startsWith('/work/');
-  const inView = useSectionInView(!onSheet);
+  const pathname = usePathname();
+  const plain = switchLocalePath(pathname, 'en');
+  const onSheet = plain.startsWith('/work/');
+  const inView = useSectionInView(plain === '/', pathname);
   return (
     <nav aria-label={SHELL.nav[locale]} className="mr-auto">
       <ol className="m-0 flex list-none flex-wrap gap-x-[22px] gap-y-1 p-0">
         {INDEX.map(({ no, id, label }) => (
           <li key={id}>
             <Link
-              href={`${home === '/' ? '' : home}/#${id}`}
+              href={`${home}#${id}`}
               aria-current={
                 onSheet
                   ? id === 'work'

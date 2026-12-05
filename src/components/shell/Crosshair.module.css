@@ -9,7 +9,7 @@
   display: block;
 }
 :global(html.xh-on),
-:global(html.xh-on) :is(a, button, [data-sheet]) {
+:global(html.xh-on) :not(input, textarea) {
   cursor: none;
 }
 :global(html.xh-on) :is(input, textarea) {

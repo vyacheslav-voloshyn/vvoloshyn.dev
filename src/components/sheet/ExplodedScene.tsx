@@ -11,6 +11,7 @@ import {
 } from 'react';
 
 import { useStill } from '@/components/shell/MotionProvider';
+import { useMediaQuery } from '@/components/shell/useMediaQuery';
 
 import styles from './Exploded.module.css';
 
@@ -29,12 +30,6 @@ const NARROW = 760;
 
 /** The scroll scene needs room for the label column: phones always, wide screens when tall enough. Keep in step with Exploded.module.css. */
 const SCENE_QUERY = '(max-width: 760px), (min-height: 600px)';
-
-function subscribeScene(onChange: () => void): () => void {
-  const media = matchMedia(SCENE_QUERY);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-}
 
 const noSubscription = () => () => {};
 /** False in the server HTML and while hydrating, true after. */
@@ -57,11 +52,7 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 export function ExplodedScene({ gapLabel, children }: { gapLabel: string; children: ReactNode }) {
   const still = useStill();
   const hydrated = useHydrated();
-  const roomy = useSyncExternalStore(
-    subscribeScene,
-    () => matchMedia(SCENE_QUERY).matches,
-    () => false
-  );
+  const roomy = useMediaQuery(SCENE_QUERY);
   const [fits, setFits] = useState(true);
   const scrolling = hydrated && !still && roomy && fits;
   const root = useRef<HTMLElement>(null);

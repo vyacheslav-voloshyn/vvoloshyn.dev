@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { SHEETS } from '../src/content/sheets';
+import { UI } from '../src/content/ui';
 import { localePath } from '../src/i18n/locales';
 
 const FIRST = SHEETS[0];
+const EXPLODED = SHEETS.find((sheet) => sheet.layout.kind === 'exploded')!;
 const row = (page: Page, n = 0) => page.locator('#work > li > a').nth(n);
 const root = (page: Page) => page.locator('html');
 const readout = (page: Page) => page.locator('[data-xh-read]');
@@ -16,6 +18,27 @@ async function openFirstSheet(page: Page) {
   await page.waitForURL(`**${localePath('en', `/work/${FIRST.slug}`)}`);
   await expect(page.locator('h1')).toBeVisible();
 }
+
+/** Starts recording the longest duration, in ms, of each view-transition group animation. */
+async function recordGroups(page: Page) {
+  await page.evaluate(() => {
+    const seen: Record<string, number> = {};
+    (window as unknown as { groups: Record<string, number> }).groups = seen;
+    const poll = () => {
+      for (const a of document.getAnimations()) {
+        const effect = a.effect as KeyframeEffect | null;
+        const pseudo = effect?.pseudoElement;
+        if (pseudo?.startsWith('::view-transition-group(')) {
+          seen[pseudo] = Math.max(seen[pseudo] ?? 0, Number(effect?.getComputedTiming().duration));
+        }
+      }
+      requestAnimationFrame(poll);
+    };
+    poll();
+  });
+}
+const groups = (page: Page) =>
+  page.evaluate(() => (window as unknown as { groups: Record<string, number> }).groups);
 
 test.describe('crosshair', () => {
   test('a mouse move turns the crosshair on and the readout is in millimetres', async ({
@@ -69,16 +92,10 @@ test.describe('smooth scroll', () => {
           top: document.getElementById('path')!.getBoundingClientRect().top,
           bottom: document.getElementById('site-header')!.getBoundingClientRect().bottom,
         }));
-        return top - bottom;
+        const gap = top - bottom;
+        return gap >= 0 && gap <= 80;
       })
-      .toBeGreaterThanOrEqual(0);
-    await page.waitForTimeout(1500);
-    const { top, bottom } = await page.evaluate(() => ({
-      top: document.getElementById('path')!.getBoundingClientRect().top,
-      bottom: document.getElementById('site-header')!.getBoundingClientRect().bottom,
-    }));
-    expect(top - bottom).toBeGreaterThanOrEqual(0);
-    expect(top - bottom).toBeLessThanOrEqual(80);
+      .toBe(true);
   });
 
   test('End and PageDown scroll the page', async ({ page }, info) => {
@@ -105,6 +122,19 @@ test.describe('smooth scroll', () => {
     expect(await scrollY(page)).toBe(0);
   });
 
+  test('a click during a wheel coast still opens the new page at the top', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto('/');
+    await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 900);
+    await row(page, 3).evaluate((el) => (el as HTMLElement).click());
+    await page.waitForURL(`**${localePath('en', `/work/${SHEETS[3].slug}`)}`);
+    await page.waitForTimeout(1500);
+    expect(await scrollY(page)).toBe(0);
+  });
+
   test('Back restores the scroll position', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'a mouse is needed');
     await page.goto('/');
@@ -122,6 +152,33 @@ test.describe('smooth scroll', () => {
   });
 });
 
+test.describe('smooth scroll and the exploded view', () => {
+  test('wheel-driven scrolling opens the layers by the end of the section', async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a mouse is needed');
+    await page.goto(localePath('en', `/work/${EXPLODED.slug}`));
+    const section = page.getByRole('region', { name: UI.layouts.exploded.heading.en });
+    await expect(section).toHaveAttribute('data-scroll', '');
+    await expect(root(page)).toHaveClass(/(^|\s)lenis(\s|$)/);
+    await page.mouse.move(700, 450);
+    const readK = () =>
+      section
+        .locator('[data-xv="scene"]')
+        .evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--k')));
+    expect(await readK()).toBeLessThan(0.1);
+    await expect
+      .poll(
+        async () => {
+          await page.mouse.wheel(0, 600);
+          return readK();
+        },
+        { timeout: 30_000, intervals: [150] }
+      )
+      .toBeGreaterThan(0.95);
+  });
+});
+
 test.describe('title morph', () => {
   test('clicking a register row lands on the sheet with the H1 visible', async ({ page }) => {
     await openFirstSheet(page);
@@ -130,23 +187,12 @@ test.describe('title morph', () => {
 
   test('the sheet title morphs from the register row', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => {
-      const seen = new Set<string>();
-      (window as unknown as { seen: Set<string> }).seen = seen;
-      const poll = () => {
-        for (const a of document.getAnimations()) {
-          const pseudo = (a.effect as KeyframeEffect | null)?.pseudoElement;
-          if (pseudo?.startsWith('::view-transition-group(')) seen.add(pseudo);
-        }
-        requestAnimationFrame(poll);
-      };
-      poll();
-    });
+    await recordGroups(page);
     await row(page).evaluate((el) => (el as HTMLElement).click());
     await page.waitForURL(`**${localePath('en', `/work/${FIRST.slug}`)}`);
     await expect
-      .poll(() => page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen]))
-      .toContain(`::view-transition-group(sheet-title-${FIRST.slug})`);
+      .poll(async () => (await groups(page))[`::view-transition-group(sheet-title-${FIRST.slug})`])
+      .toBeGreaterThan(0);
   });
 
   test.describe('reduced motion', () => {
@@ -155,6 +201,15 @@ test.describe('title morph', () => {
     test('lands on the sheet with the H1 visible and no smooth scroll', async ({ page }) => {
       await openFirstSheet(page);
       await expect(root(page)).not.toHaveClass(/lenis/);
+    });
+
+    test('no view-transition group runs for any time', async ({ page }) => {
+      await page.goto('/');
+      await recordGroups(page);
+      await row(page).evaluate((el) => (el as HTMLElement).click());
+      await page.waitForURL(`**${localePath('en', `/work/${FIRST.slug}`)}`);
+      await page.waitForTimeout(1000);
+      expect(Object.values(await groups(page)).filter((ms) => ms > 0)).toEqual([]);
     });
   });
 });
@@ -166,5 +221,35 @@ test.describe('scroll spy', () => {
     const current = page.locator('header nav ol a[aria-current="location"]');
     await expect(current).toHaveCount(1);
     await expect(current).toContainText('A-02');
+  });
+
+  test('at the end of the page the last section with content is current', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    const last = await page.evaluate(
+      () =>
+        ['work', 'path', 'contact'].findLast(
+          (id) => (document.getElementById(id)?.offsetHeight ?? 0) > 0
+        )!
+    );
+    const current = page.locator('header nav ol a[aria-current]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAttribute('href', new RegExp(`#${last}$`));
+    await expect(current).toHaveAttribute('aria-current', 'location');
+  });
+
+  test('above the first section nothing is current', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.getElementById('path')!.scrollIntoView());
+    await expect(page.locator('header nav ol a[aria-current]')).toHaveCount(1);
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(page.locator('header nav ol a[aria-current]')).toHaveCount(0);
+  });
+
+  test('returning to the home page binds the spy again', async ({ page }) => {
+    await openFirstSheet(page);
+    await page.locator('header nav ol a', { hasText: 'A-02' }).click();
+    await page.waitForURL('**/#path');
+    await expect(page.locator('header nav ol a[aria-current="location"]')).toContainText('A-02');
   });
 });

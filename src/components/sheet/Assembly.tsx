@@ -92,7 +92,7 @@ export function Assembly({
           </div>
         </figure>
         <div className={styles.side}>
-          <div className={styles.tw}>
+          <div className={styles.tw} data-lenis-prevent-horizontal>
             <table className={styles.bom}>
               <thead>
                 <tr>

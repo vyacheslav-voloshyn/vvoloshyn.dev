@@ -130,7 +130,14 @@ test.describe('smooth scroll', () => {
     test.skip(info.project.name !== 'desktop', 'a keyboard page');
     await page.goto('/');
     await page.keyboard.press('PageDown');
-    await expect.poll(() => scrollY(page)).toBeGreaterThan(300);
+    // Chromium drops a key pressed while the previous key's scroll animation still runs, so End waits for the page to rest.
+    await expect
+      .poll(async () => {
+        const before = await scrollY(page);
+        await page.waitForTimeout(100);
+        return before > 300 && before === (await scrollY(page));
+      })
+      .toBe(true);
     await page.keyboard.press('End');
     await expect
       .poll(() =>

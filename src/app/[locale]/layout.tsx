@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { LOCALES, type Locale } from '@/i18n/locales';
 import { SHELL } from '@/content/ui';
+import { Crosshair } from '@/components/shell/Crosshair';
 import { Footer } from '@/components/shell/Footer';
 import { Header } from '@/components/shell/Header';
 import { MotionBanner } from '@/components/shell/MotionBanner';
@@ -43,6 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             {children}
           </main>
           <Footer locale={locale} />
+          <Crosshair />
         </MotionProvider>
         {process.env.VERCEL ? (
           <>

@@ -1,0 +1,80 @@
+.xh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  display: none;
+}
+:global(html.xh-on) .xh {
+  display: block;
+}
+:global(html.xh-on),
+:global(html.xh-on) :is(a, button, [data-sheet]) {
+  cursor: none;
+}
+:global(html.xh-on) :is(input, textarea) {
+  cursor: text;
+}
+
+.x,
+.y {
+  position: absolute;
+  background: var(--pencil);
+  opacity: 0.55;
+  will-change: transform;
+}
+.x {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+}
+.y {
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.ring b {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--pencil);
+  border-radius: 50%;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    scale 0.25s var(--ease-out),
+    opacity 0.2s;
+}
+.hot .ring b {
+  opacity: 1;
+  scale: 1.6;
+}
+.read {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--ink);
+  color: var(--ground);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.03em;
+  padding: 6px 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+.read b {
+  color: var(--pencil);
+  font-weight: 600;
+}
